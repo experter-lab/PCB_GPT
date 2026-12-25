@@ -1,0 +1,538 @@
+schema_version: 1
+skill_version: 0.1.0
+name: jlc-eda-rules
+language: zh-CN
+units: mm
+profile:
+  name: generic-mixed-signal-4layer
+  status: provisional
+  target_platform: 嘉立创EDA
+  target_fabricator: JLCPCB
+  assumptions:
+    board_layers: 4
+    board_thickness_mm: 1.6
+    copper_oz: 1
+    surface_finish: pending
+    stackup: pending-fabricator-selection
+    impedance_control: conditional
+  note: "这是通用混合信号四层板的保守起始配置，不替代具体项目层叠和器件手册。"
+source_policy:
+  precedence:
+    - project-constraints
+    - fabricator-capability
+    - component-datasheet
+    - easyeda-official
+    - cross-platform-reference
+    - engineering-heuristic
+  research_notes:
+    - ../../research/notes/source-index.md
+    - ../../research/notes/jlcpcb-capabilities.md
+    - ../../research/notes/easyeda-official.md
+    - ../../research/notes/kicad-official.md
+    - ../../research/notes/altium-official.md
+    - ../../research/notes/cadence-official.md
+    - ../../research/notes/upstream-lceda-layout-skill-audit.md
+rules:
+  - id: SCH-NET-001
+    domain: schematic
+    scope: net
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-schematic-wire, easyeda-schematic-net-label]
+    rationale: "一个导线只能表达一个明确网络名称，避免隐含短接和同步歧义。"
+    check:
+      type: schematic-wire-net-name-conflict
+    parameters: {}
+    remediation: "拆分冲突导线，重新放置网络标签或电源标识，并运行原理图检查。"
+
+  - id: SCH-NC-001
+    domain: schematic
+    scope: component
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-schematic-no-connect, easyeda-schematic-drc]
+    rationale: "未使用引脚必须通过显式 No Connect 表达。"
+    check:
+      type: unconnected-pin-without-no-connect
+    parameters: {}
+    remediation: "对有意悬空的引脚放置 No Connect，对其余引脚补齐连接。"
+
+  - id: SCH-FOOTPRINT-001
+    domain: schematic
+    scope: component
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-footprint-manager, easyeda-schematic-to-pcb]
+    rationale: "符号引脚和封装焊盘编号不一致会阻断或破坏同步。"
+    check:
+      type: schematic-footprint-pin-pad-match
+    parameters: {}
+    remediation: "在 Footprint Manager 中修正封装和焊盘编号，再重新同步 PCB。"
+
+  - id: SCH-GRID-001
+    domain: schematic
+    scope: project
+    severity: error
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-schematic-drc]
+    rationale: "离网格对象和引脚容易造成无法连接或难以审阅的图纸。"
+    check:
+      type: schematic-off-grid-object
+    parameters:
+      grid_policy: project-defined
+    remediation: "将对象和引脚吸附到项目网格后重新检查。"
+
+  - id: SCH-ANNOTATE-001
+    domain: schematic
+    scope: project
+    severity: warning
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-annotate-designator]
+    rationale: "位号应在原理图、PCB、BOM和装配文件中稳定。"
+    check:
+      type: deterministic-annotation
+    parameters:
+      duplicate_designators: false
+    remediation: "运行批量标注并保留变更记录。"
+
+  - id: SCH-ERC-001
+    domain: verification
+    scope: project
+    severity: block
+    status: verified
+    evidence:
+      level: cross-platform
+      source_refs: [easyeda-schematic-drc, kicad-getting-started, cadence-orcad-drc]
+    rationale: "进入 PCB 前先完成原理图电气检查。"
+    check:
+      type: schematic-drc-before-pcb-update
+    parameters:
+      unresolved_block_errors: 0
+    remediation: "逐项处理原理图错误，警告必须有书面解释。"
+
+  - id: PLC-MECH-001
+    domain: placement
+    scope: board
+    severity: block
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [operating-model, upstream-layout-skill-audit]
+    rationale: "机械边界、安装孔和接口位置一旦改变，会使全部布局失效。"
+    check:
+      type: board-outline-and-mechanical-anchors-first
+    parameters:
+      outline_required: true
+      mounting_holes_required: conditional
+    remediation: "先锁定板框、安装孔、连接器和禁布区，再继续布局。"
+
+  - id: PLC-FLOW-001
+    domain: placement
+    scope: project
+    severity: error
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [kicad-getting-started, altium-pcb-design-rules, operating-model]
+    rationale: "布局应同时考虑电流、信号、热和机械流向。"
+    check:
+      type: functional-zone-and-flow-review
+    parameters:
+      required_zones: [power-entry, conversion, control, analog-or-rf, interfaces]
+    remediation: "按功能和回路重新分区，保留关键网络的路径图。"
+
+  - id: PLC-DECOUPLING-001
+    domain: placement
+    scope: component
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required]
+    rationale: "去耦位置和回路由器件电源引脚、封装和参考设计决定。"
+    check:
+      type: decoupling-capacitor-placement
+    parameters:
+      datasheet_required: true
+      via_to_plane_required: conditional
+    remediation: "按器件手册缩短电源到电容到地的回路，并重新检查平面连接。"
+
+  - id: PLC-CLOCK-001
+    domain: placement
+    scope: component
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required]
+    rationale: "晶振和时钟网络对位置、回路、地和噪声敏感。"
+    check:
+      type: clock-source-placement
+    parameters:
+      datasheet_required: true
+      keepout_policy: datasheet-defined
+    remediation: "靠近器件时钟引脚布置，按参考设计处理地和 keepout。"
+
+  - id: STK-PLANE-001
+    domain: stackup
+    scope: board
+    severity: block
+    status: conditional
+    evidence:
+      level: cross-platform
+      source_refs: [kicad-pcb-editor, altium-pcb-design-rules, jlcpcb-capabilities]
+    rationale: "线宽、阻抗、回流和过孔依赖实际层叠。"
+    check:
+      type: stackup-selected-before-routing
+    parameters:
+      stackup_required: true
+      fab_stackup_confirmation_required: true
+    remediation: "先确认板厂层叠和介质厚度，再建立阻抗和布线规则。"
+
+  - id: STK-RETURN-001
+    domain: stackup
+    scope: netclass
+    severity: error
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [kicad-pcb-editor, altium-pcb-design-rules]
+    rationale: "高速和敏感信号需要连续参考面和可闭合回流路径。"
+    check:
+      type: reference-plane-continuity
+    parameters:
+      applies_to: [clock, differential, high_speed, adc, rf]
+      plane_split_crossing: false
+    remediation: "调整层、走线或参考面，必要时在层转换处补充回流过孔。"
+
+  - id: RTR-WIDTH-001
+    domain: routing
+    scope: netclass
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-design-rules, easyeda-net-class-manager]
+    rationale: "线宽应由网络类、载流能力、阻抗或器件手册决定。"
+    check:
+      type: netclass-width-assigned
+    parameters:
+      signal_default_width_mm: 0.20
+      power_width_policy: calculated
+      impedance_width_policy: calculated
+      note: "0.20 mm 是保守起始目标，不是所有工艺的绝对要求。"
+    remediation: "给网络分配 Net Class，并用计算或器件手册修正线宽。"
+
+  - id: RTR-CLEARANCE-001
+    domain: routing
+    scope: board
+    severity: block
+    status: conditional
+    evidence:
+      level: fabricator
+      source_refs: [jlcpcb-capabilities, easyeda-design-rules]
+    rationale: "间距必须服从选定板厂工艺和项目电气/安规要求。"
+    check:
+      type: clearance-by-fab-and-project
+    parameters:
+      recommended_clearance_mm: 0.20
+      common_jlcpcb_floor_mm: 0.10
+      fab_floor_requires_process_confirmation: true
+      creepage_policy: project-and-safety-standard
+    remediation: "选择目标工艺后更新规则，安规或高压项目使用更严格的爬电/电气间距。"
+
+  - id: RTR-ANGLE-001
+    domain: routing
+    scope: board
+    severity: advisory
+    status: provisional
+    evidence:
+      level: cross-platform
+      source_refs: [easyeda-routing-corner, upstream-layout-skill-audit]
+    rationale: "45°或圆弧通常更易审阅和布线，但软件支持的角度不代表必须统一禁用。"
+    check:
+      type: preferred-routing-geometry
+    parameters:
+      preferred_angles_deg: [45, 90]
+      acute_angle_policy: avoid
+      long_diagonal_review_mm: 3.0
+    remediation: "优先整理为 45°或圆弧，只有在接口、空间或工艺有理由时保留其他几何。"
+
+  - id: RTR-DIFF-001
+    domain: high_speed
+    scope: netclass
+    severity: block
+    status: conditional
+    evidence:
+      level: official
+      source_refs: [easyeda-differential-pair-manager, easyeda-differential-pair-routing]
+    rationale: "差分对必须显式表达网络、间距、宽度、层和必要的长度约束。"
+    check:
+      type: differential-pair-rule-complete
+    parameters:
+      pair_definition_required: true
+      impedance_policy: stackup-dependent
+      length_matching: interface-dependent
+    remediation: "建立差分对和必要的等长组，按接口规范和层叠计算参数。"
+
+  - id: RTR-LENGTH-001
+    domain: high_speed
+    scope: netclass
+    severity: warning
+    status: conditional
+    evidence:
+      level: official
+      source_refs: [easyeda-equal-length-group-manager, kicad-pcb-editor, cadence-orcad-drc]
+    rationale: "等长只在时序预算要求时启用，普通信号不强制。"
+    check:
+      type: equal-length-group-with-tolerance
+    parameters:
+      tolerance_policy: interface-and-datasheet
+      default_tolerance_mm: pending
+    remediation: "根据接口时序预算建立等长组，记录允许偏差和计算依据。"
+
+  - id: RTR-VIAPAD-001
+    domain: dfm
+    scope: component
+    severity: block
+    status: conditional
+    evidence:
+      level: fabricator
+      source_refs: [jlcpcb-capabilities, cadence-orcad-drc]
+    rationale: "Via-in-Pad 会影响焊接、平整度和成本，必须有填孔/封孔工艺依据。"
+    check:
+      type: via-in-pad-process-confirmed
+    parameters:
+      filled_or_plugged_required: true
+      fab_confirmation_required: true
+    remediation: "改用狗骨扇出或获取目标工艺的填孔/封孔确认。"
+
+  - id: PWR-LOOP-001
+    domain: power
+    scope: region
+    severity: block
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, adi-power-layout-notes]
+    rationale: "DC-DC高频回路和反馈取样位置决定噪声、稳定性和温升。"
+    check:
+      type: switching-converter-critical-loop
+    parameters:
+      datasheet_required: true
+      loop_area_policy: minimize
+      switch_node_policy: compact
+      feedback_from: datasheet-defined
+    remediation: "依据控制器手册重新放置输入电容、开关节点、电感、整流器件、输出电容和反馈取样。"
+
+  - id: PWR-CURRENT-001
+    domain: power
+    scope: netclass
+    severity: block
+    status: conditional
+    evidence:
+      level: cross-platform
+      source_refs: [kicad-pcb-calculator, jlcpcb-capabilities]
+    rationale: "大电流线宽和铜厚必须由电流、允许温升和层结构计算。"
+    check:
+      type: current-capacity-calculated
+    parameters:
+      calculator_inputs_required: [current_a, copper_oz, layer, allowed_temperature_rise_c]
+      generic_width_override: forbidden
+    remediation: "保留线宽计算输入和结果，必要时增加铜厚、并行走线或过孔阵列。"
+
+  - id: ANA-KEEP-001
+    domain: analog
+    scope: region
+    severity: error
+    status: conditional
+    evidence:
+      level: cross-platform
+      source_refs: [kicad-pcb-editor, altium-pcb-design-rules, component-datasheet-required]
+    rationale: "模拟前端应避开开关节点和高 dv/dt 回路，并保持采样回路紧凑。"
+    check:
+      type: analog-region-noisy-node-separation
+    parameters:
+      datasheet_required: true
+      noisy_sources: [switch_node, gate_drive, motor_phase, high_speed_clock]
+    remediation: "重排敏感器件、回流和地平面，必要时增加局部 keepout或屏蔽。"
+
+  - id: RF-ANT-001
+    domain: rf
+    scope: region
+    severity: block
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required]
+    rationale: "天线和RF馈线必须服从芯片、天线和匹配网络的参考布局。"
+    check:
+      type: antenna-keepout-and-feedline
+    parameters:
+      reference_layout_required: true
+      impedance_policy: stackup-dependent
+      copper_keepout: datasheet-defined
+    remediation: "按照参考设计重排天线、馈线、地过孔栅栏和 keepout。"
+
+  - id: THM-001
+    domain: thermal
+    scope: component
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, jlcpcb-capabilities]
+    rationale: "散热焊盘、铜面积、导热过孔和器件间距影响结温和装配。"
+    check:
+      type: thermal-pad-and-copper-review
+    parameters:
+      datasheet_required: true
+      via_array_policy: datasheet-defined
+    remediation: "按封装和热阻目标更新焊盘、铜皮和导热过孔，并检查相邻器件温升风险。"
+
+  - id: DFM-DRILL-001
+    domain: dfm
+    scope: board
+    severity: block
+    status: conditional
+    evidence:
+      level: fabricator
+      source_refs: [jlcpcb-capabilities]
+    rationale: "钻孔、过孔、孔到孔和环宽必须满足具体工艺。"
+    check:
+      type: drill-and-annular-ring-by-fab
+    parameters:
+      common_via_hole_mm: 0.20
+      common_via_diameter_mm: 0.30
+      fab_floor_requires_process_confirmation: true
+      hole_to_hole_mm: 0.20
+      npth_min_mm: 0.50
+    remediation: "按目标工艺调整孔径、焊盘和间距，并重新运行 DRC。"
+
+  - id: DFM-MASK-001
+    domain: dfm
+    scope: board
+    severity: error
+    status: conditional
+    evidence:
+      level: fabricator
+      source_refs: [jlcpcb-capabilities]
+    rationale: "阻焊扩展、阻焊桥和开窗间距影响短路、焊接和可制造性。"
+    check:
+      type: solder-mask-by-fab
+    parameters:
+      expansion_policy: fab-defined
+      opening_to_trace_min_mm: 0.09
+      bridge_policy: fab-defined
+    remediation: "根据表面处理、颜色、铜厚和封装间距更新阻焊规则。"
+
+  - id: DFM-SILK-001
+    domain: dfm
+    scope: board
+    severity: warning
+    status: conditional
+    evidence:
+      level: fabricator
+      source_refs: [jlcpcb-capabilities]
+    rationale: "丝印必须可读且不能压焊盘或关键开窗。"
+    check:
+      type: silkscreen-legibility-and-clearance
+    parameters:
+      min_line_width_mm: 0.15
+      min_text_height_mm: 1.00
+      pad_to_silkscreen_min_mm: 0.15
+    remediation: "调整丝印线宽、字高、位号和极性标识，并进行装配视图复核。"
+
+  - id: DFM-EDGE-001
+    domain: dfm
+    scope: board
+    severity: block
+    status: conditional
+    evidence:
+      level: fabricator
+      source_refs: [jlcpcb-capabilities]
+    rationale: "板边和 V-Cut 附近的铜会影响铣边、分板和可靠性。"
+    check:
+      type: copper-to-edge-and-vcut
+    parameters:
+      copper_to_edge_min_mm: 0.20
+      vcut_to_copper_min_mm: 0.40
+    remediation: "移动走线、铺铜和焊盘，或根据具体工艺取得书面确认。"
+
+  - id: VER-SYNC-001
+    domain: verification
+    scope: project
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-schematic-to-pcb, easyeda-footprint-manager]
+    rationale: "原理图和 PCB 必须在器件、网络和焊盘层面一致。"
+    check:
+      type: schematic-pcb-netlist-diff
+    parameters:
+      component_count_delta: 0
+      net_count_delta: 0
+      pad_number_mismatch: 0
+    remediation: "修正原理图或 PCB 后重新同步和比较。"
+
+  - id: VER-DRC-001
+    domain: verification
+    scope: project
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-check-drc, kicad-pcb-editor, altium-pcb-design-rules, cadence-orcad-drc]
+    rationale: "PCB DRC 是规则一致性的必要证据。"
+    check:
+      type: pcb-drc-with-saved-report
+    parameters:
+      unresolved_block_errors: 0
+      waived_errors_require_reason: true
+      rule_version_required: true
+    remediation: "修复违规，或保留明确的工艺/设计豁免记录并由负责人复核。"
+
+  - id: VER-GERBER-001
+    domain: verification
+    scope: process
+    severity: block
+    status: verified
+    evidence:
+      level: official
+      source_refs: [easyeda-gerber-export, jlcpcb-capabilities]
+    rationale: "制造文件必须与原生工程、板框和层配置一致。"
+    check:
+      type: gerber-drill-outline-review
+    parameters:
+      flying_wires_reviewed: true
+      outline_dimension_reviewed: true
+      drill_map_reviewed: true
+      layer_mapping_reviewed: true
+      preview_2d_3d_reviewed: true
+    remediation: "重新导出制造文件，逐层检查 Gerber、钻孔、板框、阻焊和丝印。"
+
+  - id: VER-RECEIPT-001
+    domain: verification
+    scope: process
+    severity: block
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [operating-model, upstream-layout-skill-audit]
+    rationale: "没有工具输出和版本记录，就不能把设计声明为已验收。"
+    check:
+      type: evidence-receipts-complete
+    parameters:
+      required_artifacts: [schematic-check, pcb-drc, gerber-review, rule-version, project-hash]
+    remediation: "补齐检查输出、规则版本、工程哈希和未关闭问题清单。"

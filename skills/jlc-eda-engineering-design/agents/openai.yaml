@@ -1,0 +1,4 @@
+interface:
+  display_name: "嘉立创EDA工程绘板规范"
+  short_description: "嘉立创EDA原理图与PCB工程规则"
+  default_prompt: "使用 $jlc-eda-engineering-design 设计或审查原理图、PCB布局、布线和制造验收。"

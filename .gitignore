@@ -1,0 +1,7 @@
+# Local study copies. Sources and revisions are recorded in research/notes/.
+/research/pdf/
+/research/upstream/
+
+# Python cache
+__pycache__/
+*.py[cod]
