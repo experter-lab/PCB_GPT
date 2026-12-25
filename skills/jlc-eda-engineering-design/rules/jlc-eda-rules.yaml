@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.3.0
+skill_version: 0.4.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -34,6 +34,7 @@ source_policy:
     - ../../research/notes/upstream-lceda-layout-skill-audit.md
     - ../../research/notes/board-studies.md
     - ../../research/notes/board-atlas.md
+    - ../../research/notes/domain-roadmap.md
 rules:
   - id: SCH-NET-001
     domain: schematic
@@ -454,7 +455,7 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [component-datasheet-required, ti-tps54302, foc-board2]
+      source_refs: [component-datasheet-required, ti-tps54302, foc-board2, ti-lm5145, ti-tps61088]
     rationale: "DC-DC高频回路和反馈取样位置决定噪声、稳定性和温升。"
     check:
       type: switching-converter-critical-loop
@@ -463,7 +464,8 @@ rules:
       loop_area_policy: minimize
       switch_node_policy: compact
       feedback_from: datasheet-defined
-    remediation: "依据控制器手册重新放置输入电容、开关节点、电感、整流器件、输出电容和反馈取样。"
+      record: [switch_states, commutation_loop, local_capacitor_and_return, bias_dependent_capacitance, gate_loops, feedback_pickoff_and_return]
+    remediation: "按实际工作模式叠看开关状态，先收紧换流器件与高频电容的去回路径。逐一复核驱动环、SW 铜区、反馈取样与偏压下的有效电容。"
 
   - id: PWR-CURRENT-001
     domain: power
@@ -562,6 +564,38 @@ rules:
       via_array_policy: datasheet-defined
     remediation: "按封装和热阻目标更新焊盘、铜皮和导热过孔，并检查相邻器件温升风险。"
 
+  - id: DFM-HDI-001
+    domain: dfm
+    scope: board
+    severity: warning
+    status: blocked_until_context
+    evidence:
+      level: engineering-heuristic
+      source_refs: [nordic-ckaa-drills, jlcpcb-capabilities]
+    rationale: "同一钻孔总数可能来自不同的起止层组合。可加工性取决于孔跨层、焊盘连接和压合工艺。"
+    check:
+      type: drill-pair-and-stackup-review
+    parameters:
+      applies_to: [blind_via, buried_via, microvia, sequential_lamination]
+      record: [layer_pair, drill_file, tool_diameter, hole_count, pad_registration, lamination_sequence, fill_and_cap, fab_confirmation]
+    remediation: "按层对核对孔表、实际钻孔与铜层。核实板厂压合与填孔能力，再决定扇出、错孔或叠孔方案。"
+
+  - id: DFM-FLEX-001
+    domain: dfm
+    scope: region
+    severity: warning
+    status: blocked_until_context
+    evidence:
+      level: engineering-heuristic
+      source_refs: [nordic-nfc-flex, component-datasheet-required]
+    rationale: "弯折区域的应变与铜层位置、材料和使用方式有关。焊盘、开窗和补强边会改变局部刚度。"
+    check:
+      type: flex-bend-and-transition-review
+    parameters:
+      applies_to: [flex_circuit, rigid_flex_transition]
+      record: [bend_axis, bend_radius_mm, static_or_dynamic, cycle_target, material_stackup, coverlay, stiffeners, copper_and_holes, fab_confirmation]
+    remediation: "叠看弯折包络与铜、孔、开窗和补强边，调整过渡与走线。按实际材料和装配工况复查寿命依据。"
+
   - id: DFM-DRILL-001
     domain: dfm
     scope: board
@@ -630,6 +664,23 @@ rules:
       copper_to_edge_min_mm: 0.20
       vcut_to_copper_min_mm: 0.40
     remediation: "移动走线、铺铜和焊盘，或根据具体工艺取得书面确认。"
+
+  - id: ISO-BARRIER-001
+    domain: verification
+    scope: region
+    severity: warning
+    status: blocked_until_context
+    evidence:
+      level: engineering-heuristic
+      source_refs: [ti-isolation-evm, component-datasheet-required]
+    rationale: "跨隔离带的外层、内层、器件和机械结构分别影响空气间隙、爬电、固体绝缘及共模电流。"
+    check:
+      type: insulation-barrier-path-review
+    parameters:
+      applies_to: [safety_isolation, isolated_power, isolated_interface]
+      required_context: [product_standard_and_edition, clauses, insulation_class, working_voltage, transient_voltage, overvoltage_category, pollution_degree, material_group_and_cti, altitude, stackup]
+      record: [domain_pair, clearance_path, creepage_path, solid_insulation, intentional_coupling, slots_and_mechanics, test_evidence]
+    remediation: "依据适用条款逐对评估绝缘路径。重排隔离元件和铜区，逐层复查开槽、跨域电容与外壳，补齐试验依据后再判定。"
 
   - id: VER-SYNC-001
     domain: verification

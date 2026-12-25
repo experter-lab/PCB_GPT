@@ -1,5 +1,7 @@
 # PCB/原理图学习资料索引
 
+2026-12-26 · v0.4.0 增补八个专业领域，新增 25 份 PDF、硬件包和原生设计文件的来源、定位与 SHA-256。原件保存在本机 `research/upstream/domains/`。研究表按子题记录进度，整板复盘按独立设计计数。[八专业方向与实板读图](domain-roadmap.md) · [专项原件清单](measurements/domain-sources.csv)
+
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
 ## 资料分层

@@ -1,0 +1,26 @@
+domain,id,design,local_filename,locator,sha256,source_url
+D01,A1,TIPD176,TIDU535.pdf,表 1、§5.1 图 12、图 15,d72f7772466c001d902262722d7a004ec08fc784d56fa7a1e2b48952850b3f81,https://www.ti.com/lit/pdf/TIDU535
+D01,A2,TIPD176,TIDC770.zip,PCB/TIPD176_SCH_rev1.pdf 与 Altium_and_Gerbers_rev1.zip,a6c96b9a0db42ac9b655e6a3befad2161204d81f52e009c2bafa768dcf8b0b69,https://www.ti.com/lit/zip/TIDC770
+D01,A3,TIDA-01350,TIDUD08.pdf,图 6–8、§6.5 图 15,e8cc967dd68e9c0d71bb7df6736cf50fc736cbd95dbc2bde0bed85dc5be7a7d9,https://www.ti.com/lit/pdf/TIDUD08
+D02,P1,LM5145EVM-HD-20A,SNVU545.pdf,Rev A 图 8–9、17–21、24–25,ce880cdfabfddeeaa1ab73d4d480b8d42c79a4c9dc50cba09be9e2c87c3cfe8b,https://www.ti.com/lit/pdf/SNVU545
+D02,P2,LM5145EVM-HD-20A,SNVR500.zip,SV601326A.GTL/G1/G2/GBL/DRL 与 PcbDoc,86a2e0372d3a39a15928eed1b10bfbd3e2141179a155391ca3862a8811b8d006,https://www.ti.com/lit/zip/SNVR500
+D02,P3,LM5145,lm5145.pdf,SNVSAI4B §11.1 图 11-1,9916caabb1429cc97985e260e0d0b0ccce1850156ac31557c9be079f7dd00a9e,https://www.ti.com/lit/ds/symlink/lm5145.pdf
+D02,P4,TPS61088EVM-677,SLVUAF2.pdf,§3.2–3.3、图 2–10,a957c5e8842e86d83037f8da9ccfcbebce7c61cfae7981ff1f6e63f3c00bf46a,https://www.ti.com/lit/pdf/SLVUAF2
+D02,P5,TPS61088,SLVA790.pdf,Rev A §2.1–2.3 图 1–7,b461f0c1288053ef8d9194cf610be55feb417dae457f3df87ab87c64b6525320,https://www.ti.com/lit/pdf/SLVA790
+D03,H1,BeagleBone Black,BBB-SCH.pdf,D1 图纸第 3、7 页 DDR3L,8a19d0015a03e6858c5abefc8e83dce44a12ff2213f66576a1ac3b15ab5f4e8a,https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/BBB-SCH.pdf
+D03,H2,BeagleBone Black,BeagleBone Black_PCB_RevD_250403.DSN,RevD_250403，待核对 D1 的位号和引脚,624cb48cc8b19cfc5b4b021f73f22b0b4fb0332696a2305c01c5b67d8b6e5bec,https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/ALLEGRO/BeagleBone%20Black_PCB_RevD_250403.DSN
+D03,H3,BeagleBone Black,BeagleBone Black_PCB_RevD_250403.brd,RevD_250403，待核对 D1 的位号和引脚,f5c15631c7e5862c7cca810b12222ef36f09320018ad6a737bf1cefae37e41f5,https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/ALLEGRO/BeagleBone%20Black_PCB_RevD_250403.brd
+D04+D07,N1,nRF52840 DK 3.0.3,nRF52840-DK-3_0_3.zip,PCA10056 第 2、7–12 页与 PCA64110 第 1–3 页的 Schematic_And_PCB.pdf,3be2fb25452f0fa937501480427e4fe9f23297e032c62ed42f09f97e1e4fb115,https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/dev-kits/nrf52840-dk/nrf52840-development-kit---hardware-files-3_0_3.zip
+D05,M1,VESC BLDC_4,BLDC_4.sch,顶层与子页映射,71e963471fb4a10f68a12bd4fd58129a1155a03b8a44b37ca1f9671e1b27b3b5,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/BLDC_4.sch
+D05,M2,VESC BLDC_4,Power.sch,U3 DRV8302,6d37bafdc52c4f9282098dde46249ae93c429ac740e7fbcfb21b715b90292471,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/Power.sch
+D05,M3,VESC BLDC_4,mosfets.sch,Q1–Q6，R28/R29/R34/R35/R42/R43，R53/R54,0a3d51d47ffc954f0be0dddae19cd9bea5978dac1adc427ed18c2a24f89d9bd0,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/mosfets.sch
+D05,M4,VESC BLDC_4,BLDC_4.kicad_pcb,net 51、52、54–61,1caad1a118661cd69ec67cd2446ab8c365bbce098312b666382746d0ed7b1654,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/BLDC_4.kicad_pcb
+D05,M5,BQ76952EVM,SLUUC33.pdf,Rev A 图 3-8 至 3-10、5-1 至 5-11,2726e0242f42af7ff4d806882efa2db5adf875895d288a7ad7cf662afd503c87,https://www.ti.com/lit/pdf/SLUUC33
+D05,M6,DRV8353Rx-EVM,SLVUB79.pdf,Rev A 图 1、硬件配置，待复盘,5dbc304b7b8317a4cc9bcbf16533079aef18a56eef0cf8b629880dd67ce6a440,https://www.ti.com/lit/pdf/SLVUB79
+D06,I1,UCC12050EVM-022,SLUUBD5.pdf,Rev D §5.3、§5.8、第 10 页及图 8-1 至 8-4,ee62362beae445c7f0d60ad5e1d5f8e3837e12b9d1f0d14cf17eb180aca349f5,https://www.ti.com/lit/pdf/SLUUBD5
+D06,I2,ISO1410DWEVM,SLLU302.pdf,图 2–5，R4 和 D1,3b1b28d0d72bf133f03ee10d5d9edf1d6a238b221f214f46a6b38aa684e2fe1e,https://www.ti.com/lit/pdf/SLLU302
+D06,I3,ISO1042DWEVM,SLLU269.pdf,Rev A 图 4–5、§7.1，L1 和 R1/R5,aa1875275f53d77b680faa12171e2f2bda2f62d75f2f4e5692525aad66250089,https://www.ti.com/lit/pdf/SLLU269
+D07,F1,nRF52840-CKAA 1.0,nRF52840-CKAA-1_0.zip,Production files/nrf52840_ckaa_var1.DRR、TXT、TX1、TX2 及 GTL,bcae30ab779b7fc04f07f70e574988542e48d133330df6c3cafb774c0813d749,https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/reference-layouts/nrf52840-ckaa-reference-layout-1_0.zip
+D08,E1,Pixhawk FMUv2,PX4FMUv2.4.6.sch,第 1、5 页 U101、U505,0a6a7b08c7d4c4ea3ac40bd6c0941cfad76faafddd6259732ef2a671aa68dcd6,https://github.com/pixhawk/Hardware/blob/bbf3de5360f0e145645c40c170fe8c4f50865a6a/FMUv2/PX4FMUv2.4.6.sch
+D08,E2,Pixhawk FMUv2,PX4FMUv2.4.6.brd,!MPU_CS 与 MPU_DRDY,9e12c3446f324962dbf6c0e91f19632c0733b5ab9bddb755c0c29900916cbcf2,https://github.com/pixhawk/Hardware/blob/bbf3de5360f0e145645c40c170fe8c4f50865a6a/FMUv2/PX4FMUv2.4.6.brd
+D08,E3,TPS25750EVM,SLVUBY2.pdf,Rev A 第 12–16 页，图 6-1 至 6-6,0fa26680eff7d54bb0483707ec9f1a3d8656da3df80097017b450f299f54a737,https://www.ti.com/lit/pdf/SLVUBY2

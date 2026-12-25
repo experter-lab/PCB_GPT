@@ -1,8 +1,10 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本 0.3.0 · 2026-12-26
+版本 0.4.0 · 2026-12-26
 
-累计复盘 24 款独立设计。本版增加 4 款嘉立创EDA和 16 款 EAGLE 工程，从原理图追到 PCB 上的 133 条网，做了两次局部转角试改。新增 5 条试用规则，涉及装配选择、成排扇出、路径测量、功率铜和射频结构。实物与制造验证依各项目记录。[首轮复盘](../research/notes/board-studies.md) · [第二轮图集及逐网读数](../research/notes/board-atlas.md)
+v0.4.0 将研究和绘板按八个领域组织。本轮登记 25 份原件，复核同步降压与升压换流路径，按坐标重绘 VESC 栅极驱动网和 CKAA 钻孔图。规则集共 44 条，新增隔离、HDI、柔板三条需项目输入的人工检查，扩充电源回路复核记录。[研究路线与分级依据](../research/notes/domain-roadmap.md) · [原件与校验值](../research/notes/measurements/domain-sources.csv)
+
+截至 v0.3.0，两轮共复盘 24 款独立设计，第二轮从原理图追到 PCB 上的 133 条网，做了两次局部转角试改。[首轮复盘](../research/notes/board-studies.md) · [第二轮图集及逐网读数](../research/notes/board-atlas.md)
 
 ## 目标
 

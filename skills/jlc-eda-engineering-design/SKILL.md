@@ -1,6 +1,6 @@
 ---
 name: jlc-eda-engineering-design
-description: 用嘉立创EDA设计、复核或整理原理图和 PCB。适用于元件布局、扇出、走线杂乱、直角折返、过孔过多、差分对、开关电源、采样、RF、机械和制造验收。可从 .epcb2、单板工程 ZIP 或 board.json 定位布线问题。
+description: 用嘉立创EDA设计、复核或整理原理图和 PCB，按领域深拆公开工程并迭代绘板规则。适用于布局扇出、走线杂乱、直角折返、过孔过多、差分对、开关电源、模拟采样、RF、电机与 BMS、隔离、HDI、柔板和制造验收。可从 .epcb2、单板工程 ZIP 或 board.json 定位布线问题。
 metadata:
   short-description: 嘉立创EDA原理图与PCB工程绘板规范
 ---
@@ -8,6 +8,12 @@ metadata:
 # 嘉立创EDA工程化设计 Skill
 
 本 Skill 的目标是把电气意图、器件数据手册、目标板厂能力和嘉立创EDA的规则/检查入口连接成一条可复核的设计链。执行时优先读取项目内的规则文件和来源记录，再根据板卡类型加载相应参考资料。
+
+## 按领域选择研究和绘板任务
+
+- 画板前按电路功能选取 D01–D08，混合板可以同时选多个领域。原理图标出每个关键回路的源脚、负载、选装状态和回流，布局时先处理各领域共用的器件和边界。[领域执行细则](references/domain-profiles.md)
+- 用户要求继续深造或复盘实板时，按指定领域接续“下一步”一栏。未指定时按路线表的顺序推进。锁定原件版本，对照原理图与各铜层，记录关键位号、网络和可复查的读数，比较两种摆法或另一块母本。[八领域研究路线](../../research/notes/domain-roadmap.md)
+- 更新对应子题的证据等级、来源和规则适用范围。把原厂量测、几何提取、推算与本项目样板实测逐项标明。涉及安规、叠层或弯折时，缺失的设计输入列在交付记录中。[原件清单](../../research/notes/measurements/domain-sources.csv)
 
 ## 先确认的上下文
 
@@ -63,7 +69,6 @@ metadata:
 - 通用流程和门禁读取 [references/operating-model.md](references/operating-model.md)。
 - 原理图、封装、网名和同步读取 [references/schematic-rules.md](references/schematic-rules.md)。
 - 布局、叠层、回流和走线读取 [references/layout-routing-rules.md](references/layout-routing-rules.md)。
-- 电源、高速、模拟、RF和热设计读取 [references/domain-profiles.md](references/domain-profiles.md)。
 - 嘉立创EDA操作、规则入口和导出读取 [references/easyeda-execution.md](references/easyeda-execution.md)。
 - 规则字段定义和证据状态读取 [references/rule-schema.md](references/rule-schema.md)。
 - 规则来源短标识读取 [references/source-map.md](references/source-map.md)。
