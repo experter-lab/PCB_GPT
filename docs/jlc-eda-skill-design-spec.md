@@ -1,8 +1,8 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本：0.1.0
-日期：2026-12-25
-状态：初版已实现，待真实板卡验证
+版本 0.2.0 · 2026-12-26
+
+本版从原理图和实际 PCB 交叉提取布局与走线经验，用一份毫米快照和一份嘉立创EDA原生工程验证几何检查器。实物与制造验证依各项目记录。[实板复盘与原始资料](../research/notes/board-studies.md)
 
 ## 目标
 
@@ -37,6 +37,8 @@
 - `skills/jlc-eda-engineering-design/rules/jlc-eda-rules.yaml`：机器可读规则集
 - `skills/jlc-eda-engineering-design/references/`：原理图、布局、领域和嘉立创EDA执行细则
 - `skills/jlc-eda-engineering-design/scripts/validate_rules.py`：规则 schema 校验器
+- `skills/jlc-eda-engineering-design/scripts/audit_routes.py` 与 `route_input.py` 读取铜线、按坐标定位转角、列出绕行和过孔复核项。[运行方法与适用范围](../skills/jlc-eda-engineering-design/references/route-review.md)
+- `skills/jlc-eda-engineering-design/tests/test_routes.py` 覆盖转角、分支、多层、记录版本、输入边界和实板回归。
 
 ## 重要决策
 

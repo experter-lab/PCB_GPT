@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.1.0
+skill_version: 0.2.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -32,6 +32,7 @@ source_policy:
     - ../../research/notes/altium-official.md
     - ../../research/notes/cadence-official.md
     - ../../research/notes/upstream-lceda-layout-skill-audit.md
+    - ../../research/notes/board-studies.md
 rules:
   - id: SCH-NET-001
     domain: schematic
@@ -55,7 +56,7 @@ rules:
     evidence:
       level: official
       source_refs: [easyeda-schematic-no-connect, easyeda-schematic-drc]
-    rationale: "未使用引脚必须通过显式 No Connect 表达。"
+    rationale: "先按器件手册确定悬空、上拉、下拉、接地和保留脚要求。只有确认应悬空的脚才标 No Connect。"
     check:
       type: unconnected-pin-without-no-connect
     parameters: {}
@@ -120,6 +121,36 @@ rules:
       unresolved_block_errors: 0
     remediation: "逐项处理原理图错误，警告必须有书面解释。"
 
+  - id: SCH-PATH-001
+    domain: schematic
+    scope: net
+    severity: error
+    status: provisional
+    evidence:
+      level: cross-platform
+      source_refs: [rp2040-minimal, esp32s3-devkitc, foc-board2, ti-tps54302]
+    rationale: "串阻、保护阵列、分流器和跨页标签会把一条功能通道拆成数个网名。"
+    check:
+      type: functional-path-pin-walk
+    parameters:
+      required: [page, ref_pin, function, pad_net, direction, placement_intent]
+    remediation: "逐脚核对手册、符号与焊盘，画出完整通道，标明跨页端点、回流和元件放置要求。"
+
+  - id: SCH-READ-001
+    domain: schematic
+    scope: project
+    severity: warning
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [rp2040-minimal, esp32s3-devkitc, foc-board2]
+    rationale: "原理图的正交导线、标签和功能分块应支持从接口顺读到负载。"
+    check:
+      type: schematic-print-and-cross-probe
+    parameters:
+      views: [full_sheet, actual_size, cross_page]
+    remediation: "对齐同类引脚，错开四向交点，拉开位号与参数，标清可选装配和每组电容服务的引脚。"
+
   - id: PLC-MECH-001
     domain: placement
     scope: board
@@ -182,6 +213,21 @@ rules:
       datasheet_required: true
       keepout_policy: datasheet-defined
     remediation: "靠近器件时钟引脚布置，按参考设计处理地和 keepout。"
+
+  - id: PLC-ESCAPE-001
+    domain: placement
+    scope: region
+    severity: warning
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [rp2040-minimal, esp32s3-devkitc, foc-board2]
+    rationale: "引脚次序、窄口与过孔排的位置影响整组换层和折返。"
+    check:
+      type: fanout-and-channel-fit
+    parameters:
+      compare: [pin_order, bottleneck_mm, reference_plane, bends, vias, return_path]
+    remediation: "先试走通道两侧和最难一根。若通道不足，调整可移动器件朝向或位置，重排扇出再布中间各线。"
 
   - id: STK-PLANE-001
     domain: stackup
@@ -254,19 +300,53 @@ rules:
   - id: RTR-ANGLE-001
     domain: routing
     scope: board
+    severity: error
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [easyeda-routing-corner, foc-board2, route-review]
+    rationale: "本工程普通 PCB 连续走线要求零未解释直角和锐角折返。水平和竖直是合法方向。"
+    check:
+      type: same-net-layer-turn
+    parameters:
+      heading_step_deg: 45
+      turn_limit_deg: 90
+      tolerance_deg: 0.1
+      manual_review: [pad, via, junction, arc, special_structure]
+    remediation: "按坐标回看局部，普通拐弯重拉为两个 45° 或相切圆弧。逐个登记分支、焊盘和特殊结构的复核结论。"
+
+  - id: RTR-DIRECT-001
+    domain: routing
+    scope: net
     severity: advisory
     status: provisional
     evidence:
-      level: cross-platform
-      source_refs: [easyeda-routing-corner, upstream-layout-skill-audit]
-    rationale: "45°或圆弧通常更易审阅和布线，但软件支持的角度不代表必须统一禁用。"
+      level: engineering-heuristic
+      source_refs: [foc-board2, route-review]
+    rationale: "全为 45° 的线仍会出现碎折、远绕及过多换层。试用阈值只安排人工复核顺序。"
     check:
-      type: preferred-routing-geometry
+      type: linear-two-pad-detour
     parameters:
-      preferred_angles_deg: [45, 90]
-      acute_angle_policy: avoid
-      long_diagonal_review_mm: 3.0
-    remediation: "优先整理为 45°或圆弧，只有在接口、空间或工艺有理由时保留其他几何。"
+      review_detour_ratio: 1.5
+      review_vias: 3
+      short_jog_widths: 1.0
+    remediation: "在相同端点和约束下比较候选路径，优先改变扇出和走线通道，保留有时序、隔离或回流依据的绕行。"
+
+  - id: ANA-SHUNT-001
+    domain: analog
+    scope: region
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [ti-ina181, foc-board2]
+    rationale: "低阻分流器共用的载流铜段会把额外压降引入差分测量。"
+    check:
+      type: shunt-kelvin-and-adc-return
+    parameters:
+      applies_to: shunt-current-sense
+      evidence_views: [sense_pickoffs, force_path, amplifier_reference, adc_filter]
+    remediation: "从分流器规定的取样点分别引出两线，沿途核实共阻抗、输入配对、参考端与滤波回流。"
 
   - id: RTR-DIFF-001
     domain: high_speed
@@ -324,7 +404,7 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [component-datasheet-required, adi-power-layout-notes]
+      source_refs: [component-datasheet-required, ti-tps54302, foc-board2]
     rationale: "DC-DC高频回路和反馈取样位置决定噪声、稳定性和温升。"
     check:
       type: switching-converter-critical-loop
@@ -484,6 +564,7 @@ rules:
       component_count_delta: 0
       net_count_delta: 0
       pad_number_mismatch: 0
+      unmatched_pin_pad_net_tuples: 0
     remediation: "修正原理图或 PCB 后重新同步和比较。"
 
   - id: VER-DRC-001

@@ -26,6 +26,11 @@
 | `cadence-orcad-drc` | `research/notes/cadence-official.md` |
 | `jlcpcb-capabilities` | `research/notes/jlcpcb-capabilities.md` |
 | `component-datasheet-required` | 项目提供的器件官方数据手册、参考设计和 Layout Guidelines。未提供时规则保持条件化。 |
-| `adi-power-layout-notes` | `research/notes/source-index.md` 中记录的 ADI MT-031、AN-1142 和相关公开应用笔记。部分 ADI 页面可能受 CDN 访问控制，使用可访问的官方版本。 |
+| `foc-board2` | [案例 1、3](../../../research/notes/board-studies.md) · 上游 Case 1 毫米快照、Case 4 原生 PCB 和五页原理图 |
+| `rp2040-minimal` | [案例 2](../../../research/notes/board-studies.md) · Raspberry Pi R3-S1，硬件手册图 5–11 与实际铜段 |
+| `esp32s3-devkitc` | [案例 4](../../../research/notes/board-studies.md) · 乐鑫 V1.1 原理图与 PCB |
+| `ti-tps54302` | [案例 3](../../../research/notes/board-studies.md) · TI SLVSDG6C 表 4-1、§7.4 与 SLVUAP9B 图 3-1、3-2、4-1 |
+| `ti-ina181` | [案例 3](../../../research/notes/board-studies.md) · TI SBOS793H 表 5-1 与图 8-11 |
+| `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
 | `operating-model` | `references/operating-model.md` |
 | `upstream-layout-skill-audit` | `research/notes/upstream-lceda-layout-skill-audit.md` |
