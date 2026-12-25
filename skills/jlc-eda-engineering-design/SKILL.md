@@ -43,7 +43,8 @@ metadata:
 
 ## 每次画板或整理布线时
 
-- 先按 [原理图](references/schematic-rules.md) 和 [布局布线](references/layout-routing-rules.md) 建立端点及通道计划。参考相近拓扑的 [实板读图笔记](../../research/notes/board-studies.md)，取用其判断方法，尺寸按当前项目计算。
+- 按拓扑选一个相近案例，记录可借鉴的摆法和本板不同的约束。电机控制、主控最小系统、降压和 USB 双口看[首轮读图笔记](../../research/notes/board-studies.md)。密集扇出、直角试改、模拟测量、接口选装与 RF 看[20 款工程图集](../../research/notes/board-atlas.md)。
+- 先按装配状态追到外部脚，按焊盘物理顺序试摆每排两端和换排位置。把主路径、支路、弧线、通孔焊盘换层与多边形分别记录。见[原理图](references/schematic-rules.md)和[布局布线](references/layout-routing-rules.md)。
 - PCB 普通连续线以横、竖和 45° 斜向走线，转向用 45° 或相切圆弧。交付前将未解释的直角和锐角折返清零。分支、孔盘、调长与特殊结构逐项回看。
 - 有源文件时，布线前后从仓库根执行 `python -X utf8 -B skills/jlc-eda-engineering-design/scripts/audit_routes.py "板文件.epcb2"`，按 [审查说明](references/route-review.md) 处理坐标、图元 ID、绕行比与覆盖范围。保留两版路径图和关键网络差异。仅有图片时记录图层与人工读图范围。
 - 在全板、单层与局部三个尺度复看。比较同一电气路径上的过孔、折点、长度和回流，记录保留绕行的理由。下一次改规则时把误报或漏报加入回归样例。

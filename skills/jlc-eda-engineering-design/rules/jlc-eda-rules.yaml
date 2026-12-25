@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.2.0
+skill_version: 0.3.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -33,6 +33,7 @@ source_policy:
     - ../../research/notes/cadence-official.md
     - ../../research/notes/upstream-lceda-layout-skill-audit.md
     - ../../research/notes/board-studies.md
+    - ../../research/notes/board-atlas.md
 rules:
   - id: SCH-NET-001
     domain: schematic
@@ -151,6 +152,22 @@ rules:
       views: [full_sheet, actual_size, cross_page]
     remediation: "对齐同类引脚，错开四向交点，拉开位号与参数，标清可选装配和每组电容服务的引脚。"
 
+  - id: SCH-OPTION-001
+    domain: schematic
+    scope: project
+    severity: warning
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [atlas-current, atlas-analog, atlas-branches]
+    rationale: "同一套铜线在不同跳线、选装器件和电压域下会形成不同的实际通路。"
+    check:
+      type: assembly-variant-pin-walk
+    parameters:
+      applies_to: [solder_bridge, optional_connector, configurable_sensor, level_shifter]
+      record: [assembly_state, source_pin, destination_pin, supply_domain, connected_branches, open_stubs]
+    remediation: "把选装状态和电压域标在图旁，沿每种有效装配追到实际外部脚，逐项核对悬支、上拉与保护路径。"
+
   - id: PLC-MECH-001
     domain: placement
     scope: board
@@ -229,6 +246,22 @@ rules:
       compare: [pin_order, bottleneck_mm, reference_plane, bends, vias, return_path]
     remediation: "先试走通道两侧和最难一根。若通道不足，调整可移动器件朝向或位置，重排扇出再布中间各线。"
 
+  - id: PLC-BANK-001
+    domain: placement
+    scope: region
+    severity: advisory
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [atlas-placement]
+    rationale: "背面连接器、多排触点和成组串阻的逻辑次序与物理落点可能不同。"
+    check:
+      type: ordered-bank-breakout-trial
+    parameters:
+      applies_to: [multirow_connector, resistor_bank, repeated_channel]
+      compare: [contact_face, instance_pad_id, top_view_order, row_ends, row_transition, vias, narrowest_channel]
+    remediation: "把两端投到同一顶视图，按落点分排。先试每排首末与换排信号，从连接器反推阻容位置和方向。"
+
   - id: STK-PLANE-001
     domain: stackup
     scope: board
@@ -304,7 +337,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [easyeda-routing-corner, foc-board2, route-review]
+      source_refs: [easyeda-routing-corner, foc-board2, route-review, atlas-corners]
     rationale: "本工程普通 PCB 连续走线要求零未解释直角和锐角折返。水平和竖直是合法方向。"
     check:
       type: same-net-layer-turn
@@ -313,7 +346,7 @@ rules:
       turn_limit_deg: 90
       tolerance_deg: 0.1
       manual_review: [pad, via, junction, arc, special_structure]
-    remediation: "按坐标回看局部，普通拐弯重拉为两个 45° 或相切圆弧。逐个登记分支、焊盘和特殊结构的复核结论。"
+    remediation: "按坐标叠加孔盘及实宽。碎段先求两侧延长线交点，普通直角试两个 45° 或相切圆弧。记录汇接依据、边距变化和整网复测。"
 
   - id: RTR-DIRECT-001
     domain: routing
@@ -322,7 +355,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [foc-board2, route-review]
+      source_refs: [foc-board2, route-review, atlas-corners, atlas-analog]
     rationale: "全为 45° 的线仍会出现碎折、远绕及过多换层。试用阈值只安排人工复核顺序。"
     check:
       type: linear-two-pad-detour
@@ -331,6 +364,23 @@ rules:
       review_vias: 3
       short_jog_widths: 1.0
     remediation: "在相同端点和约束下比较候选路径，优先改变扇出和走线通道，保留有时序、隔离或回流依据的绕行。"
+
+  - id: RTR-PATH-001
+    domain: routing
+    scope: net
+    severity: warning
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [atlas-interfaces, atlas-placement, atlas-branches]
+    rationale: "整网铜长会包含支路，直线小计会遗漏弧段，器件通孔也能连接两层。"
+    check:
+      type: routed-path-coverage-review
+    parameters:
+      applies_to: [timing_path, differential_pair, multidrop, curved_route, plated_through_pad]
+      record: [source_pad, target_pad, series_parts, branch_points, straight_mm, arc_mm, layer_transitions, reference_planes]
+      compare_delay_with: project_timing_budget
+    remediation: "从源到指定负载逐段复测，将支路另列。核对弧段、过孔和通孔焊盘的实际换层，按叠层及时延预算决定调长。"
 
   - id: ANA-SHUNT-001
     domain: analog
@@ -431,6 +481,22 @@ rules:
       generic_width_override: forbidden
     remediation: "保留线宽计算输入和结果，必要时增加铜厚、并行走线或过孔阵列。"
 
+  - id: PWR-COPPER-001
+    domain: power
+    scope: region
+    severity: warning
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [atlas-current, atlas-placement]
+    rationale: "仅量中心线会漏掉多边形供电、并脚处窄颈和分流器上的共用载流段。"
+    check:
+      type: filled-copper-and-pickoff-review
+    parameters:
+      applies_to: [polygon_power_path, parallel_power_pins, sense_pickoff]
+      inspect_after_refill: [pad_exits, minimum_cross_section, copper_boundary, pickoff_points, return_path]
+    remediation: "重铺铜后从每个功率脚走到负载和回流点，量最窄截面。独立标注取样分叉及共享铜段，按项目电流和压降预算复核。"
+
   - id: ANA-KEEP-001
     domain: analog
     scope: region
@@ -463,6 +529,22 @@ rules:
       impedance_policy: stackup-dependent
       copper_keepout: datasheet-defined
     remediation: "按照参考设计重排天线、馈线、地过孔栅栏和 keepout。"
+
+  - id: RF-STRUCTURE-001
+    domain: rf
+    scope: region
+    severity: warning
+    status: provisional
+    evidence:
+      level: engineering-heuristic
+      source_refs: [atlas-branches]
+    rationale: "实际线圈、跨层桥与馈线可能分布在匹配器件两侧的多个网名中。"
+    check:
+      type: functional-copper-boundary-review
+    parameters:
+      applies_to: [printed_coil, antenna_matching, selectable_feed]
+      record: [matching_components, copper_geometry, layer_bridges, reference_and_keepout, assembly_state]
+    remediation: "跨越匹配器件标出功能铜边界。整理邻线时保留该区域，需改形时按参考布局、叠层与成品测量复核。"
 
   - id: THM-001
     domain: thermal

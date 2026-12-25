@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-平台资料检索于 2026-12-25。2026-12-26 增补双电机板、Raspberry Pi、TI 与乐鑫的原理图和 PCB 对照，含原始资料链接、版本、校验值与三张坐标重绘图。[实板案例索引](board-studies.md)
+平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
 ## 资料分层
 

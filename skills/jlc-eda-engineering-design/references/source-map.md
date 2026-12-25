@@ -32,5 +32,11 @@
 | `ti-tps54302` | [案例 3](../../../research/notes/board-studies.md) · TI SLVSDG6C 表 4-1、§7.4 与 SLVUAP9B 图 3-1、3-2、4-1 |
 | `ti-ina181` | [案例 3](../../../research/notes/board-studies.md) · TI SBOS793H 表 5-1 与图 8-11 |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
+| `atlas-corners` | [B02、B15 局部试改](../../../research/notes/board-atlas.md) · [43 处转角坐标与焊盘距离](../../../research/notes/measurements/turns.csv) |
+| `atlas-interfaces` | [B01–B04](../../../research/notes/board-atlas.md) · PCIe、串阻分段、USB 圆弧和以太网支路 |
+| `atlas-placement` | [B05–B08](../../../research/notes/board-atlas.md) · 排针分支、背面 FPC 映射、PWM 扇出和并脚驱动 |
+| `atlas-current` | [B09–B12](../../../research/notes/board-atlas.md) · 开关多边形、相电流、分流取样与 RTD 接法 |
+| `atlas-analog` | [B13–B16](../../../research/notes/board-atlas.md) · 定时、运放反馈、DAC 分支和双电压域 |
+| `atlas-branches` | [B17–B20](../../../research/notes/board-atlas.md) · 测试点、CAN 跳线、天线馈线和 NFC 线圈 |
 | `operating-model` | `references/operating-model.md` |
 | `upstream-layout-skill-audit` | `research/notes/upstream-lceda-layout-skill-audit.md` |
