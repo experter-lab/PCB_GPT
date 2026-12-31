@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.11.0
+skill_version: 0.12.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -730,6 +730,30 @@ rules:
       after_refill: [sum_copper_union, per_layer_overlap, output_reference_gaps, local_ground_connectivity, ground_necks_and_spokes, mask_and_drill]
       validation: [capacitance_corners, noise_gain, stability, loaded_gain, output_swing, small_signal_bandwidth, step_response, fixture_and_termination]
     remediation: "先核偏置和装配，再试反馈阻容朝向、输入线宽及分层边界。对照实宽铜图，追到输出负载及返回点。按实际器件模型、补偿公差和测试接法复核增益、噪声与稳定性。"
+
+  - id: ANA-ADC-001
+    domain: analog
+    scope: region
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, ti-adc-rtd, ti-adc-wideband, ti-adc-reference]
+    rationale: "比率测量受激励与取样共用铜、两组滤波响应和交换后建立时间影响。开关电容基准在采样相位末端的残差会引入增益误差。"
+    check:
+      type: adc-input-reference-and-settling-review
+    parameters:
+      applies_to: precision_adc_with_external_reference
+      operating_point: [input_span, source_impedance_each_leg, common_mode, pga, reference_range, clock_tree, modulator_rate, output_rate, filter_mode, channel_sequence]
+      reference_examples:
+        ADS1247: buffered_ratiometric
+        ADS127L11: switched_capacitor_optional_refp_precharge
+      ratiometric: [force_sense_split_each_land, shared_copper_resistance, reference_resistor_tolerance_and_drift, excitation_compliance, current_swap_and_settling, lead_imbalance]
+      switched_capacitor: [sample_window, precharge_state_and_fine_window, refn_return, residual_charge, driver_stability, effective_capacitance_and_esr]
+      filter: [series_and_source_impedance, differential_and_common_mode_caps, mismatch_corners, interference_spectrum, common_to_differential_error]
+      after_refill: [pin_groups, assembly_and_unfitted_stubs, capacitor_to_pin_strokes, returns_each_layer, ground_vias, copper_gaps, silk_and_mask, drc_delta]
+      validation: [input_referred_error_budget, analog_settling, digital_latency, calibration, noise_record, bench_conditions]
+    remediation: "分开画出两路激励和取样，在焊盘上标出汇合处。标出驱动、反馈与储能回路，试换共模和差模电容的次序。按装配实况重铺并复查返回孔、异网间距、滤波失配和基准建立余量。"
 
   - id: RF-ANT-001
     domain: rf

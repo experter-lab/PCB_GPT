@@ -11,6 +11,15 @@ D01,A9,TIDA-01350,TIDRUQ5.pdf,TIDA-01350_E2.PcbDoc 分层图第 1–6 页与书�
 D01,A10,TIDA-01350,TIDRUQ6.zip,TIDA-01350_E2.cam 仅核归档格式与版本,a55bb1e4c2fe32cf394d8fe58d9b9d5c4ebc91bc0d8eaa02b600e8fb72f92700,https://www.ti.com/lit/zip/TIDRUQ6
 D01,A11,LMH5401,lmh5401.pdf,SBOS710D §5 引脚、§11.1 和图 78–79 地参考要求,d6458905e26469feee2bcb6b13aa9b4d55e442943b57515276f73b2e5c09ef71,https://www.ti.com/lit/ds/symlink/lmh5401.pdf
 D01,A12,SFH 213,sfh-213.pdf,v1.4 第 5、7、9、10 页 结电容、阴极标记与推荐焊盘,e3ad10679cc6c497d08a6c1cf5941ca2ffaa01206cf9dd03b5ee1a5aff416eab,https://look.ams-osram.com/m/236756eb2a4c9193/original/SFH-213.pdf
+D01,A13,TIPD120,SLAU520.pdf,SLAU520A §3.1–3.2、图 9/11/13–17/19。三线制采样、滤波、噪声与误差,76093d7236898545d728dbb93e1929dee69b344d677fb5b8431f680a11428bdc,https://www.ti.com/lit/pdf/SLAU520
+D01,A14,TIPD120,TIDR286.pdf,第 1 页。U3、J3、R5/R7、R8–10、C14–19,85e85c7fc7275894785019f7160203aa708d61bf519b31300a713307b0e3527e,https://www.ti.com/lit/pdf/TIDR286
+D01,A15,TIPD120,TIDR287.pdf,第 1 页 BOM 第 5–8、16–18 项。阻容标称值、容差和料号,264065caddd679060bd7c1d5598f5d2c2fdd1490e43b601821f23c54a6305bd8,https://www.ti.com/lit/pdf/TIDR287
+D01,A16,TIPD120 Rev A,SLAC590.zip,PCB/Altium_and_GERBERs_revA.zip 内 PcbDoc、SchDoc、GTL、GBL 与 TXT。另核原理图与 BOM_revA.xlsx,b544341a01519482ea3d78452a5a00acc6ac91d3d5382896dbfb32099576ac56,https://www.ti.com/lit/zip/SLAC590
+D01,A17,ADS1247,ads1247.pdf,SBAS426H 第 9、29、33、37、81 页。表 8 与表 49、缓冲、建立和 IDAC 交换,08b29c91036dd059affa7268776a188fc50572886312d029bde67b8c18508796,https://www.ti.com/lit/ds/symlink/ads1247.pdf
+D01,A18,ADS127L11EVM-PDK,SBAU351.pdf,2021-04 第 6–9、17–20 页。输入、基准选择与 PHI 时钟,1cd98124b8ad4f5144da9163b294c6b2945a8e51c3734252d23eafacb87f0281,https://www.ti.com/lit/pdf/SBAU351
+D01,A19,ADS127L11EVM DC105A,SBAM517.zip,2021-12-02 DC105 A 001 原理图与 BOM。加工图、四层 Gerber、IPC-D-356A 和钻孔,d059e8f122ac583826c0a0e319709d5d0d17b64fcd67b77e6fd39a2721300851,https://www.ti.com/lit/zip/SBAM517
+D01,A20,ADS127L11,ads127l11.pdf,SBAS946C 第 8、33–34、37、77 页。基准负载、采样窗口、时钟、滤波延迟与布局,1c4bd9a4a675a3c54ed6651029258783a1b145c75d8679fcf7cc4bee6f191da7,https://www.ti.com/lit/ds/symlink/ads127l11.pdf
+D01,A21,REF6225,ref6225.pdf,SBOS748 第 3、23、28 页。图 52、61。输出稳定区和反馈返回走线,7774974cb59ea698cedb8ca11f5ca35730615232902ae19077fe4b1208631b09,https://www.ti.com/lit/ds/symlink/ref6225.pdf
 D02,P1,LM5145EVM-HD-20A,SNVU545.pdf,Rev A 图 8–9、17–21、24–25,ce880cdfabfddeeaa1ab73d4d480b8d42c79a4c9dc50cba09be9e2c87c3cfe8b,https://www.ti.com/lit/pdf/SNVU545
 D02,P2,LM5145EVM-HD-20A,SNVR500.zip,SV601326A.GTL/G1/G2/GBL/DRL 与 PcbDoc,86a2e0372d3a39a15928eed1b10bfbd3e2141179a155391ca3862a8811b8d006,https://www.ti.com/lit/zip/SNVR500
 D02,P3,LM5145,lm5145.pdf,SNVSAI4B §11.1 图 11-1,9916caabb1429cc97985e260e0d0b0ccce1850156ac31557c9be079f7dd00a9e,https://www.ti.com/lit/ds/symlink/lm5145.pdf

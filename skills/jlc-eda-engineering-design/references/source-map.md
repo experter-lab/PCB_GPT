@@ -4,6 +4,9 @@
 
 | 标识 | 来源 |
 |---|---|
+| `ti-adc-rtd` | A13–A17，TIPD120 Rev A 设计指南、原理图、BOM、原生工程与 ADS1247 手册表 49。核电流交换、采样落点与比率误差。[试改与误差预算](../../../research/notes/adc-reference.md) |
+| `ti-adc-wideband` | A18–A19，SBAU351 和 DC105 A 001 原理图、物料、IPC、加工图、四层铜与孔。按实装件追 R35/R56 选装支路。[逐段测量](../../../research/notes/measurements/dc105a-adc.json) |
+| `ti-adc-reference` | A20 §8.3.2–3、§9.4 和 A21 图 52、61。核调制时钟、预充电、REFN 返回、输出电容稳定区与反馈接点。[手册定位](../../../research/notes/measurements/domain-sources.csv) |
 | `sfh213-pad-map` | A2 图纸 PD1 符号、PcbDoc 和 NC 钻孔。A12 第 9–10 页阴极标记和推荐焊盘。跨库按 A/K 核查脚号和孔径。[SFH 213 映射](../../../research/notes/photodiode-tia.md) |
 | `ti-tia-amplifiers` | A5 OPA320 §8.1.1 输入和反馈电容、§10 布局。A11 LMH5401 §5 反馈输出与信号输出、§11.1 输入输出脚下的完整地层。[原件定位](../../../research/notes/measurements/domain-sources.csv) |
 | `ti-tia-pair` | A1–A4 单端与差分指南、TIPD176 Rev 1 铜图与 BOM。A6–A9 的 E2 001 原理图、BOM、加工图及六层图。A10 仅查包内容。[两板及八版试改](../../../research/notes/photodiode-tia.md) |

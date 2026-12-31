@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2026-12-31 · v0.11.0 已登记 68 项领域原件。本轮补入两款光电跨阻放大器的物料、器件手册和 E2 板级图纸等九份资料。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
+2026-12-31 · v0.12.0 已登记 77 项领域原件。本轮补入 TIPD120 与 ADS127L11EVM 的设计包、图纸、BOM 和基准驱动资料共九项。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [24 位 ADC 基准与滤波](adc-reference.md) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
