@@ -44,6 +44,10 @@
 | `ti-lm5145` | TI SNVSAI4B 图 11-1、SNVU545A 图 19–25，降压换流与驱动回路。[D02 · P1–P3](../../../research/notes/domain-roadmap.md) |
 | `lm5145-evm-ipc-gerber-topology` | TI SNVR500 Rev A 的原理图、IPC-D-356A、GTL/G1/G2/GBL 和钻孔资料配准。用于分开记录电容输入滤波位置、焊盘边缘间距与逐层铜连接。[D02 · P2](../../../research/notes/domain-roadmap.md) |
 | `ti-tps61088` | TI SLVUAF2 图 2、3、7–10，SLVA790A 图 1–7，升压输出回路与偏压降容。[D02 · P4–P5](../../../research/notes/domain-roadmap.md) |
+| `ti-flyback-rcd` | P6–P10。SNVU629 表 1、2 和图 7–9、28，BMC029A 变体 001 与 PCB，SNVA866A 图 3-2、4-6，SSZTCV6 图 2，LM5155x 保护选项。核 RCD、反馈注入与实装偏置。[原理图和试改](../../../research/notes/flyback.md) |
+| `ti-flyback-psr` | P13–P15。SNVU592D 图 8–9、16–21，BSR033A 001 设计包与铜、钻孔，LM5180-Q1 §7.3.3、7.3.8、8.2.1.2.5、10.1。核采样时机、串联钳位和网类间距。[逐层读数](../../../research/notes/measurements/bsr033a-flyback.json) |
+| `flyback-magnetics` | P6、P8 和 Würth 750317933 线上图纸 00、6A 的绕组、漏感夹具和绝缘声明。P16 第 1–2 页 YA8779 工作并脚、偏置电感及推荐焊盘。[图纸链接及交叉核对](../../../research/notes/flyback.md) |
+| `flyback-semiconductors` | P11、P12、P17–P19。CSD19533Q5A 第 3 页和图 5 的输出电荷与电容，SS10P4 和 FSV340AF 反压，DFLZ24 测试电流，CMDD4448 重复和单脉冲限值。[原件定位](../../../research/notes/measurements/domain-sources.csv) |
 | `beaglebone-black-ddr3l` | BeagleBoard 固定提交 `c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca`。H1 原理图 D1，H2/H3 原件标记 RevD_250403，H6 BOM 标记 RevD_250421。H3 经 KiCad 10.0.9 导入，保存 22 网逐段坐标、摆位比较和局部试改。[D03 实板记录](../../../research/notes/beaglebone-ddr.md) |
 | `ti-am335x-ddr3-routing` | TI SPRS717L Rev L §7.7.2.3 第 170–188 页，表 7-59、7-61/62、7-66–69，图 7-67。AM335x DDR3/DDR3L 的配置、参考面、回流旁路、分组与上限。[H4 原件](../../../research/notes/measurements/domain-sources.csv) |
 | `ti-am335x-gpevm-16a` | H8、H9 中 3H0002 Rev 1.6A 的原理图、BOM、双面装配图、BRD 与设计表。按 50 网几何重建两颗同面 x8 的数据组和共享组。[工程复盘](../../../research/notes/gp-evm-ddr.md) |

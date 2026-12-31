@@ -36,6 +36,10 @@ python -X utf8 -B $pins "$data/dc105a-adc.json"
 python -X utf8 -B $pins "$data/tipd176-tia.json"
 python -X utf8 -B $tool "$data/tipd176-tia.json"
 python -X utf8 -B $pins "$data/tida-01350-tia.json"
+python -X utf8 -B $pins "$data/bsr033a-flyback.json"
+python -X utf8 -B $tool "$data/bsr033a-flyback.json"
+python -X utf8 -B $pins "$data/bmc029a-flyback.json"
+python -X utf8 -B $tool "$data/bmc029a-flyback.json"
 python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_board2/input/FOC_LL_Board2.zip' --checks "$data/foc-board2-pins.json"
 ```
 
@@ -48,6 +52,8 @@ python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_bo
 TIDA-010208 的 27 组端子覆盖分流、滤波、主功率管和预放。走线命令只读基线的 22 段线与 88 个局部载流孔。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_bms_evidence.py` 可复算 A–E 的关键几何量和取样路径。DRC 数字来自分析副本的实跑记录。[试摆与回读](../../../research/notes/bq76952-bms.md)
 
 TIDA-050047 用历史板的原始并脚名。29 组端子匹配，几何命令对两条 CC 线报两处盘内直角，预期退出 1。运行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_pd_evidence.py` 复算九版路径、端点实宽和铜边距。比较 DRC 时先核同一对图元的距离变化，再看新增项。A 版沿用相同线段和地盘，净距从 0.1270 缩到 0.0794 mm。[落点与变宽位置](../../../research/notes/usb-c-pd.md)
+
+BSR033A、BMC029A 原板分别有 18、26 组端子。几何命令读取原线，分别报三个直角、四个直角加一个锐角折返，预期均退出 1。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_flyback_evidence.py` 重放两板 A–H 的线段和移件。检查固定截面线长、孔内转角、取样路径及电气估算，依据保存的铜岛、最近点与 DRC 差异复核转换结果。[反激试改和记录范围](../../../research/notes/flyback.md)
 
 TIPD120 原板 9 组端子，几何审查有 6 处直角，预期退出 1。DC105A 仅收录 68 个端子和 64 段选线，检查 20 组关系。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_adc_evidence.py` 重放 A–I 的线段与焊盘变化。F–I 铜几何相同，版本差异在丝印。铜连通和 DRC 用已存测量值复核。[量测方法与局限](../../../research/notes/adc-reference.md)
 
