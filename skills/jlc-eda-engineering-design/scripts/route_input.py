@@ -33,6 +33,36 @@ class Via:
     net: str
     center: Point
     diameter: float
+    pad_layers: frozenset[int] | None = None
+    unresolved_rule: str = ""
+    span: tuple[int, int] | None = None
+    drill: float | None = None
+
+    def covers(self, layer: int, at: Point) -> bool:
+        if self.unresolved_rule or (self.pad_layers is not None and layer not in self.pad_layers):
+            return False
+        return math.dist(self.center, at) <= self.diameter / 2
+
+
+@dataclass(frozen=True)
+class SurfacePad:
+    name: str
+    net: str | None
+    layer: int
+    center: Point
+    shape: str
+    size: Point
+
+    def edge_distance(self, at: Point) -> float:
+        """Signed distance to the component land boundary, negative inside."""
+        width, height = self.size
+        if self.shape == "C":
+            return math.dist(at, self.center) - width / 2
+        dx = abs(at[0] - self.center[0]) - width / 2
+        dy = abs(at[1] - self.center[1]) - height / 2
+        if dx <= 0 and dy <= 0:
+            return max(dx, dy)
+        return math.hypot(max(0, dx), max(0, dy))
 
 
 @dataclass
@@ -43,6 +73,7 @@ class Board:
     curves: Counter = field(default_factory=Counter)
     other_copper: set = field(default_factory=set)
     unassigned: int = 0
+    surface_pads: list[SurfacePad] = field(default_factory=list)
 
 
 def number(x):
@@ -110,6 +141,7 @@ def layer_number(key):
 def native(text):
     records = active_records(text)
     layers = {layer_number(i): obj["layerType"] for t, i, obj in records if t == "LAYER"}
+    copper = frozenset(i for i, kind in layers.items() if kind in COPPER)
     board = Board()
     for kind, key, obj in records:
         if kind == "DELETE_DOC" and obj["isDelete"]:
@@ -139,23 +171,80 @@ def native(text):
             board.lines.append(Line(key, net, layer, a, b, number(obj["width"]) * MIL))
         elif kind == "VIA":
             center = point((obj["centerX"], obj["centerY"]), MIL)
-            board.vias.append(Via(key, net, center, number(obj["viaDiameter"]) * MIL))
+            # V3 names a design rule for the layer pair. The via type describes stitching.
+            rule = obj.get("ruleName", "")
+            hidden = obj.get("unusedInnerLayers", [])
+            if (not isinstance(rule, str) or not isinstance(hidden, list)
+                    or any(type(i) is not int for i in hidden)):
+                raise ValueError(f"invalid via rule or hidden layers for {key}")
+            board.vias.append(Via(key, net, center, number(obj["viaDiameter"]) * MIL,
+                                  copper.difference(hidden), rule))
         else:
             board.curves[net] += 1
     return board
+
+
+def snapshot_pad_layers(row, layer_count):
+    """Return layers with lands inside a physical drill span, or None for legacy through vias."""
+    if "span" not in row and "pad_layers" not in row:
+        return None
+    span = row.get("span")
+    if (not isinstance(span, list) or len(span) != 2
+            or any(type(i) is not int or not 1 <= i <= layer_count for i in span)
+            or span[0] == span[1]):
+        raise ValueError(f"invalid physical span for {row['id']}")
+    drilled = range(min(span), max(span) + 1)
+    if "pad_layers" not in row:
+        return frozenset(drilled)
+    lands = row["pad_layers"]
+    if (not isinstance(lands, list) or any(type(i) is not int or i not in drilled for i in lands)
+            or len(set(lands)) != len(lands)):
+        raise ValueError(f"invalid pad layers for {row['id']}")
+    return frozenset(lands)
+
+
+def surface_pad(row, layer_count):
+    layer = row["layer_id"]
+    shape = row["shape"]
+    size = point(row["size_mm"])
+    if (type(layer) is not int or layer not in (1, layer_count) or min(size) <= 0
+            or shape not in ("C", "R") or (shape == "C" and size[0] != size[1])):
+        raise ValueError("expected a round or axis-aligned rectangular surface land")
+    return SurfacePad(f"{row['ref']}.{row['pad']}", row["net"], layer,
+                      point(row["at_mm"]), shape, size)
 
 
 def snapshot(text):
     doc = json.loads(text)
     if doc["schema_version"] != "1.0":
         raise ValueError("expected a v1.0 board.json snapshot")
+    if not isinstance(doc["vias"], list) or any(not isinstance(row, dict) for row in doc["vias"]):
+        raise ValueError("expected a list of via records")
     board = Board()
     for row in doc["lines"]:
         board.lines.append(Line(row["id"], row["net"], row["layer_id"], point(row["start_mm"]),
                                 point(row["end_mm"]), number(row["width_mm"])))
+    layer_count = 0
+    meta = doc.get("metadata")
+    measure_lands = isinstance(meta, dict) and meta.get("terminal_geometry") == "axis_aligned_mm"
+    if measure_lands or any("span" in row or "pad_layers" in row for row in doc["vias"]):
+        # Physical snapshots use 1-based positions, independent of native CAD IDs.
+        physical = meta.get("physical_layers") if isinstance(meta, dict) else None
+        if not isinstance(physical, list) or len(physical) < 2:
+            raise ValueError("via spans require metadata.physical_layers in stack order")
+        layer_count = len(physical)
+        if any(type(s.layer) is not int or not 1 <= s.layer <= layer_count for s in board.lines):
+            raise ValueError("line layer outside physical layer order")
+    if measure_lands:
+        board.surface_pads = [surface_pad(row, layer_count) for row in doc["terminals"]]
     for row in doc["vias"]:
+        lands = snapshot_pad_layers(row, layer_count)
+        span = tuple(row["span"]) if "span" in row else None
+        drill = number(row["drill_mm"]) if measure_lands and "drill_mm" in row else None
+        if drill is not None and drill <= 0:
+            raise ValueError(f"invalid drill diameter for {row['id']}")
         board.vias.append(Via(row["id"], row["net"], point((row["x_mm"], row["y_mm"])),
-                              number(row["diameter_mm"])))
+                              number(row["diameter_mm"]), lands, span=span, drill=drill))
     return board
 
 

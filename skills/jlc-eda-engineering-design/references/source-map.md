@@ -10,7 +10,8 @@
 | `easyeda-differential-pair-manager` | `research/notes/easyeda-official.md`，Differential Pair Manager |
 | `easyeda-differential-pair-routing` | `research/notes/easyeda-official.md`，Differential Pair Routing |
 | `easyeda-equal-length-group-manager` | `research/notes/easyeda-official.md`，Equal Length Group Manager |
-| `easyeda-time-matching` | 嘉立创EDA专业版的延迟模式、引脚数据与过孔传播延迟属性。[信号时间等长](https://prodocs.lceda.cn/cn/pcb/design-time-equal-length/) · [引脚延迟管理器](https://prodocs.lceda.cn/cn/pcb/tool-pin-delay-manager/) |
+| `easyeda-time-matching` | 嘉立创EDA专业版的焊盘对、延迟模式、引脚数据与过孔传播延迟属性。[焊盘对组管理器](https://prodocs.lceda.cn/cn/pcb/design-pad-pair-group-manager/) · [信号时间等长](https://prodocs.lceda.cn/cn/pcb/design-time-equal-length/) · [引脚延迟管理器](https://prodocs.lceda.cn/cn/pcb/tool-pin-delay-manager/) |
+| `easyeda-blind-vias` | 嘉立创EDA多层板的命名规则、起止层与放置方式。F2 记录 V3 VIA 的 ruleName、viaType 和 unusedInnerLayers。[盲埋孔](https://prodocs.lceda.cn/cn/pcb/place-blind-buried-via/) · [V3 文件说明](https://image.lceda.cn/files/lceda-pro-file-format-v3_2025.10.21.md) |
 | `easyeda-routing-corner` | `research/notes/easyeda-official.md`，Routing Corner |
 | `easyeda-gerber-export` | `research/notes/easyeda-official.md`，Gerber export |
 | `easyeda-schematic-drc` | `research/notes/easyeda-official.md`，Schematic DRC |
@@ -37,6 +38,8 @@
 | `ti-tps61088` | TI SLVUAF2 图 2、3、7–10，SLVA790A 图 1–7，升压输出回路与偏压降容。[D02 · P4–P5](../../../research/notes/domain-roadmap.md) |
 | `beaglebone-black-ddr3l` | BeagleBoard 固定提交 `c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca`。H1 原理图 D1，H2/H3 原件标记 RevD_250403，H6 BOM 标记 RevD_250421。H3 经 KiCad 10.0.9 导入，保存 22 网逐段坐标、摆位比较和局部试改。[D03 实板记录](../../../research/notes/beaglebone-ddr.md) |
 | `ti-am335x-ddr3-routing` | TI SPRS717L Rev L §7.7.2.3 第 170–188 页，表 7-59、7-61/62、7-66–69，图 7-67。AM335x DDR3/DDR3L 的配置、参考面、回流旁路、分组与上限。[H4 原件](../../../research/notes/measurements/domain-sources.csv) |
+| `ti-am335x-gpevm-16a` | H8、H9 中 3H0002 Rev 1.6A 的原理图、BOM、双面装配图、BRD 与设计表。按 50 网几何重建两颗同面 x8 的数据组和共享组。[工程复盘](../../../research/notes/gp-evm-ddr.md) |
+| `ti-am335x-ddr-checklist` | H10，SPRABN2A 第 4 页 §2.6.2。VTT 主动放电对 CKE 的影响，RESET、CK 端接和参考电压。[TI 原文](https://www.ti.com/lit/pdf/sprabn2) |
 | `ti-ddr-rule-timing` | TI SPRAAV0A 第 3、5 页，按时钟域分析飞行时延、最长曼哈顿距离与偏斜，芯片专用约束以 H4 为准。[H7 原件](../../../research/notes/measurements/domain-sources.csv) |
 | `kingston-ddr3l-d2516ec` | Kingston 2023 MKF-944.2 第 2 页列出 D2516ECMDXGJD 的 DDR3/3L、4Gb、256M×16、96-ball FBGA 信息。它不能证明目标板实际装配批次。[D03 · H5](../../../research/notes/domain-roadmap.md) |
 | `agni-orcad-reader-v0.21.1` | 一次性只读解析器，用于核对 Capture `.DSN` 中的网名和连接端点。对这份源仅采纳与 PDF 相符的 `DDR_CSN` 和 `DDR_D0..7` 连接。其解析把 DQM0 与 DQS0 端点合并，故不据其输出判定这两类网。[D03 · 解析边界](../../../research/notes/domain-roadmap.md) |
@@ -45,7 +48,7 @@
 | `ti-pmp22682-e3-fabrication` | TIDM934 的 Rev E3 逐层铜图，及 TIDM935 工程包内 E3 PcbDoc、IPC-D-356A、NC Drill 和 ODB++。当前公开导出中的 Gerber 有顶层和底层铜，四个内层以 E3 PDF 层图核对。[D06 · I7、I9](../../../research/notes/domain-roadmap.md) |
 | `ti-pmp22682-e2-test` | TIDT232 报告中的四路 UCC12050 辐射 EMI 量测。照片标识为 PMP22682E2；其工况和量测只归于报告所示样机，不外推到 Rev E3 层图或用户产品。[D06 · I8](../../../research/notes/domain-roadmap.md) |
 | `iec-insulation-catalog-2026-12-28` | IEC 官方目录截至 2026-12-28 的版次记录。60664-1:2020+AMD1:2025 CSV 为 3.1 版，TR 60664-2-1:2026 为 3.0 版，62368-1:2023 为 4.0 版且目录列有 2025-08 corrigendum。标准适用性、具体条款和本地采纳版本由产品项目确认。[D06 · 标准版本核对](../../../research/notes/domain-roadmap.md) |
-| `nordic-ckaa-drills` | nRF52840-CKAA v1.0 var1 的钻孔报告与三份孔坐标，压合与填孔工艺需板厂确认。[D07 · F1](../../../research/notes/domain-roadmap.md) |
+| `nordic-ckaa-drills` | F1，nRF52840-CKAA 1.0 六种装配变体的 PcbDoc、孔表和逐层生产图。var1 的孔盘与开窗、var5 的供电扇出及元件孔。压合与填孔工艺需板厂确认。[D07 复盘](../../../research/notes/ckaa-hdi.md) |
 | `nordic-nfc-flex` | Nordic PCA64110 v1.0.1 图纸第 1–3 页的柔板线圈与引出。弯折寿命和材料数据需另取证。[D07 · N1](../../../research/notes/domain-roadmap.md) |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
 | `atlas-corners` | [B02、B15 局部试改](../../../research/notes/board-atlas.md) · [43 处转角坐标与焊盘距离](../../../research/notes/measurements/turns.csv) |

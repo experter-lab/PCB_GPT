@@ -21,11 +21,50 @@ $raw | Set-Content -Encoding utf8 'board-review.json'
 |---|---|
 | right / acute | 按网名、原始层 ID、毫米坐标与图元 ID 高亮。叠上焊盘、覆铜与邻线，确认是真实连续折点后回退到上一条干净直段，重新起线。 |
 | via_junction / branch | 查同网过孔铜盘内的转弯和 T / 星形分支。看实际连接层、端接、回流与支路长度。时钟、差分、反馈优先检查。 |
+| unresolved_via_rules | 按孔 ID 和规则名回读起止层。原生孔层对待定时报告标记 partial，保留该处连续转角，依赖该孔串接的绕行比暂缺。 |
+| land_context | 有表面几何的快照会给直角和锐角候选补上同网焊盘。margin_mm 是折点至盘边距离减去两侧较大半线宽，负数提示线端圆伸出焊盘。原候选仍需逐点处理。 |
+| surface_review | 核对参与的元件盘数、带层对和孔径的过孔数、逐孔逐盘交叠。按坐标叠阻焊和锡膏，分别检查同网装配风险与异网冲突。 |
 | off_axis / short_jog | 查偏离 45° 倍数的方向和短于自身线宽、两端都转向的线段。带状大电流铜、匹配结构和微小扇出须在真实铜宽下复核。 |
 | detour / many_vias | 对照两端、通道与相邻参考层。试移阻容、旋转可动器件、改扇出或改层。比较同一接口的完整路径和其他被挤占的线。 |
 | curves / unassigned / partial | 逐项核实弧线、无网图元、覆铜、焊盘及快照缺失的上下文。对照原生工程的网络高亮和 DRC。 |
 
 按物理板层名定位，内部 ID 不能按层序直接换算。例如 Board2 的 ID 2 是底层，16 为 Inner2。坐标以工程记录原点为准，显示原点可能已移动。图元 ID 会随重画改变。
+
+## 逐层复核过孔
+
+原生日志的 `VIA.ruleName` 指向定义层对的规则，`viaType` 区分普通或缝合过孔，`unusedInnerLayers` 列出隐藏焊盘的层。空规则名按通孔筛查并排除隐藏层。非空规则名需要当前工程的规则映射，脚本将这些孔列入 `unresolved_via_rules`。原生元件的完整焊盘几何仍在客户端复核。[嘉立创EDA操作](easyeda-execution.md)
+
+### 毫米快照的可选字段
+
+1. 在 `metadata.physical_layers` 按顶面到底面列出实际铜层。写入 `span` 时，快照中所有 `layer_id` 和孔层号一律使用从 1 开始的物理序号。先在导出端完成原生 ID 到物理层的映射。
+2. 每个孔的 `span` 用两个不同的序号，允许顺序颠倒。例如四层板的 `[1,2]`、`[2,3]` 和 `[1,4]`。省略时沿用旧快照的全层孔盘假设。HDI 板逐孔填全。层间省盘时再填 `pad_layers`，值为层对范围内有铜盘的层序号，缺省时按范围内各层有盘筛查。`used` 记录实际走线接入层，供分支和残桩复算。
+3. 按板面坐标准备好元件盘形后，将 `metadata.terminal_geometry` 设为 `axis_aligned_mm`。每个 `terminals` 对象给出 `ref`、`pad`、`net`、表面 `layer_id`、中心 `at_mm`、`shape`、`size_mm`。圆盘 C 写两次直径，轴对齐矩形 R 写旋转后沿 X、Y 的实际宽和高。其余形状单独按原生铜图审查。
+4. 给过孔写 `drill_mm` 和 `diameter_mm`，分别是孔径和铜盘外径。脚本对同时有 `span` 与 `drill_mm` 的孔检查表面交叠。内层埋孔也纳入 `checked_vias` 的层对筛查，只有露出相应外层的孔才进入该面求交。缺表面盘形时 `surface_review` 为 `null`。
+
+以下例子可直接保存为 `board.json` 练习。第 1 层有两个与通孔相交的焊盘。第 2 层省去了该孔铜盘，转角继续报告为直角。
+
+```json
+{
+  "schema_version": "1.0",
+  "metadata": {"physical_layers": ["TOP","G1","G2","BOT"], "terminal_geometry": "axis_aligned_mm"},
+  "terminals": [
+    {"ref":"U1","pad":"E7","net":"A","layer_id":1,"at_mm":[0,0],"shape":"C","size_mm":[0.2,0.2]},
+    {"ref":"U1","pad":"E8","net":"A","layer_id":1,"at_mm":[0.35,0],"shape":"C","size_mm":[0.2,0.2]}
+  ],
+  "vias": [{"id":"v1","net":"A","span":[1,4],"pad_layers":[1,4],"x_mm":0.15,"y_mm":0,"drill_mm":0.25,"diameter_mm":0.43}],
+  "lines": [
+    {"id":"t1","net":"A","layer_id":2,"start_mm":[0.15,0],"end_mm":[0.15,1],"width_mm":0.1},
+    {"id":"t2","net":"A","layer_id":2,"start_mm":[0.15,0],"end_mm":[1,0],"width_mm":0.1}
+  ]
+}
+```
+
+`surface_review.drill_pad_pairs` 列出所有严格相交的孔盘对。孔心到盘中心的距离为 `offset_mm`。孔心到盘边的有符号距离在盘内为负，减去钻孔半径得到 `edge_gap_mm`。恰相切、钻偏公差、阻焊与锡膏需要另外检查。退出码仍由直角和锐角候选决定。把下面的命令用于实板快照，可复算 104 个孔、136 个元件焊盘和 40 对交叠。[CKAA 三组生产图复查](../../../research/notes/ckaa-hdi.md)
+
+```powershell
+$report = python -X utf8 -B skills/jlc-eda-engineering-design/scripts/audit_routes.py research/notes/measurements/ckaa-hdi.json | ConvertFrom-Json
+$report.surface_review.drill_pad_pairs | Format-Table via, pad, layer, via_net, pad_net, offset_mm, center_in_pad
+```
 
 ## 直角和绕行的试改顺序
 
@@ -51,10 +90,10 @@ $raw | Set-Content -Encoding utf8 'board-review.json'
 
 - 原生日志按 DOCHEAD 选 PCB 文档，保留同类型同 ID 的最高 ticket，同票按较小 client 选择。处理删除记录。PCB 的坐标用 mil × 0.0254 转成 mm。毫米快照直接读坐标。用板框宽高做单位检查。
 - 只计算有网名的铜层直线中心线。同一网、同一层、相同坐标的两个端点，用两条向外向量夹角的补角表示转向，直行为 0°，普通斜切为 45°。角度容差取规则的 0.1°。几何接近的端点保留原始间隙。
-- 三个及以上线端汇合，或一条线端落在另一条线内部时，列为分支。过孔按同网中心和外径做邻近筛选。两个线段内部交叉、焊盘覆盖、盲埋孔实际层跨、泪滴、铜皮连通、弧线切向与异网间距在编辑器中复核。
+- 同层三个及以上线端汇合，或一条线端落在另一条线内部时，列为分支。孔内转角要求同网、有盘层且落在孔盘半径内。跨层分接另按源脚到各负载的共用路径核对。两个线段内部交叉、异形焊盘、实际孔跨、泪滴、铜皮连通、弧线切向与异网间距在编辑器中复核。[双负载路径与变宽处试改](../../../research/notes/gp-evm-ddr.md)
 - 绕行比适用于有两条 PAD_NET 记录、无该网弧线或额外铜区、能串成一条单链的网络。过孔铜盘仅在恰好收纳两个不同层的唯一线端时用于串接。余下两端用坐标差的绝对值 a、b 计算空场基线 `max(a,b) + (√2 − 1) × min(a,b)`。绕行比为全部直线长度除以该基线。孔内长度、阻挡物和时间补偿另计。两端为线端，实际焊盘中心可能偏移。
 - `review_detour_ratio` 为 1.5，`review_vias` 为 3，`short_jog_widths` 为 1，均为项目试用值。两焊盘网的过孔筛选独立执行。多端网从真实分叉点分支测量，差分线路逐段比对层、法向间距、宽度、参考网、换层和时延。当前工具对焊盘数与路径关系缺失的网络省略绕行比。
-- 规则脚本 `validate_rules.py` 负责 YAML 字段校验。此工具仅执行 RTR-ANGLE-001 和 RTR-DIRECT-001 中可由上述几何得到的部分。验收还要看电气、回流、工艺与装配各项证据。
+- 规则脚本 `validate_rules.py` 负责 YAML 字段校验。走线工具筛查 RTR-ANGLE-001、RTR-DIRECT-001，以及有表面几何快照时的 RTR-VIAPAD-001 交叠候选。验收还要看电气、回流、工艺与装配各项证据。
 
 ## 每次迭代保留一行复盘
 

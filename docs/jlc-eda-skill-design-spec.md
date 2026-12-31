@@ -1,8 +1,10 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本 0.6.0 · 2026-12-31
+版本 0.7.0 · 2026-12-31
 
-v0.6.0 共 45 条规则、35 项领域原件。D02 按焊盘网名追到 LM5145 的四层铜，D06 核对隔离域、装配版本和测试条件。D03 新增 `DDR-BYTE-001`，按 AM335x 的数据字节、参考面和独立长度上限执行。BeagleBone Black 案例保留 22 网坐标、两种 U12 摆位和三处碎折试改。转换副本重铺铜后有 97 项未连接，原生约束、嘉立创EDA和实物验证待补。[研究路线](../research/notes/domain-roadmap.md) · [原件清单](../research/notes/measurements/domain-sources.csv) · [D03 复盘](../research/notes/beaglebone-ddr.md)
+v0.7.0 共 46 条规则、39 项领域原件。D03 新增 `DDR-CA-001`，配合 `DDR-BYTE-001` 分别核对双负载分接、端接与字节内时序。D07 按实际层对、铜盘和表面开窗复核 WLCSP 扇出。审查器保留原始角度候选，补充盘内余量和孔盘交叠。[研究路线](../research/notes/domain-roadmap.md) · [原件清单](../research/notes/measurements/domain-sources.csv) · [双颗 DDR3L](../research/notes/gp-evm-ddr.md) · [盲埋孔及供电变体](../research/notes/ckaa-hdi.md)
+
+沿用 D02 的 LM5145 四层铜、D06 的隔离域和装配证据，以及 D03 单颗 x16 实板的 22 网坐标、两种 U12 摆位和三处碎折试改。该单颗板的转换副本重铺铜后有 97 项未连接，原生约束与实物验证待补。[单颗 x16 复盘](../research/notes/beaglebone-ddr.md)
 
 此前两轮复盘 24 款独立设计，附 40 份源文件定位、133 条网的量测和两组局部试改。原厂测试、设计文件几何、目标平台试验与成品认证按各自版本记录。[首轮复盘](../research/notes/board-studies.md) · [第二轮图集及逐网读数](../research/notes/board-atlas.md)
 
@@ -41,6 +43,7 @@ v0.6.0 共 45 条规则、35 项领域原件。D02 按焊盘网名追到 LM5145 
 - `skills/jlc-eda-engineering-design/scripts/validate_rules.py`：规则 schema 校验器
 - `skills/jlc-eda-engineering-design/scripts/audit_routes.py` 与 `route_input.py` 读取铜线、按坐标定位转角、列出绕行和过孔复核项。[运行方法与适用范围](../skills/jlc-eda-engineering-design/references/route-review.md)
 - `skills/jlc-eda-engineering-design/tests/test_routes.py` 覆盖转角、碎折两侧主线方向、分支、多层、记录版本、输入边界和实板回归。`tests/test_domain_evidence.py` 核对 D03 的料号、球位、过孔接入、字节预算和试改重放。
+- `tests/test_multilayer_evidence.py` 按三维节点重建 GP EVM 的 50 棵信号树，复核分接次序、分层长度和时钟试改。CKAA 用钻孔、顶层铜、阻焊与锡膏读数分别复算孔盘对。
 
 ## 重要决策
 
@@ -61,7 +64,7 @@ v0.6.0 共 45 条规则、35 项领域原件。D02 按焊盘网名追到 LM5145 
 
 ## 后续迭代顺序
 
-1. D03 对照双 x8 镜像与单 x16 的时钟和数据负载。缺配套叠层时先做 D07 的 CKAA 焊盘与钻孔配准。
+1. D04 优先追 PCA10056 射频测试座插拔时的馈线和参考铜。D03 待补双 x8 镜像实板与配套叠层，D07 待补填孔盖镀和生产验收证据。
 2. 将 `conditional` 规则实例化为项目规则，运行嘉立创EDA原理图和 PCB 检查。
 3. 对一个电源/混合信号案例和一个高速或 RF 案例进行回归，记录误报和漏报。目标板层、工艺、器件数据和实板工况须属于被验证的同一项目。
 4. 逐条把经过真实工程验证的通用规则升格为 `verified`，其余保持 `provisional`。

@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2026-12-31 · v0.6.0 已登记 35 项领域原件。新增 BeagleBone Black 的 BOM 及 TI 的 DDR 时序方法资料。D02、D03、D06 补入逐层图和工程版本边界。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv)
+2026-12-31 · v0.7.0 已登记 39 项领域原件。新增 TI 的两份 GP EVM 工程包、DDR3 原理图检查表和嘉立创EDA V3 文件说明。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
@@ -30,6 +30,16 @@
 - BeagleBoard 固定提交 `c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca` 下的 H1 原理图标 Rev D1，H2 DSN 与 H3 BRD 文件名含 RevD_250403，H6 BOM 的第 48 行标 RevD_250421。第 16 行 U12 与设计属性一致。按 44 个球位核对 H1 与 H3，确认 DQM0、DQS0 分属两条网。
 - H4 为 TI SPRS717L Rev L，第 170–188 页用于配置、参考层、字节分组、最长曼哈顿距离和偏斜。H5 为 Kingston MKF-944.2 料号资料。H7 是 H4 点名的 TI SPRAAV0A 通用时序说明。
 - KiCad 10.0.9 读取 H3 Allegro 17.4，在转换副本试改 D1、D2、D15。记录读取限制和重铺铜差异。[实板复盘](beaglebone-ddr.md) · [逐段几何和报告摘要](measurements/beaglebone-ddr-routes.json)
+
+### D03 TI AM335x GP EVM 同面双 x8
+
+- H8、H9 分别取 SPRR164、SPRR169 中的 3H0002 Rev 1.6A 文件。用原理图、BOM、双面装配图和原生 BRD 对齐 50 条 DDR 网络。记录旧版设计表的负载次序、当前分接点和时钟短段试改。[实板复盘](gp-evm-ddr.md) · [逐段几何与试改](measurements/gp-evm-ddr-routes.json)
+- H4 第 180–182 页和表 7-68 区分同面与镜像的 A3 偏斜。H10 第 4 页 §2.6.2 用于低功耗下的 CKE、RESET 和端接方式。[TI 检查表](https://www.ti.com/lit/pdf/sprabn2)
+
+### D07 Nordic WLCSP 与嘉立创EDA盲埋孔
+
+- F1 固定在 nRF52840-CKAA 1.0。配准 var1–6 的 632 条钻孔记录。以 var1 叠查四层铜和 U1 的阻焊、锡膏，再对照 var5 的电源扇出与 NFC 元件孔。[球位和孔盘复盘](ckaa-hdi.md) · [坐标与制造输出读数](measurements/ckaa-hdi.json)
+- F2 对应嘉立创EDA V3 的 VIA 字段。用命名规则追层对，按有孔盘的层审查转角。[盲埋孔](https://prodocs.lceda.cn/cn/pcb/place-blind-buried-via/) · [V3 文件说明](https://image.lceda.cn/files/lceda-pro-file-format-v3_2025.10.21.md)
 
 ### 嘉立创EDA / EasyEDA 官方文档
 

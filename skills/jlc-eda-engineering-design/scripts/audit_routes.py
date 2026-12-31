@@ -49,7 +49,7 @@ def location(kind, layer, point, lines):
                 ids=[s.id for s in lines])
 
 
-def inspect_layer(lines, vias, params, short_widths):
+def inspect_layer(lines, vias, params, short_widths, pads=()):
     layer = lines[0].layer
     tol = params["tolerance_deg"]
     step = params["heading_step_deg"]
@@ -74,7 +74,7 @@ def inspect_layer(lines, vias, params, short_widths):
         if delta <= tol:
             continue
         bends.add(p)
-        if any(math.dist(v.center, p) <= v.diameter / 2 for v in vias):
+        if any(v.covers(layer, p) for v in vias):
             via_bends.add(p)
             kind = "via_junction"
         elif abs(delta - limit) <= tol:
@@ -83,7 +83,14 @@ def inspect_layer(lines, vias, params, short_widths):
             kind = "acute"
         else:
             continue
-        issues.append(dict(location(kind, layer, p, edges), turn_deg=round(delta, 5)))
+        finding = dict(location(kind, layer, p, edges), turn_deg=round(delta, 5))
+        if kind in ("right", "acute") and pads:
+            radius = max(edge.width for edge in edges) / 2
+            finding["land_context"] = [
+                dict(pad=pad.name, margin_mm=round(-pad.edge_distance(p) - radius, 8))
+                for pad in pads if pad.edge_distance(p) <= 0
+            ]
+        issues.append(finding)
     for s in lines:
         if s.a in bends and s.b in bends and s.length < short_widths * s.width:
             # Follow both neighbors in path order, regardless of the stored segment directions.
@@ -111,7 +118,7 @@ def detour(lines, vias):
     ends = {node for node, neighbors in graph.items() if len(neighbors) == 1}
     used = set()
     for via in vias:
-        hits = [n for n in ends if math.dist(n[1], via.center) <= via.diameter / 2]
+        hits = [n for n in ends if via.covers(*n)]
         if len(hits) != 2 or hits[0][0] == hits[1][0] or used.intersection(hits):
             return None
         a, b = hits
@@ -138,6 +145,28 @@ def detour(lines, vias):
     return shortest, [dict(layer=l, at_mm=[round(x, 6) for x in p]) for l, p in free]
 
 
+def surface_review(board):
+    """Screen physical hole openings against every supplied component land on that face."""
+    if not board.surface_pads:
+        return None
+    pairs = []
+    checked = 0
+    for via in board.vias:
+        if via.span is None or via.drill is None:
+            continue
+        checked += 1
+        for pad in board.surface_pads:
+            if pad.layer not in via.span:
+                continue
+            distance = pad.edge_distance(via.center)
+            if distance < via.drill / 2:
+                pairs.append(dict(via=via.id, via_net=via.net, pad=pad.name, pad_net=pad.net,
+                                  layer=pad.layer, center_in_pad=distance <= 0,
+                                  offset_mm=round(math.dist(via.center, pad.center), 8),
+                                  edge_gap_mm=round(distance - via.drill / 2, 8)))
+    return dict(pads=len(board.surface_pads), checked_vias=checked, drill_pad_pairs=pairs)
+
+
 def audit(board, config, snapshot=False):
     params = {r["id"]: r["parameters"] for r in config["rules"]}
     angle = params["RTR-ANGLE-001"]
@@ -148,6 +177,9 @@ def audit(board, config, snapshot=False):
         groups[s.net][s.layer].append(s)
     for v in board.vias:
         holes[v.net].append(v)
+    pads = defaultdict(list)
+    for pad in board.surface_pads:
+        pads[pad.net, pad.layer].append(pad)
     nets = {}
     findings = []
     for name, layers in sorted(groups.items()):
@@ -157,8 +189,9 @@ def audit(board, config, snapshot=False):
         stats = dict(lines=len(lines), length_mm=round(length, 6), vias=len(vias),
                      layers=sorted(layers), bends=0)
         issues = []
-        for group in layers.values():
-            count, local = inspect_layer(group, vias, angle, direct["short_jog_widths"])
+        for layer, group in layers.items():
+            count, local = inspect_layer(group, vias, angle, direct["short_jog_widths"],
+                                         pads.get((name, layer), ()))
             stats["bends"] += count
             issues.extend(local)
         if board.pads[name] == 2 and len(vias) >= direct["review_vias"]:
@@ -179,8 +212,11 @@ def audit(board, config, snapshot=False):
     summary.update(lines=len(board.lines), length_mm=round(math.fsum(s.length for s in board.lines), 6),
                    vias=len(board.vias), curves=sum(board.curves.values()), unassigned=board.unassigned,
                    detour_eligible=sum("detour_ratio" in n for n in nets.values()))
-    partial = snapshot or board.curves or board.unassigned or board.other_copper
+    unresolved = [dict(id=v.id, net=v.net, rule_name=v.unresolved_rule,
+                       at_mm=[round(x, 6) for x in v.center]) for v in board.vias if v.unresolved_rule]
+    partial = snapshot or board.curves or board.unassigned or board.other_copper or unresolved
     return dict(rule_version=config["skill_version"], coverage="partial" if partial else "named_lines",
+                unresolved_via_rules=unresolved, surface_review=surface_review(board),
                 summary=summary, nets=nets, findings=findings, curve_nets=dict(board.curves),
                 scope="Straight centerlines only. Review pads, copper, vias, curves and return paths in CAD.")
 

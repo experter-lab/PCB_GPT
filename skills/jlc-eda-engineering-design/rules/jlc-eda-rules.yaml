@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.6.0
+skill_version: 0.7.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -339,7 +339,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [easyeda-routing-corner, foc-board2, route-review, atlas-corners]
+      source_refs: [easyeda-routing-corner, easyeda-blind-vias, foc-board2, route-review, atlas-corners, ti-am335x-gpevm-16a, nordic-ckaa-drills]
     rationale: "本工程普通 PCB 连续走线要求零未解释直角和锐角折返。水平和竖直是合法方向。"
     check:
       type: same-net-layer-turn
@@ -348,7 +348,10 @@ rules:
       turn_limit_deg: 90
       tolerance_deg: 0.1
       manual_review: [pad, via, junction, arc, special_structure]
-    remediation: "按坐标叠加孔盘及实宽。碎段先求两侧延长线交点，普通直角试两个 45° 或相切圆弧。记录汇接依据、边距变化和整网复测。"
+      via_junction_requires: [same_net, layer_with_land, within_land_radius]
+      unknown_via_rule: retain_turn_and_review_in_editor
+      component_land_review: [pin, net, layer, width_margin, adjacent_copper]
+    remediation: "按实际层对、孔盘和实宽定位。盘内折点登记位号与余量。极短反向段保留原坐标精度和变宽位置试收折。普通直角试两个 45° 或相切圆弧，复量边距和整网。"
 
   - id: RTR-DIRECT-001
     domain: routing
@@ -441,14 +444,14 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [ti-am335x-ddr3-routing, ti-ddr-rule-timing, beaglebone-black-ddr3l, kingston-ddr3l-d2516ec, easyeda-time-matching]
+      source_refs: [ti-am335x-ddr3-routing, ti-ddr-rule-timing, beaglebone-black-ddr3l, ti-am335x-gpevm-16a, kingston-ddr3l-d2516ec, easyeda-time-matching]
     rationale: "AM335x 的 16-bit DDR 数据偏斜按 byte lane 预算，DQ、DM 和对应 DQS 必须按实际网络端点分组。"
     check:
       type: am335x-ddr-byte-group-and-routing
     parameters:
       applies_to: [AM335x_DDR3, AM335x_DDR3L]
       interface_width_bits: 16
-      supported_memory_topologies: [one_x16, two_mirrored_x8]
+      supported_memory_topologies: [one_x16, two_same_side_x8, two_mirrored_x8]
       group_by: controller_and_memory_ball_functions
       example_source: beaglebone-black-ddr3l
       example_byte_groups:
@@ -501,6 +504,49 @@ rules:
         verification: [reference_planes, plane_gaps, return_bypass_connections, impedance_inputs, layer_delay, via_delay, package_delay, parse_method, timing_evidence]
     remediation: "核对器件与焊盘，逐字节试走 DQS、DM 和最难逃逸的 DQ。先复核最长曼哈顿距离上限，再比较三种偏斜。换参考面逐端追旁路并按真实叠层核时延。超长先改摆位和扇出。"
 
+  - id: DDR-CA-001
+    domain: high_speed
+    scope: netclass
+    severity: block
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [ti-am335x-ddr3-routing, ti-am335x-ddr-checklist, ti-am335x-gpevm-16a, easyeda-time-matching]
+    rationale: "AM335x 双颗 x8 的 CK、地址和控制网有两个接收端。负载次序、分支、末端电阻和低功耗时的 VTT 状态共同决定复核路径。"
+    check:
+      type: am335x-dual-load-ddr3-sections-and-termination
+    parameters:
+      applies_to: [AM335x_DDR3, AM335x_DDR3L]
+      memory_topologies: [two_same_side_x8, two_mirrored_x8]
+      reference: "SPRS717L §7.7.2.3.4.1, figures 7-52 to 7-57 and 7-66, tables 7-67 and 7-68"
+      classes: [CK, ADDR_CTRL]
+      reset_review: separate_without_vtt
+      load_order: common_prefix_from_controller_ball_on_current_copper
+      a1_plus_a2_length_max_mil: 2500
+      a1_plus_a2_skew_max_mil: 25
+      a3_length_max_mil: 660
+      a3_skew_max_mil: {two_same_side_x8: 125, two_mirrored_x8: 25}
+      as_length_max_mil: 100
+      as_skew_max_mil: 25
+      as_ck_length_max_mil: 70
+      as_ck_skew_max_mil: 5
+      at_length_typ_mil: 500
+      at_addr_ctrl_skew_typ_mil: 100
+      at_ck_skew_max_mil: 5
+      caclm_basis: longest_ck_or_addr_ctrl_manhattan_excluding_shorter_stubs_and_termination
+      caclm_offset_mil: 300
+      nominal_tolerance_mil: 50
+      termination:
+        driver_series_allowed: false
+        rcp_zo_tolerance_ohm: 1
+        rtt_zo_tolerance_ohm: 5
+        ck_common_node: capacitive_to_VDDS_DDR
+        cke_when_vtt_disabled_with_active_discharge: omit_termination
+      record: [schematic_and_bom_revision, layout_and_length_report_revision, mounting_faces,
+               ordered_taps, controller_to_each_ball, between_taps, stubs, tail_to_pad,
+               dni_copper, vtt_enable_path, return_planes, via_and_package_delay, timing_evidence]
+    remediation: "按球位追出两个分接点，分别复核主干、球位支线和端接尾线。先摆正存储器和电阻排，再按对应层叠复核时序。CKE 联查 VTT_EN、掉电放电和选装状态。"
+
   - id: RTR-VIAPAD-001
     domain: dfm
     scope: component
@@ -508,14 +554,17 @@ rules:
     status: conditional
     evidence:
       level: fabricator
-      source_refs: [jlcpcb-capabilities, cadence-orcad-drc]
+      source_refs: [jlcpcb-capabilities, cadence-orcad-drc, nordic-ckaa-drills, route-review]
     rationale: "Via-in-Pad 会影响焊接、平整度和成本，必须有填孔/封孔工艺依据。"
     check:
       type: via-in-pad-process-confirmed
     parameters:
       filled_or_plugged_required: true
       fab_confirmation_required: true
-    remediation: "改用狗骨扇出或获取目标工艺的填孔/封孔确认。"
+      screen: every_exposed_drill_against_all_lands_on_that_face
+      record: [via_id, layer_pair, hole_diameter, pad_pin, both_nets, center_offset,
+               copper_mask_and_paste_overlaps, fill_material, cap, flatness, assembly_acceptance]
+    remediation: "逐个球盘确认孔口、阻焊和锡膏交叠。偏孔跨多个焊盘时逐对复核。取得目标板厂和装配方对填孔、盖镀与平整度的确认，或改为盘外扇出。"
 
   - id: PWR-LOOP-001
     domain: power
@@ -640,14 +689,16 @@ rules:
     status: blocked_until_context
     evidence:
       level: engineering-heuristic
-      source_refs: [nordic-ckaa-drills, jlcpcb-capabilities]
+      source_refs: [nordic-ckaa-drills, easyeda-blind-vias, jlcpcb-capabilities]
     rationale: "同一钻孔总数可能来自不同的起止层组合。可加工性取决于孔跨层、焊盘连接和压合工艺。"
     check:
       type: drill-pair-and-stackup-review
     parameters:
       applies_to: [blind_via, buried_via, microvia, sequential_lamination]
-      record: [layer_pair, drill_file, tool_diameter, hole_count, pad_registration, lamination_sequence, fill_and_cap, fab_confirmation]
-    remediation: "按层对核对孔表、实际钻孔与铜层。核实板厂压合与填孔能力，再决定扇出、错孔或叠孔方案。"
+      record: [variant, physical_layers, layer_pair, rule_name, drill_file, tool_diameter,
+               via_count, component_hole_count, pad_registration, per_layer_lands, mask_and_paste,
+               shared_layer_copper, offset_and_drill_projection, lamination_sequence, fill_and_cap, fab_confirmation]
+    remediation: "按装配变体、刀号和层对配准钻孔。逐层叠加焊盘、覆铜和开窗。对相邻孔在共用铜层核实网名、孔心距和接续铜，再按板厂确认的孔跨与压合工艺试扇出。"
 
   - id: DFM-FLEX-001
     domain: dfm

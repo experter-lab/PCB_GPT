@@ -69,7 +69,7 @@ U5.H2 的引脚功能为 `DDR_CSN0`，原理图网络标签是 `DDR_CSn`，H2 �
 
 ### 先核长度上限，再看组内偏差
 
-TI SPRS717L 第 170 页明确将 §7.7.2.3 同时用于 DDR3 与 DDR3L，个别例外按原文办理。表 7-59 给出单颗 x16 与镜像双颗 x8。表 7-66/67 把每 8 条 DQ 与对应 DM 列为数据组，DQS 互补对另列为该组的选通时钟。每个字节独立匹配。表 7-69 将 DQLM0、DQLM1 置于 **MAX** 栏。TI 的 SPRAAV0A 第 3、5 页说明了按时钟域限制最长路径的理由。[H4 · TI AM335x](https://www.ti.com/lit/ds/sprs717l/sprs717l.pdf) · [H7 · TI DDR 时序方法](https://www.ti.com/lit/an/spraav0a/spraav0a.pdf)
+TI SPRS717L 第 170 页明确将 §7.7.2.3 同时用于 DDR3 与 DDR3L，个别例外按原文办理。表 7-59 给出单颗 x16 与镜像双颗 x8，第 180 页 §7.7.2.3.4.1 也允许同面双颗 x8。表 7-66/67 把每 8 条 DQ 与对应 DM 列为数据组，DQS 互补对另列为该组的选通时钟。每个字节独立匹配。表 7-69 将 DQLM0、DQLM1 置于 **MAX** 栏。TI 的 SPRAAV0A 第 3、5 页说明了按时钟域限制最长路径的理由。[H4 · TI AM335x](https://www.ti.com/lit/ds/sprs717l/sprs717l.pdf) · [H7 · TI DDR 时序方法](https://www.ti.com/lit/an/spraav0a/spraav0a.pdf) · [同面双 x8 实板对照](gp-evm-ddr.md)
 
 本板按同网收发球心计算 `|Δx| + |Δy|`，取每个字节 DQ 与 DM 的最大值作为 DQLM 复查基线。加入两根 DQS 后最大值也相同。组内按九条线的极差统计，DQS 到数据组采用两根选通线对九条数据线的最大绝对差。表中原始长度只含平面直线。
 
