@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.8.0
+skill_version: 0.9.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -402,14 +402,17 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [ti-ina181, foc-board2, vesc-4-gates, ti-drv-gate]
+      source_refs: [ti-ina181, foc-board2, vesc-4-gates, ti-drv-gate, ti-bq76952, ti-bms-pair]
     rationale: "低阻分流器共用的载流铜段会把额外压降引入差分测量。"
     check:
       type: shunt-kelvin-and-adc-return
     parameters:
       applies_to: shunt-current-sense
       evidence_views: [sense_pickoffs, force_path, amplifier_reference, adc_filter, package_terminal_type, polarity_at_known_current, filter_pin_map]
-    remediation: "核对料号的端头和推荐取样位置。分别标载流盘、测量盘、串阻两侧和放大器脚号，沿已知电流方向推算输出符号，核实共阻抗、滤波器和 ADC 范围。"
+      parallel_shunts: [individual_force_entries, actual_split_coordinates, trace_width_at_lands, current_sharing, temperature_gradient]
+      filter_review: [before_series_resistors, last_cap_to_input, coupling_and_return, tolerance_and_response, adjacent_pad_clearance]
+      error_budget: [shared_copper_uohm, offset_uV, shunt_tolerance, thermal_drift, fixture_bypass, residual_after_calibration]
+    remediation: "按料号确认取样位置，以实宽核对分叉与各盘的相交。量串阻前和最后一颗滤波电容到检测脚的路径。按已知电流方向复算符号、共用铜压降、零偏与温漂，核实 ADC 范围及夹具接地。"
 
   - id: RTR-DIFF-001
     domain: high_speed
@@ -612,6 +615,26 @@ rules:
       pin_check: explicit_project_groups
       follow_up: [unresolved_pad_map, unexpected_reference, vgs_and_vds_at_device, sense_error]
     remediation: "逐相按器件脚表成对试走驱动与源极参考。栅阻前后、下拉支路、功率铜及保护检测分别追到实际接入点。对照预期端子组，跨相或共享参考需复核原理图意图、共用铜段和动态电压。"
+
+  - id: PWR-BMS-001
+    domain: power
+    scope: board
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, ti-bq76952, ti-bms-pair]
+    rationale: "保护管的体二极管、预充预放、检测支路和外部地会改变实际通路。电流读数校准与模拟保护判据需要各自的依据。"
+    check:
+      type: bms-direction-and-protection-path-review
+    parameters:
+      applies_to: battery_pack_with_protection_fets_and_current_shunt
+      context: [fitted_parts, common_or_split_port, series_or_parallel, switch_orientation, control_mode, protection_mapping]
+      states: [charge, discharge, charge_inhibited, discharge_inhibited, both_inhibited, recovery]
+      per_state: [forward_and_return, gate_to_source, diode_direction, autonomous_override, precharge_predischarge, monitor_and_capacitive_paths]
+      shunt_return: [battery_negative, pack_negative, analog_reference, net_tie_or_link, external_host_and_fixture]
+      validation: [signed_pickoffs, calibration_data_and_units, threshold_signal_source, filter_response, detection_delay, gate_turnoff, recovery_conditions]
+    remediation: "按实装熔丝、跨接与开关脚号画每个方向的去回路径。查接插件和测试地是否跨过分流器。独立复核各级保护用的差压或数字读数、延时与恢复条件，回读配置并保留带工况的波形。"
 
   - id: PWR-CURRENT-001
     domain: power
@@ -896,12 +919,13 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l, vesc-4-gates]
+      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l, vesc-4-gates, ti-bms-pair]
     rationale: "没有工具输出和版本记录，就不能把设计声明为已验收。"
     check:
       type: evidence-receipts-complete
     parameters:
       required_artifacts: [schematic-check, pcb-drc, gerber-review, rule-version, project-hash]
       on_conversion: [import_warnings, physical_layer_map, pad_net_diff, saved_fill_drc, refilled_drc, unconnected_items_by_net]
-      compare_drc_items: [severity, type, affected_primitives, location, added_and_removed_items]
+      compare_drc_items: [severity, type, affected_primitives, location, added_and_removed_items, possible_report_caps]
+      refill_context: [source_clearance_by_scope, imported_net_class, zone_clearance, neck_policy, fill_priority]
     remediation: "保存检查输出、规则版本和工程哈希。转换时在副本上按相同选项对比原填充与重铺铜结果，逐条核对新增与消失的违规，逐网复查连接差异，再回到目标平台验收。"

@@ -55,6 +55,8 @@
 | `murata-swf` | N2，O30E 目录 PDF 第 7、8、23 页。MM8130-2600 开关座、探头和座下布铜建议。[目录与哈希](../../../research/notes/measurements/domain-sources.csv) |
 | `vesc-4-gates` | M1–M4 的 DRV8302 端子、六路栅阻、源极参考、R36 下拉和 R53/R54 取样。两种收折位置的实宽边距与重铺检查。[D05 复盘](../../../research/notes/vesc-gate-loops.md) |
 | `ti-drv-gate` | M6 的分轨与三路采样，M7 DRV8302 的 SLx、SPx、SNx 和采样公式，M8 DRV8353R 第 78 页驱动环，M9 第 16–17 页走线图。[原件、页码和哈希](../../../research/notes/measurements/domain-sources.csv) |
+| `ti-bq76952` | M10 §7.15、7.26、10.3、18.1，M11 §4.12、5.2.3 和过流保护表，M12 §2.6。采样极性、比较器与数字通道、体二极管控制和校准字段。[版本及交叉核对](../../../research/notes/bq76952-bms.md) |
+| `ti-bms-pair` | M5 BMS029 的串联装配、四层图和 J2/J17 外接地。M13–M17 TIDA-010208 的分流、预放、双面铜图、原生 PCB 与室温放电测量。[端子与五版试摆](../../../research/notes/measurements/tida-010208-shunt.json) |
 | `pixhawk-fmu-v2` | E1 第 1、5、12 页与 E2 的五网端子、六层板和三种装配状态。转换副本保留重铺与未连接项差异。[D08 装配与扇出](../../../research/notes/pixhawk-imu.md) |
 | `nordic-nfc-flex` | Nordic PCA64110 v1.0.1 图纸第 1–3 页的柔板线圈与引出。弯折寿命和材料数据需另取证。[D07 · N1](../../../research/notes/domain-roadmap.md) |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |

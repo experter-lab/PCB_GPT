@@ -1,0 +1,46 @@
+{
+  "source": "M5 SLUUC33A / BMS029 / diagrams 5-9, 5-10, 5-11, series FET population",
+  "scope": "Schematic roles and page-local raster samples, no inferred native pad numbers for unnumbered passives.",
+  "shunt_uohm": 1000,
+  "part": "PMR25HZPFV1L00",
+  "filter_ohm": [100, 100],
+  "filter_pF": [100, 100000],
+  "ideal_pole_Hz": 7949.7973572375295,
+  "sense": {
+    "plus": ["J4.6", "BAT-", "R30 battery land", "R27", "TP12", "U1.18"],
+    "minus": ["J9.1/2", "PGND", "R30 pack land", "R28", "TP13", "U1.20"],
+    "across": ["C27", "C28"],
+    "reference": ["J2.1", "U1.17", "VSS", "NT1", "BAT-"],
+    "pack_reference": ["J17.1", "J22.1", "PGND"]
+  },
+  "paths": {
+    "positive": ["J1.1", "NT2", "FBAT", "Q8.S", "Q8.D", "Q9.D", "Q9.S", "J9.3/4"],
+    "pchg": ["common drain", "Q5.2", "Q5.3", "R39", "FBAT"],
+    "pdsg": ["common drain", "Q6.2", "Q6.3", "R40", "PACK+"],
+    "ac": ["FBAT", "C37", "C38", "PACK+"],
+    "monitor": ["PACK+ via R74/R73 to U1.42", "PACK+ via R77/R76 to U1.41"]
+  },
+  "excluded": ["F1", "Q2", "Q3", "Q7", "J8", "R46", "R55", "R70", "R71"],
+  "main_fets_scope": "[Q8,Q9] on. Static main path only, both pre-paths off, reverse-bias limits respected. Diode assumes forward bias. Autonomous body diode logic can change this state.",
+  "main_fets": [
+    {"on": [true, true], "charge": "channel", "discharge": "channel"},
+    {"on": [false, true], "charge": "blocked", "discharge": "Q8-diode"},
+    {"on": [true, false], "charge": "Q9-diode", "discharge": "blocked"},
+    {"on": [false, false], "charge": "blocked", "discharge": "blocked"}
+  ],
+  "illustration_A": 5,
+  "sensitivity": [{"shared_uohm": 1, "offset_uV": 0, "error_mA": 5}, {"shared_uohm": 10, "offset_uV": 0, "error_mA": 50}, {"shared_uohm": 0, "offset_uV": 1, "error_mA": 1}],
+  "fixture_example": {"external_uohm": 9000, "indicated_A": 4.5},
+  "calibration": {"manual_nominal_p28": 7.5684, "manual_default_p127": 7.4768, "capacity_to_cc": 298261.6178, "method": "SLUAA32A section 2.6 / SLUUBY2B sections 4.12 and 13.2.2"},
+  "raster": {
+    "coords": "M5 embedded image pixels, origin top left, x and y zero-based, closed intervals below gray 128",
+    "samples": [
+      {"page": 26, "wh_px": [2060, 1667], "x": 780, "y_window": [1008, 1080], "black_y_px": [[1008, 1041], [1054, 1080]]},
+      {"page": 27, "wh_px": [2055, 1670], "x": 780, "y_window": [1008, 1080], "black_y_px": [[1008, 1041], [1054, 1080]]},
+      {"page": 28, "wh_px": [2062, 1670], "x": 780, "y_window": [1008, 1080], "black_y_px": []},
+      {"page": 29, "wh_px": [2062, 1675], "x": 780, "y_window": [1008, 1080], "black_y_px": [[1010, 1043], [1056, 1080]]},
+      {"page": 26, "wh_px": [2060, 1667], "x": 880, "y_window": [1013, 1080], "black_y_px": [[1029, 1033], [1062, 1066], [1072, 1080]]},
+      {"page": 29, "wh_px": [2062, 1675], "x": 953, "y_window": [1013, 1080], "black_y_px": [[1013, 1022], [1028, 1044], [1054, 1070], [1077, 1080]]}
+    ]
+  }
+}

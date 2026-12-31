@@ -23,11 +23,19 @@ D05,M1,VESC BLDC_4,BLDC_4.sch,顶层与子页映射,71e963471fb4a10f68a12bd4fd58
 D05,M2,VESC BLDC_4,Power.sch,U3 DRV8302,6d37bafdc52c4f9282098dde46249ae93c429ac740e7fbcfb21b715b90292471,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/Power.sch
 D05,M3,VESC BLDC_4,mosfets.sch,Q1–Q6，R28/R29/R34/R35/R42/R43，R53/R54,0a3d51d47ffc954f0be0dddae19cd9bea5978dac1adc427ed18c2a24f89d9bd0,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/mosfets.sch
 D05,M4,VESC BLDC_4,BLDC_4.kicad_pcb,net 16–22、27–32、44–48、51、52、54–61 与 GND。U3 源极返回、R36、R54 和 V5773,1caad1a118661cd69ec67cd2446ab8c365bbce098312b666382746d0ed7b1654,https://github.com/vedderb/bldc-hardware/blob/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/BLDC_4.kicad_pcb
-D05,M5,BQ76952EVM,SLUUC33.pdf,Rev A 图 3-8 至 3-10、5-1 至 5-11,2726e0242f42af7ff4d806882efa2db5adf875895d288a7ad7cf662afd503c87,https://www.ti.com/lit/pdf/SLUUC33
+D05,M5,BQ76952EVM,SLUUC33.pdf,Rev A 表 1-2、5-1、§3.7、4.7、图 5-1 至 5-12,2726e0242f42af7ff4d806882efa2db5adf875895d288a7ad7cf662afd503c87,https://www.ti.com/lit/pdf/SLUUC33
 D05,M6,DRV8353Rx-EVM,SLVUB79.pdf,Rev A §2.1–2.2、表 1、§3.2。供电选装和三路电流检测接口,5dbc304b7b8317a4cc9bcbf16533079aef18a56eef0cf8b629880dd67ce6a440,https://www.ti.com/lit/pdf/SLVUB79
 D05,M7,DRV8302,drv8302.pdf,SLES267C 第 4、12–14、25 页。SL 与 SH、检测极性和布局,74b951c95acf80a72a33170ed309c7e4c2dda878caf4c00803080562655dc7c1,https://www.ti.com/lit/ds/symlink/drv8302.pdf
 D05,M8,DRV8353R,drv8353.pdf,SLVSDY6A 第 8–9、78 页。48 引脚定义和 §11.1 源极专线,8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c,https://www.ti.com/lit/ds/symlink/drv8353.pdf
 D05,M9,TI Motor Driver Layout,SLVA959.pdf,SLVA959B 第 16–17 页图 4-1 至 4-5。栅极与源极并行、折角和取样对,89adbce11092779a4c024ea5832c3b3f62ff9c2a153646530dc8847f89c45eb9,https://www.ti.com/lit/pdf/SLVA959
+D05,M10,BQ76952,bq76952.pdf,SLUSE13B §7.15、7.26、10.3、18.1。输入、门限、极性与滤波布局,5d89ba9a52308a06a4361157e715061cf4f9e7292990248d4d6b66123156e3a9,https://www.ti.com/lit/ds/symlink/bq76952.pdf
+D05,M11,BQ76952 TRM,SLUUBY2.pdf,SLUUBY2B §4.12、5.2.3、第 39–42、127–128、168 页。检测与关断,89d061fa414c36e3082f6f2da091e0739661d51e4caa181c09ec5feb79e41bee,https://www.ti.com/lit/pdf/SLUUBY2
+D05,M12,BQ769x2 Calibration,SLUAA32.pdf,SLUAA32A §2.6 表 2-4。零点及两点法与容量增益字段,0fddbf2af242e20b2b29fb8bc7eb7c668497ce833302b91821a520d287f3eda0,https://www.ti.com/lit/an/sluaa32a/sluaa32a.pdf
+D05,M13,TIDA-010208,TIDM788.pdf,E1 第 2、3、6 张。并联分流与高侧开关,94a79424da077b2d25a6d58fb7cf1b7645bca6b46eb02be72ca10e4b754ce8f2,https://www.ti.com/lit/pdf/TIDM788
+D05,M14,TIDA-010208,TIDM789.pdf,E1 BOM 2020-12-10。R112、R113、L3–L8、F1、F2、Q21–Q27,1b63a778c2ccc8f5404a7d8df1f9119e588ec7336b31284f1e3c58d34e106c42,https://www.ti.com/lit/pdf/TIDM789
+D05,M15,TIDA-010208,TIDM792.zip,TIDA-010208 CAD/v1.PcbDoc。Board6、Pads6、Tracks6、Vias6、Polygons6 和 Rules6,0da2064b2028a3be25cd57f3346eb350d2932fe18188a41f02bf6b2151638b12,https://www.ti.com/lit/zip/TIDM792
+D05,M16,TIDA-010208,TIDM791.pdf,第 3、4 页顶底铜。分流器引线、载流孔与滤波器,12b14521a0ea70f6ffb0801c63836e4c6d2c702c3a7fdd672d28facf0f534291,https://www.ti.com/lit/pdf/TIDM791
+D05,M17,TIDA-010208,TIDUEY5.pdf,2021-01 表 2-1 和图 3-4 至 3-7。校准工况、室温放电误差和保护波形,8edae7e5abe4b5314821eefb13956a33cdf1185b0b5aab755ed0a73369b72152,https://www.ti.com/lit/pdf/TIDUEY5
 D06,I1,UCC12050EVM-022,SLUUBD5.pdf,Rev D §5.3、§5.8、第 10 页及图 8-1 至 8-4,ee62362beae445c7f0d60ad5e1d5f8e3837e12b9d1f0d14cf17eb180aca349f5,https://www.ti.com/lit/pdf/SLUUBD5
 D06,I2,ISO1410DWEVM,SLLU302.pdf,图 2–5，R4 和 D1,3b1b28d0d72bf133f03ee10d5d9edf1d6a238b221f214f46a6b38aa684e2fe1e,https://www.ti.com/lit/pdf/SLLU302
 D06,I3,ISO1042DWEVM,SLLU269.pdf,Rev A 图 4–5、§7.1，L1 和 R1/R5,aa1875275f53d77b680faa12171e2f2bda2f62d75f2f4e5692525aad66250089,https://www.ti.com/lit/pdf/SLLU269

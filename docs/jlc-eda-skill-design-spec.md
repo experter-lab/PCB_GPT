@@ -1,6 +1,8 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本 0.8.0 · 2026-12-31
+版本 0.9.0 · 2026-12-31
+
+v0.9.0 共 48 条规则、51 项领域原件。新增 `PWR-BMS-001`，扩展 `ANA-SHUNT-001` 和 `VER-RECEIPT-001`。以 BQ76952EVM 和 TIDA-010208 对照单颗与并联分流、开断状态及误差来源，复算五次滤波组试摆。目标嘉立创EDA回读及样板验证待做。[BMS 复盘](../research/notes/bq76952-bms.md)
 
 v0.8.0 共 47 条规则、43 项领域原件。新增 `PWR-GATE-001` 和端子核对命令。D04 逐层核射频开关座，D05 对照六路栅极、三相源极及两种收折，D08 按装配组合拆分有效通路与预留铜段。[研究路线](../research/notes/domain-roadmap.md) · [原件清单](../research/notes/measurements/domain-sources.csv) · [射频测试口](../research/notes/pca10056-rf.md) · [电机驱动](../research/notes/vesc-gate-loops.md) · [飞控传感器](../research/notes/pixhawk-imu.md)
 
@@ -67,7 +69,7 @@ v0.7.0 的 D03 新增 `DDR-CA-001`，配合 `DDR-BYTE-001` 分别核对双负载
 
 ## 后续迭代顺序
 
-1. D05 优先追 BQ76952EVM 的分流、校准和保护状态。D03 待补双 x8 镜像实板与配套叠层，D07 待补填孔盖镀和生产验收证据。
+1. D08 优先从 TPS25750EVM 的供电、受电和故障状态追双向电源。D05 待核原生放电驱动网，D03 待补双 x8 镜像实板与配套叠层，D07 待补填孔盖镀和生产验收证据。
 2. 将 `conditional` 规则实例化为项目规则，运行嘉立创EDA原理图和 PCB 检查。
 3. 对一个电源/混合信号案例和一个高速或 RF 案例进行回归，记录误报和漏报。目标板层、工艺、器件数据和实板工况须属于被验证的同一项目。
 4. 逐条把经过真实工程验证的通用规则升格为 `verified`，其余保持 `provisional`。

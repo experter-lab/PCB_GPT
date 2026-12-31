@@ -26,6 +26,8 @@ python -X utf8 -B $pins 'board.epcb2' --checks 'my-pin-checks.json'
 python -X utf8 -B $pins "$data/pca10056-rf.json"
 python -X utf8 -B $pins "$data/vesc-gate-loops.json"
 python -X utf8 -B $pins "$data/pixhawk-imu.json"
+python -X utf8 -B $pins "$data/tida-010208-shunt.json"
+python -X utf8 -B $tool "$data/tida-010208-shunt.json"
 python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_board2/input/FOC_LL_Board2.zip' --checks "$data/foc-board2-pins.json"
 ```
 
@@ -34,6 +36,8 @@ python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_bo
 退出 0 表示指定关系全部匹配。退出 1 时查 `results` 中的 `mismatch` 和 `unresolved`。前者是网名关系与预期有差异，后者包括缺项、空网、位号歧义和同号多盘网络冲突。退出 2 表示读取输入或条件失败。报告保留每个指定脚的所有映射、输入文件和条件文件哈希。覆盖范围限已映射的焊盘和指定关系，继续用原理图同步检查、铜图与 DRC 查漏。
 
 回归时，PCA10056 的 5 组匹配，J1.2 显示 4 个地盘。VESC 的 45 组中 `pull-down-L_B` 提出一处跨相参考复核，退出 1。Pixhawk 的五条网和独立性检查共 6 组匹配，装配选择另按三种组合检视。Board2 压缩包由本机资料库提供，11 组匹配。[射频原件复盘](../../../research/notes/pca10056-rf.md) · [功率级原件复盘](../../../research/notes/vesc-gate-loops.md) · [飞控装配路径](../../../research/notes/pixhawk-imu.md)
+
+TIDA-010208 的 27 组端子覆盖分流、滤波、主功率管和预放。走线命令只读基线的 22 段线与 88 个局部载流孔。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_bms_evidence.py` 可复算 A–E 的关键几何量和取样路径。DRC 数字来自分析副本的实跑记录。[试摆与回读](../../../research/notes/bq76952-bms.md)
 
 ## 定位与处理
 

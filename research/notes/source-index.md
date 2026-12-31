@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2026-12-31 · v0.8.0 已登记 43 项领域原件。本轮新增 Murata 开关座目录、TI 两份栅极驱动器手册和电机板布局指南。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
+2026-12-31 · v0.9.0 已登记 51 项领域原件。本轮补入 BQ76952 数据手册、技术手册、校准指南，以及 TIDA-010208 的原理图、BOM、原板、铜图和量测报告。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
