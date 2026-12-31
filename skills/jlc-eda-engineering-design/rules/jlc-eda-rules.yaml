@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.10.0
+skill_version: 0.11.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -71,12 +71,13 @@ rules:
     status: verified
     evidence:
       level: official
-      source_refs: [easyeda-footprint-manager, easyeda-schematic-to-pcb]
+      source_refs: [easyeda-footprint-manager, easyeda-schematic-to-pcb, sfh213-pad-map]
     rationale: "符号引脚和封装焊盘编号不一致会阻断或破坏同步。"
     check:
       type: schematic-footprint-pin-pad-match
-    parameters: {}
-    remediation: "在 Footprint Manager 中修正封装和焊盘编号，再重新同步 PCB。"
+    parameters:
+      on_library_change: [device_marking, drawing_view, pin_function, symbol_pin, physical_land, connected_net, hole_and_land_size, affected_copper_and_clearances]
+    remediation: "按器件标记和视图把引脚功能映射到目标库的符号、焊盘与网络。复核成品孔、焊盘和极性，在封装管理器中修正映射，重新同步 PCB。重铺后按新盘形复量受影响的铜区和间距。"
 
   - id: SCH-GRID-001
     domain: schematic
@@ -698,14 +699,37 @@ rules:
     status: conditional
     evidence:
       level: cross-platform
-      source_refs: [kicad-pcb-editor, altium-pcb-design-rules, component-datasheet-required]
+      source_refs: [kicad-pcb-editor, altium-pcb-design-rules, component-datasheet-required, ti-tia-pair, ti-tia-amplifiers]
     rationale: "模拟前端应避开开关节点和高 dv/dt 回路，并保持采样回路紧凑。"
     check:
       type: analog-region-noisy-node-separation
     parameters:
       datasheet_required: true
       noisy_sources: [switch_node, gate_drive, motor_phase, high_speed_clock]
-    remediation: "重排敏感器件、回流和地平面，必要时增加局部 keepout或屏蔽。"
+      plane_decision: [node_function, device_guidance, layer_and_object, adjacent_return, refilled_projection]
+    remediation: "按器件和节点分别决定保留地、局部退铜或屏蔽。叠看相邻传输线的参考地和去耦返回。光电跨阻级按 ANA-TIA-001 复核。"
+
+  - id: ANA-TIA-001
+    domain: analog
+    scope: region
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, ti-tia-amplifiers, ti-tia-pair, sfh213-pad-map, easyeda-prohibited-region]
+    rationale: "光电求和点的对地电容会抬高噪声增益。反馈两端耦合改变补偿。局部退铜还会改变输出与旁路的回流电感。"
+    check:
+      type: photodiode-feedback-and-reference-review
+    parameters:
+      applies_to: photodiode_transimpedance_stage
+      input: [diode_polarity, reverse_bias_range, capacitance_at_bias, coupling_and_bias_path, amplifier_input_model, leakage_and_cleanliness]
+      feedback: [input_and_return_pins, actual_population, unused_lands, both_trace_lengths, input_to_ground_capacitance, effective_feedback_capacitance]
+      reference_examples:
+        TIPD176: {summing_node: local_pour_cutout, after_R4: continuous_reference}
+        LMH5401: {under_device_and_io: retain_ground_plane}
+      after_refill: [sum_copper_union, per_layer_overlap, output_reference_gaps, local_ground_connectivity, ground_necks_and_spokes, mask_and_drill]
+      validation: [capacitance_corners, noise_gain, stability, loaded_gain, output_swing, small_signal_bandwidth, step_response, fixture_and_termination]
+    remediation: "先核偏置和装配，再试反馈阻容朝向、输入线宽及分层边界。对照实宽铜图，追到输出负载及返回点。按实际器件模型、补偿公差和测试接法复核增益、噪声与稳定性。"
 
   - id: RF-ANT-001
     domain: rf

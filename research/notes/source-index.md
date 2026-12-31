@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2026-12-31 · v0.10.0 已登记 59 项领域原件。本轮补入 TPS25750D、BQ25731、TVS2200 数据手册，TIDA-050047 A1 工程、B 版原理图与 BOM、指南 C 和充电器评估手册。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
+2026-12-31 · v0.11.0 已登记 68 项领域原件。本轮补入两款光电跨阻放大器的物料、器件手册和 E2 板级图纸等九份资料。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
@@ -24,6 +24,11 @@
 | DipTrace | 是 | 是 | Design Rules、Net Classes、实时 DRC、Gerber/ODB++、库编辑 | DipTrace 官方教程与帮助 | 可下载教材和规则对照 |
 
 ## 直接来源
+
+### D01 光电跨阻放大器
+
+- A1、A2、A4、A5 和 A12 对应 TIPD176 指南、Rev 1 工程与制造图、BOM、OPA320 和 SFH 213 手册。按极性对齐两套焊盘编号，核对原生走线、38 个钻孔、局部退铜和试改后的输出参考面。[原板与试改对照](photodiode-tia.md) · [端子、几何和模型](measurements/tipd176-tia.json)
+- A3、A6–A11 对应 TIDA-01350 指南、E2 001 原理图和物料、加工与逐层图、CAM 包及 LMH5401 手册。A10 仅核对归档内容，信号笔画和地层避空取自 A9。制造 Gerber 下载需 myTI 登录。[分层图读数](measurements/tida-01350-tia.json)
 
 ### D03 BeagleBone Black DDR3L
 

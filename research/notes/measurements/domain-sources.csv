@@ -2,6 +2,15 @@ domain,id,design,local_filename,locator,sha256,source_url
 D01,A1,TIPD176,TIDU535.pdf,表 1、§5.1 图 12、图 15,d72f7772466c001d902262722d7a004ec08fc784d56fa7a1e2b48952850b3f81,https://www.ti.com/lit/pdf/TIDU535
 D01,A2,TIPD176,TIDC770.zip,PCB/TIPD176_SCH_rev1.pdf 与 Altium_and_Gerbers_rev1.zip,a6c96b9a0db42ac9b655e6a3befad2161204d81f52e009c2bafa768dcf8b0b69,https://www.ti.com/lit/zip/TIDC770
 D01,A3,TIDA-01350,TIDUD08.pdf,图 6–8、§6.5 图 15,e8cc967dd68e9c0d71bb7df6736cf50fc736cbd95dbc2bde0bed85dc5be7a7d9,https://www.ti.com/lit/pdf/TIDUD08
+D01,A4,TIPD176,TIDRBW5.pdf,第 1 页 C1 规格及 PD1 与 R1–R4 料号,29ff6b9c980fc630df8db47ca09ab28eaa2d1c2cfb2355cfea8001283ff72cde,https://www.ti.com/lit/pdf/TIDRBW5
+D01,A5,OPA320,opa320.pdf,SBOS513F §8.1.1 图 40 和 §9–10 图 49,0ec8512b3e6b38d801515f6e52fcda1302f473c11b42e6cb779a4b8e630d26d0,https://www.ti.com/lit/ds/symlink/opa320.pdf
+D01,A6,TIDA-01350,TIDRUQ2.pdf,E2 001 原理图第 1 页 2017-05-18,81976d8e7a04d4ff20ea148923641b24d76722d781dbccec7a8f2afa51e09bff,https://www.ti.com/lit/pdf/TIDRUQ2
+D01,A7,TIDA-01350,TIDRUQ3.pdf,E2 001 BOM 第 1 页 2017-05-19,fc3d4a66ba4587226286fbe05686988e7ef88c854b9c3a6806f79f97cdaa8199,https://www.ti.com/lit/pdf/TIDRUQ3
+D01,A8,TIDA-01350,TIDRUQ4.pdf,E2 加工图第 1 页 2017-05-19 叠层、孔表、顶层阻抗注记,727d31e41ddcd88a5669b0e84fdc205d706e7ede33a962fad0025e1204923593,https://www.ti.com/lit/pdf/TIDRUQ4
+D01,A9,TIDA-01350,TIDRUQ5.pdf,TIDA-01350_E2.PcbDoc 分层图第 1–6 页与书签网络表,d7cc9641044703ce9826ccc3c2082fe4be6dd0457173745103ea7c2d005248ec,https://www.ti.com/lit/pdf/TIDRUQ5
+D01,A10,TIDA-01350,TIDRUQ6.zip,TIDA-01350_E2.cam 仅核归档格式与版本,a55bb1e4c2fe32cf394d8fe58d9b9d5c4ebc91bc0d8eaa02b600e8fb72f92700,https://www.ti.com/lit/zip/TIDRUQ6
+D01,A11,LMH5401,lmh5401.pdf,SBOS710D §5 引脚、§11.1 和图 78–79 地参考要求,d6458905e26469feee2bcb6b13aa9b4d55e442943b57515276f73b2e5c09ef71,https://www.ti.com/lit/ds/symlink/lmh5401.pdf
+D01,A12,SFH 213,sfh-213.pdf,v1.4 第 5、7、9、10 页 结电容、阴极标记与推荐焊盘,e3ad10679cc6c497d08a6c1cf5941ca2ffaa01206cf9dd03b5ee1a5aff416eab,https://look.ams-osram.com/m/236756eb2a4c9193/original/SFH-213.pdf
 D02,P1,LM5145EVM-HD-20A,SNVU545.pdf,Rev A 图 8–9、17–21、24–25,ce880cdfabfddeeaa1ab73d4d480b8d42c79a4c9dc50cba09be9e2c87c3cfe8b,https://www.ti.com/lit/pdf/SNVU545
 D02,P2,LM5145EVM-HD-20A,SNVR500.zip,SV601326A.GTL/G1/G2/GBL/DRL 与 PcbDoc,86a2e0372d3a39a15928eed1b10bfbd3e2141179a155391ca3862a8811b8d006,https://www.ti.com/lit/zip/SNVR500
 D02,P3,LM5145,lm5145.pdf,SNVSAI4B §11.1 图 11-1,9916caabb1429cc97985e260e0d0b0ccce1850156ac31557c9be079f7dd00a9e,https://www.ti.com/lit/ds/symlink/lm5145.pdf

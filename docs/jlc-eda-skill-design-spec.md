@@ -1,6 +1,8 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本 0.10.0 · 2026-12-31
+版本 0.11.0 · 2026-12-31
+
+v0.11.0 共 50 条规则、68 项领域原件。新增 `ANA-TIA-001`，扩展 `SCH-FOOTPRINT-001` 和 `ANA-KEEP-001`。对照 TIPD176 的双层局部退铜和 TIDA-01350 E2 的地参考要求，记录八版试改、转换断地、跨库极性映射与焊盘面积复算。嘉立创EDA目标工程回读、独立审阅和样板验证待做。[两款光电跨阻放大器](../research/notes/photodiode-tia.md)
 
 v0.10.0 共 49 条规则、59 项领域原件。新增 `PWR-USBPD-001`，扩展 `RTR-ANGLE-001` 和 `VER-RECEIPT-001`。从 TPS25750EVM 与 TIDA-050047 的装配和供电方向追到控制器并脚、保护回流和过孔组。保留四层制造铜读数、九次 CC 布线试改与转换 DRC。嘉立创EDA目标工程及样板待验证。[USB-C PD 复盘](../research/notes/usb-c-pd.md)
 
@@ -51,6 +53,7 @@ v0.7.0 的 D03 新增 `DDR-CA-001`，配合 `DDR-BYTE-001` 分别核对双负载
 - `skills/jlc-eda-engineering-design/scripts/audit_routes.py` 与 `route_input.py` 读取铜线、按坐标定位转角、列出绕行和过孔复核项。[运行方法与适用范围](../skills/jlc-eda-engineering-design/references/route-review.md)
 - `skills/jlc-eda-engineering-design/tests/test_routes.py` 覆盖转角、碎折两侧主线方向、分支、多层、记录版本、输入边界和实板回归。`tests/test_domain_evidence.py` 核对 D03 的料号、球位、过孔接入、字节预算和试改重放。
 - `tests/test_multilayer_evidence.py` 按三维节点重建 GP EVM 的 50 棵信号树，复核分接次序、分层长度和时钟试改。CKAA 用钻孔、顶层铜、阻焊与锡膏读数分别复算孔盘对。
+- `tests/test_tia_evidence.py` 复核光电管反接与换库、孔位配准、退铜和反馈几何，按有限增益带宽积复算跨阻与噪声增益。[专项测试](../skills/jlc-eda-engineering-design/tests/test_tia_evidence.py)
 
 ## 重要决策
 
@@ -71,7 +74,7 @@ v0.7.0 的 D03 新增 `DDR-CA-001`，配合 `DDR-BYTE-001` 分别核对双负载
 
 ## 后续迭代顺序
 
-1. D01 优先对照 TIDA-01350 和 TIPD176 的求和点、反馈环与输出回流。D08 待补双向端口目标板和正反插波形。D05 待核原生放电驱动网，D03 待补双 x8 镜像实板与配套叠层，D07 待补填孔盖镀和生产验收证据。
+1. D01 优先对照 24 位 ADC 的基准瞬态、输入误差预算与差分滤波失配。D08 待补双向端口目标板和正反插波形。D05 待核原生放电驱动网，D03 待补双 x8 镜像实板与配套叠层，D07 待补填孔盖镀和生产验收证据。
 2. 将 `conditional` 规则实例化为项目规则，运行嘉立创EDA原理图和 PCB 检查。
 3. 对一个电源/混合信号案例和一个高速或 RF 案例进行回归，记录误报和漏报。目标板层、工艺、器件数据和实板工况须属于被验证的同一项目。
 4. 逐条把经过真实工程验证的通用规则升格为 `verified`，其余保持 `provisional`。

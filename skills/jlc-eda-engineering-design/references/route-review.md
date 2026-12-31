@@ -30,6 +30,9 @@ python -X utf8 -B $pins "$data/tida-010208-shunt.json"
 python -X utf8 -B $tool "$data/tida-010208-shunt.json"
 python -X utf8 -B $pins "$data/tida-050047-pd.json"
 python -X utf8 -B $tool "$data/tida-050047-pd.json"
+python -X utf8 -B $pins "$data/tipd176-tia.json"
+python -X utf8 -B $tool "$data/tipd176-tia.json"
+python -X utf8 -B $pins "$data/tida-01350-tia.json"
 python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_board2/input/FOC_LL_Board2.zip' --checks "$data/foc-board2-pins.json"
 ```
 
@@ -42,6 +45,8 @@ python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_bo
 TIDA-010208 的 27 组端子覆盖分流、滤波、主功率管和预放。走线命令只读基线的 22 段线与 88 个局部载流孔。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_bms_evidence.py` 可复算 A–E 的关键几何量和取样路径。DRC 数字来自分析副本的实跑记录。[试摆与回读](../../../research/notes/bq76952-bms.md)
 
 TIDA-050047 用历史板的原始并脚名。29 组端子匹配，几何命令对两条 CC 线报两处盘内直角，预期退出 1。运行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_pd_evidence.py` 复算九版路径、端点实宽和铜边距。比较 DRC 时先核同一对图元的距离变化，再看新增项。A 版沿用相同线段和地盘，净距从 0.1270 缩到 0.0794 mm。[落点与变宽位置](../../../research/notes/usb-c-pd.md)
+
+TIPD176 的 7 组关系采用 TI 的脚号。原板 29 段直线有 1 处 C2.1 盘内直角，预期退出 1。TIDA-01350 从分层图书签提取端子，与原理图和手册给出的 22 组关系核对。运行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_tia_evidence.py` 重放反接、跨库重映射、换盘面积变化、孔位、退铜、反馈线长、噪声增益和输出参考。孔盘检查选 26 个表面焊盘，另用 NC 表复核通孔。各版 DRC 和铜并集取自已保存的试改读数。[测量口径与试改](../../../research/notes/photodiode-tia.md)
 
 ## 定位与处理
 

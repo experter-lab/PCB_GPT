@@ -4,6 +4,9 @@
 
 | 标识 | 来源 |
 |---|---|
+| `sfh213-pad-map` | A2 图纸 PD1 符号、PcbDoc 和 NC 钻孔。A12 第 9–10 页阴极标记和推荐焊盘。跨库按 A/K 核查脚号和孔径。[SFH 213 映射](../../../research/notes/photodiode-tia.md) |
+| `ti-tia-amplifiers` | A5 OPA320 §8.1.1 输入和反馈电容、§10 布局。A11 LMH5401 §5 反馈输出与信号输出、§11.1 输入输出脚下的完整地层。[原件定位](../../../research/notes/measurements/domain-sources.csv) |
+| `ti-tia-pair` | A1–A4 单端与差分指南、TIPD176 Rev 1 铜图与 BOM。A6–A9 的 E2 001 原理图、BOM、加工图及六层图。A10 仅查包内容。[两板及八版试改](../../../research/notes/photodiode-tia.md) |
 | `easyeda-design-rules` | `research/notes/easyeda-official.md`，EasyEDA PCB Design Rules |
 | `easyeda-check-drc` | `research/notes/easyeda-official.md`，EasyEDA Check DRC |
 | `easyeda-net-class-manager` | `research/notes/easyeda-official.md`，Net Class Manager |
