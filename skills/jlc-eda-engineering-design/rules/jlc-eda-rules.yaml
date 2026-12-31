@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.7.0
+skill_version: 0.8.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -160,14 +160,17 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [atlas-current, atlas-analog, atlas-branches, ti-pmp22682-e2-documents]
+      source_refs: [atlas-current, atlas-analog, atlas-branches, ti-pmp22682-e2-documents, nordic-dk-rf, murata-swf, easyeda-pad-net, pixhawk-fmu-v2]
     rationale: "同一套铜线在不同跳线、选装器件和电压域下会形成不同的实际通路。"
     check:
       type: assembly-variant-pin-walk
     parameters:
-      applies_to: [solder_bridge, optional_connector, configurable_sensor, level_shifter]
+      applies_to: [solder_bridge, optional_connector, configurable_sensor, level_shifter, switched_test_jack, alternate_parts]
       record: [assembly_state, source_pin, destination_pin, supply_domain, connected_branches, open_stubs]
-    remediation: "把选装状态和电压域标在图旁，沿每种有效装配追到实际外部脚，逐项核对悬支、上拉与保护路径。"
+      switched_contact: [bare_board_pin_nets, normal_contact, inserted_contact, disconnected_side, test_reference_plane]
+      dnp_review: [bom, pick_and_place, paste_openings, residual_copper]
+      alternate_parts: [allowed_combinations, conflicting_annotations, selected_endpoints, excluded_endpoints]
+    remediation: "按裸板网名核对端子，再按选装与触点状态追到外部脚。标注断开侧的匹配、悬支、保护与上拉。将贴装、锡膏和预留铜的处理交给对应工序复核。"
 
   - id: PLC-MECH-001
     domain: placement
@@ -360,7 +363,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [foc-board2, route-review, atlas-corners, atlas-analog, beaglebone-black-ddr3l]
+      source_refs: [foc-board2, route-review, atlas-corners, atlas-analog, beaglebone-black-ddr3l, vesc-4-gates]
     rationale: "全为 45° 的线仍会出现碎折、远绕及过多换层。试用阈值只安排人工复核顺序。"
     check:
       type: linear-two-pad-detour
@@ -369,7 +372,9 @@ rules:
       review_vias: 3
       short_jog_widths: 1.0
       short_jog_review: [outer_turn_deg, neighbor_ids, via_or_pad, alternate_elbows, nearest_copper_gap_mm, full_net_length_delta_mm]
-    remediation: "同向碎折试两侧收折，短斜切按两侧主线转向和实际铜宽复核。固定端点和线宽，比较邻网间距、参考面、整网长度与时延。成束远绕优先调整扇出和通道。"
+      via_move_review: [every_spanned_layer, attached_segments, drill_and_land_clearance, reference_copper_delta, refill_drc_delta]
+      redundant_land_segments: require_same_net_copper_union_comparison
+    remediation: "先固定端点与线宽试收折，复核邻脚铜边、整网长度和时延。另试移动过孔时，同步接回各层线端，重查全层间距和地铜。删除盘内重复线时比较实际铜并集。"
 
   - id: RTR-PATH-001
     domain: routing
@@ -378,15 +383,17 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [atlas-interfaces, atlas-placement, atlas-branches]
+      source_refs: [atlas-interfaces, atlas-placement, atlas-branches, pixhawk-fmu-v2]
     rationale: "整网铜长会包含支路，直线小计会遗漏弧段，器件通孔也能连接两层。"
     check:
       type: routed-path-coverage-review
     parameters:
       applies_to: [timing_path, differential_pair, multidrop, curved_route, plated_through_pad]
       record: [source_pad, target_pad, series_parts, branch_points, straight_mm, arc_mm, layer_transitions, reference_planes]
+      alternate_loads: [active_path_union, first_join_per_unused_load, unique_unused_trace_ids, shared_via_nodes]
+      plane_evidence: [source_polygon_outline, refilled_copper, actual_layer_order]
       compare_delay_with: project_timing_budget
-    remediation: "从源到指定负载逐段复测，将支路另列。核对弧段、过孔和通孔焊盘的实际换层，按叠层及时延预算决定调长。"
+    remediation: "按装配取所有在用路径的并集，从未装端追到首次汇合点，按图元去重。查弧段、过孔和通孔盘的实际接入层。将源轮廓与重铺后的铜边配准，按参考面和时延预算决定调长。"
 
   - id: ANA-SHUNT-001
     domain: analog
@@ -395,14 +402,14 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [ti-ina181, foc-board2]
+      source_refs: [ti-ina181, foc-board2, vesc-4-gates, ti-drv-gate]
     rationale: "低阻分流器共用的载流铜段会把额外压降引入差分测量。"
     check:
       type: shunt-kelvin-and-adc-return
     parameters:
       applies_to: shunt-current-sense
-      evidence_views: [sense_pickoffs, force_path, amplifier_reference, adc_filter]
-    remediation: "从分流器规定的取样点分别引出两线，沿途核实共阻抗、输入配对、参考端与滤波回流。"
+      evidence_views: [sense_pickoffs, force_path, amplifier_reference, adc_filter, package_terminal_type, polarity_at_known_current, filter_pin_map]
+    remediation: "核对料号的端头和推荐取样位置。分别标载流盘、测量盘、串阻两侧和放大器脚号，沿已知电流方向推算输出符号，核实共阻抗、滤波器和 ADC 范围。"
 
   - id: RTR-DIFF-001
     domain: high_speed
@@ -585,6 +592,27 @@ rules:
       record: [switch_states, commutation_loop, schematic_pin_to_pcb_pad_net_map, pre_filter_and_post_filter_cap_roles, per_layer_copper_connectivity, via_cross_layer_transitions, local_capacitor_both_terminals_and_return, pad_edge_gap_and_actual_copper_route, common_copper_necks, bias_dependent_capacitance, gate_loops, feedback_pickoff_and_return]
     remediation: "先从实际装配状态的开关节点列出两种状态，标出状态间电流突变的支路。将原理图端子、PCB 焊盘网络、逐层铜区和过孔表逐项核对。按网络区分输入滤波前后的电容角色，检查高频电容正负端到开关器件的实际铜路、共用铜颈、跨层返回、SW 投影和反馈基准。焊盘边缘间距仅作几何读数，另行复核铜宽、路径、参考面与重铺铜结果。"
 
+  - id: PWR-GATE-001
+    domain: power
+    scope: region
+    severity: warning
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, ti-drv-gate, vesc-4-gates, easyeda-pad-net]
+    rationale: "驱动电压取决于栅极与本管源极之间的电位差。共源铜和跨相参考会把开关瞬态耦合进驱动或检测。"
+    check:
+      type: phase-gate-and-source-return
+    parameters:
+      applies_to: external_mosfet_gate_driver
+      required_context: [driver_variant, pin_functions, mosfet_pinout, source_reference_topology, fitted_options]
+      per_switch: [driver_output, gate_resistor_both_sides, gate_pad, pull_down_both_sides, source_pads, driver_reference, sense_reference, driver_supply_return]
+      high_side: [bootstrap_or_charge_pump, switch_node_pickoff, paired_gate_and_reference]
+      layout_review: [main_and_branch_lengths, paired_trace_sections, layer_transitions, source_entry, shared_power_copper, local_bypass]
+      pin_check: explicit_project_groups
+      follow_up: [unresolved_pad_map, unexpected_reference, vgs_and_vds_at_device, sense_error]
+    remediation: "逐相按器件脚表成对试走驱动与源极参考。栅阻前后、下拉支路、功率铜及保护检测分别追到实际接入点。对照预期端子组，跨相或共享参考需复核原理图意图、共用铜段和动态电压。"
+
   - id: PWR-CURRENT-001
     domain: power
     scope: netclass
@@ -608,13 +636,13 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [atlas-current, atlas-placement]
+      source_refs: [atlas-current, atlas-placement, vesc-4-gates]
     rationale: "仅量中心线会漏掉多边形供电、并脚处窄颈和分流器上的共用载流段。"
     check:
       type: filled-copper-and-pickoff-review
     parameters:
       applies_to: [polygon_power_path, parallel_power_pins, sense_pickoff]
-      inspect_after_refill: [pad_exits, minimum_cross_section, copper_boundary, pickoff_points, return_path]
+      inspect_after_refill: [pad_exits, minimum_cross_section, copper_boundary, pickoff_points, return_path, common_source_impedance, parallel_paths]
     remediation: "重铺铜后从每个功率脚走到负载和回流点，量最窄截面。独立标注取样分叉及共享铜段，按项目电流和压降预算复核。"
 
   - id: ANA-KEEP-001
@@ -657,14 +685,17 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [atlas-branches]
+      source_refs: [atlas-branches, nordic-dk-rf, murata-swf, easyeda-prohibited-region]
     rationale: "实际线圈、跨层桥与馈线可能分布在匹配器件两侧的多个网名中。"
     check:
       type: functional-copper-boundary-review
     parameters:
-      applies_to: [printed_coil, antenna_matching, selectable_feed]
+      applies_to: [printed_coil, antenna_matching, selectable_feed, switched_test_jack]
       record: [matching_components, copper_geometry, layer_bridges, reference_and_keepout, assembly_state]
-    remediation: "跨越匹配器件标出功能铜边界。整理邻线时保留该区域，需改形时按参考布局、叠层与成品测量复核。"
+      feed_sections: [marked_impedance_segment, pad_step, coplanar_gap, per_layer_projection, ground_land_to_via_path]
+      verify_regions: [feedline, connector_underbody, radiator_and_board_edge]
+      measurement: [switch_state, calibrated_port, fixture_loss, band, enclosure]
+    remediation: "从芯片脚逐段标匹配、触点与辐射铜。按实际叠层区分受控段、座下退铜与天线净空，重铺后逐层检查参考铜和每个地盘的回流。测量时确认仪器所接的一侧。"
 
   - id: THM-001
     domain: thermal
@@ -865,11 +896,12 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l]
+      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l, vesc-4-gates]
     rationale: "没有工具输出和版本记录，就不能把设计声明为已验收。"
     check:
       type: evidence-receipts-complete
     parameters:
       required_artifacts: [schematic-check, pcb-drc, gerber-review, rule-version, project-hash]
       on_conversion: [import_warnings, physical_layer_map, pad_net_diff, saved_fill_drc, refilled_drc, unconnected_items_by_net]
-    remediation: "保存检查输出、规则版本和工程哈希。转换时在副本上按相同选项对比原填充与重铺铜结果，逐网复查连接差异，再回到目标平台验收。"
+      compare_drc_items: [severity, type, affected_primitives, location, added_and_removed_items]
+    remediation: "保存检查输出、规则版本和工程哈希。转换时在副本上按相同选项对比原填充与重铺铜结果，逐条核对新增与消失的违规，逐网复查连接差异，再回到目标平台验收。"

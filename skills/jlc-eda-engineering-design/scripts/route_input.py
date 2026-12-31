@@ -87,7 +87,21 @@ def point(coords, scale=1):
     return number(x) * scale, number(y) * scale
 
 
-def active_records(text):
+def pad_net_key(identifier, obj):
+    """Resolve V3 composite IDs and the documented component ID plus pad fields."""
+    if isinstance(identifier, str) and identifier.startswith("["):
+        tag, component, pin, land = json.loads(identifier)
+        if tag != "PAD_NET":
+            raise ValueError("invalid PAD_NET identifier")
+        if obj and (obj.get("padNum", pin) != pin or obj.get("padId", land) != land):
+            raise ValueError("PAD_NET header and body disagree")
+        return component, pin, land
+    if obj and "padNum" in obj:
+        return identifier, obj["padNum"], obj.get("padId")
+    return identifier
+
+
+def active_records(text, kinds=KINDS):
     """Resolve events within the PCB by ticket and then lowest client identifier."""
     pcb_ids = set()
     active = None
@@ -109,7 +123,7 @@ def active_records(text):
             continue
         if active is None:
             raise ValueError(f"record before DOCHEAD at line {lineno}")
-        if not active or kind not in KINDS:
+        if not active or kind not in kinds:
             continue
         key = kind, head.get("id")
         if key[1] is None and kind != "DELETE_DOC":
@@ -120,6 +134,8 @@ def active_records(text):
             obj = None
         if obj is not None and not isinstance(obj, dict):
             raise ValueError(f"bad {kind} body at line {lineno}")
+        if kind == "PAD_NET":
+            key = kind, pad_net_key(key[1], obj)
         prev = events.get(key)
         if prev is None or rank < prev[0]:
             events[key] = rank, obj
@@ -127,7 +143,17 @@ def active_records(text):
             raise ValueError(f"conflicting records for {key}")
     if len(pcb_ids) != 1:
         raise ValueError("expected exactly one PCB document")
-    return [(kind, key, obj) for (kind, key), (_, obj) in events.items() if obj is not None]
+    records = []
+    for (kind, key), (rank, obj) in events.items():
+        if obj is None:
+            continue
+        if kind == "PAD_NET" and isinstance(key, tuple):
+            # A component-only deletion has no pin identity. Discard older mappings.
+            parent = events.get((kind, key[0]))
+            if parent and parent[1] is None and parent[0] <= rank:
+                continue
+        records.append((kind, key, obj))
+    return records
 
 
 def layer_number(key):
@@ -248,19 +274,22 @@ def snapshot(text):
     return board
 
 
-def load_board(path: Path):
+def read_board_text(path: Path):
     suffix = path.suffix.lower()
     if suffix == ".zip":
         with ZipFile(path) as archive:
             members = [n for n in archive.namelist() if n.lower().endswith(".epcb2")]
             if len(members) != 1:
                 raise ValueError("select one .epcb2 from this archive")
-            board = native(archive.read(members[0]).decode("utf-8-sig"))
-    elif suffix in {".json", ".epcb2"}:
-        text = path.read_text(encoding="utf-8-sig")
-        board = snapshot(text) if suffix == ".json" else native(text)
-    else:
-        raise ValueError("expected .epcb2, a single-board .zip or board.json")
+            return archive.read(members[0]).decode("utf-8-sig")
+    if suffix in {".json", ".epcb2"}:
+        return path.read_text(encoding="utf-8-sig")
+    raise ValueError("expected .epcb2, a single-board .zip or board.json")
+
+
+def load_board(path: Path):
+    text = read_board_text(path)
+    board = snapshot(text) if path.suffix.lower() == ".json" else native(text)
     if not board.lines:
         raise ValueError("no named copper LINE segments to audit")
     for group in (board.lines, board.vias):

@@ -15,6 +15,26 @@ $raw | Set-Content -Encoding utf8 'board-review.json'
 
 退出 1 表示检测到直角或锐角折返候选。退出 0 表示这两类计数均为零。两者都要读取 `coverage`、`findings` 和 `nets`。退出 2 表示本次输入或读取失败。报告带原文件 SHA-256 和规则版本。为两版分别命名输出文件。
 
+## 布线前和导出后核对端子
+
+从原理图和料号脚表写出 `pin_checks`。每组有唯一的 `id`、`relation` 和至少两个不同的 `位号.脚号`。`same_net` 要求全部同网，`different_net` 要求任意两脚都异网。两侧隔着电阻、开关或放大器时，按裸板预期分组。触点状态、装配和实际铜连接分别回查。[Board2 条件文件](../../../research/notes/measurements/foc-board2-pins.json)
+
+```powershell
+$pins = 'skills/jlc-eda-engineering-design/scripts/audit_pins.py'
+$data = 'research/notes/measurements'
+python -X utf8 -B $pins 'board.epcb2' --checks 'my-pin-checks.json'
+python -X utf8 -B $pins "$data/pca10056-rf.json"
+python -X utf8 -B $pins "$data/vesc-gate-loops.json"
+python -X utf8 -B $pins "$data/pixhawk-imu.json"
+python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_board2/input/FOC_LL_Board2.zip' --checks "$data/foc-board2-pins.json"
+```
+
+原生单板的条件通过 `--checks` 传入。脚本将有效 COMPONENT 与 ATTR 的 Designator 配对，按 PAD_NET 复合 ID 或正文的 padNum、padId 读取 padNet。可在首条铜线画出前运行。v1.0 快照从 `terminals` 读取 ref、pad、net，可内嵌 `pin_checks` 或使用单独的条件文件。位号和网名按原值核对。
+
+退出 0 表示指定关系全部匹配。退出 1 时查 `results` 中的 `mismatch` 和 `unresolved`。前者是网名关系与预期有差异，后者包括缺项、空网、位号歧义和同号多盘网络冲突。退出 2 表示读取输入或条件失败。报告保留每个指定脚的所有映射、输入文件和条件文件哈希。覆盖范围限已映射的焊盘和指定关系，继续用原理图同步检查、铜图与 DRC 查漏。
+
+回归时，PCA10056 的 5 组匹配，J1.2 显示 4 个地盘。VESC 的 45 组中 `pull-down-L_B` 提出一处跨相参考复核，退出 1。Pixhawk 的五条网和独立性检查共 6 组匹配，装配选择另按三种组合检视。Board2 压缩包由本机资料库提供，11 组匹配。[射频原件复盘](../../../research/notes/pca10056-rf.md) · [功率级原件复盘](../../../research/notes/vesc-gate-loops.md) · [飞控装配路径](../../../research/notes/pixhawk-imu.md)
+
 ## 定位与处理
 
 | 输出 | 在嘉立创EDA中复核 |
@@ -100,5 +120,6 @@ $report.surface_review.drill_pad_pairs | Format-Table via, pad, layer, via_net, 
 | 版本与哈希 | 起止脚及网络 | 初始路径和问题坐标 | 已试方案 | 选用理由及复测 | 需再核实 |
 |---|---|---|---|---|---|
 | Case 1 → Board2 | SW4.1 至顶层过孔，KEY_1 | 8.586 mm，(35.8292, 7.5997) 直角 | 斜向出线 | 7.989 mm，局部直角消除 | 全网仍为 3.30 倍，回看底层 |
+| [M4 与两份副本](../../../research/notes/measurements/vesc-gate-loops.json) | U3.40 至 V5773，M_L2 | 四段，水平碎折 0.040794 mm | A 固定孔，B 移孔 0.0254 mm | A 新增间距项，B 线到 U3.41 为 0.191701 mm，重铺无新增项 | L4 至 V_SUPPLY 余 0.225406 mm，原有 31 项板边错误待核 |
 
 遇到误报保留最小可公开坐标样例，先复现再修规则，保留原工程回归。案例图、输入版本和执行命令见 [四组读图记录](../../../research/notes/board-studies.md)。

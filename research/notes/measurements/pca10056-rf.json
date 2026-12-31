@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "design": "PCA10056 3.0.3 / 400236",
+    "date": "2024-05-24",
+    "source_id": "N1",
+    "source_sha256": "3be2fb25452f0fa937501480427e4fe9f23297e032c62ed42f09f97e1e4fb115",
+    "pcb_sha256": "a834afbb2bffe0e3c94541c9c9937583003e9a0468ea99bbd10bcf9bea5742d2",
+    "physical_layers": [
+      "GTL",
+      "G1",
+      "G2",
+      "GBL"
+    ],
+    "terminal_geometry": "axis_aligned_mm",
+    "coordinate_system": "mm +X right +Y up, 400236.PcbDoc minus user origin",
+    "origin_mil": [
+      5830.25,
+      6874.528
+    ],
+    "unit_mm": 2.54e-06,
+    "scope": "H23 to antenna, F23 and selected ground returns. IDs are one-based PcbDoc record indices. Gerber sections and polygons include copper before drilling.",
+    "nc_match": {
+      "through": 1166,
+      "blind_L1_L2": 227,
+      "max_center_residual_mm": 0.0017673144
+    },
+    "specification": {
+      "copper_mm": [
+        0.035,
+        0.035,
+        0.035,
+        0.035
+      ],
+      "dielectric_FR4_mm": [
+        0.075,
+        1.2,
+        0.075
+      ],
+      "total_mm": 1.546,
+      "finish": "ENIG",
+      "via": "IPC-4761 Type VII"
+    }
+  },
+  "assembly": [
+    {"ref":"U1","row":97,"value":"nRF52840-QIAA","fit_per_bom":true,"package":"AQFN-73"},
+    {"ref":"C3","row":7,"value":"0.8pF","fit_per_bom":true,"package":"0402"},
+    {"ref":"L1","row":39,"value":"4.7nH","fit_per_bom":true,"package":"0402"},
+    {"ref":"C4","row":8,"value":"0.5pF","fit_per_bom":true,"package":"0402"},
+    {"ref":"C22","row":11,"value":"N.C.","fit_per_bom":false,"package":"0402"},
+    {"ref":"J1","row":35,"value":"MM8130-2600","fit_per_bom":true,"package":"COAXIAL-SWF"},
+    {"ref":"C23","row":16,"value":"1.2pF","fit_per_bom":true,"package":"0402"}
+  ],
+  "c22_paste_xy_mm": [
+    [125.42266,38.43528],
+    [125.42266,39.43604]
+  ],
+  "states": [
+    {"probe":"absent","connected":["J1.1","J1.3"],"rf_destination":"printed_antenna","shunt_parts":["C3","C4","C23"]},
+    {"probe":"inserted","connected":["J1.1","probe"],"rf_destination":"instrument","disconnected_side":["J1.3","C23.1","printed_antenna"],"shunt_parts":["C3","C4"]}
+  ],
+  "pin_checks": [
+    {"id":"chip-side","relation":"same_net","pins":["U1.H23","C3.2","L1.1"]},
+    {"id":"marked-feed","relation":"same_net","pins":["L1.2","C4.2","C22.1","J1.1"]},
+    {"id":"antenna-side","relation":"same_net","pins":["J1.3","C23.1"]},
+    {"id":"separate-copper","relation":"different_net","pins":["L1.1","J1.1","J1.3","J1.2"]},
+    {"id":"return-nets","relation":"same_net","pins":["J1.2","U1.F23","C3.1","C4.1","C22.2","C23.2"]}
+  ],
+  "terminals": [
+    {"id":"P1","ref":"J1","pad":"2","net":"GND","at_mm":[126.47338434,37.36618892],"layer_id":1,"shape":"R","size_mm":[0.80000094,0.75000104]},
+    {"id":"P2","ref":"J1","pad":"1","net":"RF","at_mm":[126.26338476,38.39118814],"layer_id":1,"shape":"R","size_mm":[0.57999884,0.499999]},
+    {"id":"P3","ref":"J1","pad":"2","net":"GND","at_mm":[126.47338434,39.41618736],"layer_id":1,"shape":"R","size_mm":[0.80000094,0.75000104]},
+    {"id":"P4","ref":"J1","pad":"2","net":"GND","at_mm":[128.37338562,37.36618892],"layer_id":1,"shape":"R","size_mm":[0.80000094,0.75000104]},
+    {"id":"P5","ref":"J1","pad":"3","net":"ANT","at_mm":[128.5833852,38.39118814],"layer_id":1,"shape":"R","size_mm":[0.57999884,0.499999]},
+    {"id":"P6","ref":"J1","pad":"2","net":"GND","at_mm":[128.37338562,39.41618736],"layer_id":1,"shape":"R","size_mm":[0.80000094,0.75000104]},
+    {"id":"P90","ref":"U1","pad":"H23","net":"NetC3_2","at_mm":[117.91357672,38.61738784],"layer_id":1,"shape":"C","size_mm":[0.27500072,0.27500072]},
+    {"id":"P97","ref":"U1","pad":"F23","net":"GND","at_mm":[117.91357672,39.11738938],"layer_id":1,"shape":"C","size_mm":[0.27500072,0.27500072]},
+    {"id":"P943","ref":"L1","pad":"1","net":"NetC3_2","at_mm":[120.66256538,38.38478988],"layer_id":1,"shape":"R","size_mm":[0.65000124,0.499999]},
+    {"id":"P944","ref":"L1","pad":"2","net":"RF","at_mm":[121.61256602,38.38478988],"layer_id":1,"shape":"R","size_mm":[0.65000124,0.499999]},
+    {"id":"P1075","ref":"C23","pad":"2","net":"GND","at_mm":[129.37918498,39.70398968],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1076","ref":"C23","pad":"1","net":"ANT","at_mm":[129.37918498,38.70398914],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1077","ref":"C22","pad":"1","net":"RF","at_mm":[125.42256856,38.4348228],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1078","ref":"C22","pad":"2","net":"GND","at_mm":[125.42256856,39.43482334],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1113","ref":"C4","pad":"2","net":"RF","at_mm":[122.5701384,38.4381883],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1114","ref":"C4","pad":"1","net":"GND","at_mm":[122.5701384,39.43818884],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1115","ref":"C3","pad":"2","net":"NetC3_2","at_mm":[119.7151657,38.39278834],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]},
+    {"id":"P1116","ref":"C3","pad":"1","net":"GND","at_mm":[119.7151657,39.39278888],"layer_id":1,"shape":"R","size_mm":[0.499999,0.5999988]}
+  ],
+  "lines": [
+    {"id":"T2408","net":"GND","layer_id":1,"start_mm":[118.01859048,39.01238578],"end_mm":[119.3347626,39.01238578],"width_mm":0.14500098},
+    {"id":"T2409","net":"GND","layer_id":1,"start_mm":[118.01857016,39.01238578],"end_mm":[118.01859048,39.01238578],"width_mm":0.14500098},
+    {"id":"T3231","net":"ANT","layer_id":1,"start_mm":[135.55134942,20.99038728],"end_mm":[135.55134942,36.8317907],"width_mm":1.27},
+    {"id":"T3232","net":"ANT","layer_id":1,"start_mm":[129.30298498,38.3911983],"end_mm":[133.99199262,38.3911983],"width_mm":1.27},
+    {"id":"T3233","net":"ANT","layer_id":1,"start_mm":[133.99199262,38.3911983],"end_mm":[135.55134942,36.8317907],"width_mm":1.27},
+    {"id":"T3244","net":"NetC3_2","layer_id":1,"start_mm":[117.91358688,38.61738784],"end_mm":[118.01859048,38.72239144],"width_mm":0.14500098},
+    {"id":"T3312","net":"GND","layer_id":1,"start_mm":[117.91358688,39.11738938],"end_mm":[118.01859048,39.01238578],"width_mm":0.14500098},
+    {"id":"T4136","net":"NetC3_2","layer_id":1,"start_mm":[119.71818068,38.38799282],"end_mm":[120.61215908,38.38799282],"width_mm":0.508},
+    {"id":"T4137","net":"NetC3_2","layer_id":1,"start_mm":[119.71818068,38.38799282],"end_mm":[119.72316924,38.38300426],"width_mm":0.14500098},
+    {"id":"T4138","net":"NetC3_2","layer_id":1,"start_mm":[119.38378206,38.72239144],"end_mm":[119.71818068,38.38799282],"width_mm":0.14500098},
+    {"id":"T4139","net":"NetC3_2","layer_id":1,"start_mm":[118.01857016,38.72239144],"end_mm":[119.38378206,38.72239144],"width_mm":0.14500098},
+    {"id":"T4140","net":"GND","layer_id":1,"start_mm":[119.3347626,39.01238578],"end_mm":[119.7151657,39.39278888],"width_mm":0.14500098},
+    {"id":"T4141","net":"RF","layer_id":1,"start_mm":[121.6811384,38.3794],"end_mm":[126.2497348,38.3794],"width_mm":0.87122}
+  ],
+  "vias": [
+    {"id":"V81","net":"GND","x_mm":127.50165,"y_mm":38.7469888,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[127.50292,38.7477],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.001455577},
+    {"id":"V804","net":"GND","x_mm":127.42158412,"y_mm":37.51739004,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[127.42164,37.51834],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.000951602},
+    {"id":"V810","net":"GND","x_mm":127.39658544,"y_mm":39.36738888,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[127.39624,39.36746],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.000352685},
+    {"id":"V898","net":"GND","x_mm":128.54938476,"y_mm":40.41138984,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[128.5494,40.4114],"span":[1,4]},"pad_layers":[1,2,4],"center_residual_mm":1.8316e-05},
+    {"id":"V1385","net":"GND","x_mm":122.5701384,"y_mm":40.23358984,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[122.57024,40.2336],"span":[1,4]},"pad_layers":[1,2,4],"center_residual_mm":0.000102107},
+    {"id":"V1386","net":"GND","x_mm":121.68856536,"y_mm":37.41738516,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[121.68886,37.41674],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.000709256},
+    {"id":"V1387","net":"GND","x_mm":123.7385638,"y_mm":37.41579004,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[123.73864,37.41674],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.000953011},
+    {"id":"V1388","net":"GND","x_mm":121.6811384,"y_mm":39.39538984,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[121.68124,39.3954],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.000102107},
+    {"id":"V1389","net":"GND","x_mm":123.71356512,"y_mm":39.36738888,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[123.71324,39.36746],"span":[1,4]},"pad_layers":[1,4],"center_residual_mm":0.000332808},
+    {"id":"V20","net":"GND","x_mm":116.96358116,"y_mm":39.4173964,"diameter_mm":0.499999,"drill_mm":0.2499995,"span":[1,4],"nc":{"file":"TXT","tool":2,"at_mm":[116.96446,39.41826],"span":[1,4]},"pad_layers":[1,2,4],"center_residual_mm":0.001232138}
+  ],
+  "gerber": {
+    "unit": "mm",
+    "grid_mm": 0.00254,
+    "conductor_order": [
+      "GTL",
+      "G1",
+      "G2",
+      "GBL"
+    ],
+    "marked_50ohm": {
+      "id": "T4141",
+      "files": [
+        "GM11",
+        "GTL"
+      ],
+      "aperture": "D235",
+      "xy_mm": [
+        [
+          121.68124,
+          38.3794
+        ],
+        [
+          126.2507,
+          38.3794
+        ]
+      ],
+      "width_mm": 0.87122
+    },
+    "feed_projection_mm2": [
+      4.57927035,
+      0.0,
+      0.0,
+      4.57927035
+    ],
+    "reference_cut_at_x_124_5_y_mm": {
+      "GTL": [
+        [
+          36.0,
+          37.7444
+        ],
+        [
+          37.94379,
+          38.81501
+        ],
+        [
+          39.0144,
+          41.0
+        ]
+      ],
+      "G1": [
+        [
+          36.0,
+          36.39312
+        ],
+        [
+          40.39362,
+          41.0
+        ]
+      ],
+      "G2": [
+        [
+          36.0,
+          36.39312
+        ],
+        [
+          40.39362,
+          41.0
+        ]
+      ],
+      "GBL": [
+        [
+          36.0,
+          41.0
+        ]
+      ]
+    },
+    "jack_window_mm": [
+      125.9734,
+      36.9412,
+      128.8734,
+      39.8412
+    ],
+    "jack_copper_mm2": [
+      6.92472035,
+      0.0,
+      0.0,
+      8.41
+    ],
+    "antenna_window_mm": [
+      130.0,
+      20.0,
+      136.5,
+      39.0
+    ],
+    "antenna_copper_mm2": [
+      28.68502734,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "at_y_30_x_mm": {
+      "GTL": [
+        [
+          128.0,
+          129.923031
+        ],
+        [
+          134.91718,
+          136.18718
+        ]
+      ],
+      "G1": [
+        [
+          128.0,
+          129.923094
+        ]
+      ],
+      "G2": [
+        [
+          128.0,
+          129.923094
+        ]
+      ],
+      "GBL": [
+        [
+          128.0,
+          129.922727
+        ]
+      ]
+    },
+    "edge_GM1_x_mm": 136.525,
+    "antenna_end_fill_68_mm": [
+      134.91958284,
+      20.3429743,
+      136.18958284,
+      21.1049743
+    ]
+  },
+  "top_sections": [
+    {"x_mm":118.8,"top_y_mm":{"NetC3_2":[[38.64991,38.79469]],"GND_F23":[[38.93947,39.08425]]}},
+    {"x_mm":120.1,"top_y_mm":{"NetC3_2":[[38.13302,38.64102]]}},
+    {"x_mm":122.57,"top_y_mm":{"RF":[[37.94379,38.81501]],"GND_J1":[[37.5,37.7444],[39.13886,39.9]]}},
+    {"x_mm":124.5,"top_y_mm":{"RF":[[37.94379,38.81501]],"GND_J1":[[37.5,37.7444],[39.0144,39.9]]}},
+    {"x_mm":125.4226,"top_y_mm":{"RF":[[37.94379,38.81501]],"GND_J1":[[37.5,37.7444],[39.13632,39.9]]}},
+    {"x_mm":126.2634,"top_y_mm":{"RF":[[37.943998,38.814802]],"GND_J1":[[37.5,37.74186],[39.04107,39.9]]}},
+    {"x_mm":127.4234,"top_y_mm":{"GND_J1":[[37.5,39.9]]}},
+    {"x_mm":128.58,"top_y_mm":{"ANT":[[38.14191,38.64229]],"GND_J1":[[37.5,37.74186],[39.04107,39.9]]}},
+    {"x_mm":129.38,"top_y_mm":{"ANT":[[37.7571,39.0271]],"GND_J1":[[37.5,37.55644],[39.40302,39.9]]}}
+  ],
+  "return_probes": [
+    {"pad":"P1116","via":"V20","top_island":"F23","direct_chord_covered":false,"covered_polyline_mm":[[119.7151657,39.39278888],[119.3347626,39.01238578],[118.01859048,39.01238578],[117.91357672,39.11738938],[116.96446,39.41826]]},
+    {"pad":"P97","via":"V20","top_island":"F23","direct_chord_covered":true,"covered_polyline_mm":[[117.91357672,39.11738938],[116.96446,39.41826]]},
+    {"pad":"P1","via":"V804","top_island":"J1","direct_chord_covered":true,"covered_polyline_mm":[[126.47338434,37.36618892],[127.42164,37.51834]]},
+    {"pad":"P3","via":"V810","top_island":"J1","direct_chord_covered":true,"covered_polyline_mm":[[126.47338434,39.41618736],[127.39624,39.36746]]},
+    {"pad":"P4","via":"V804","top_island":"J1","direct_chord_covered":true,"covered_polyline_mm":[[128.37338562,37.36618892],[127.42164,37.51834]]},
+    {"pad":"P6","via":"V810","top_island":"J1","direct_chord_covered":true,"covered_polyline_mm":[[128.37338562,39.41618736],[127.39624,39.36746]]},
+    {"pad":"P1075","via":"V898","top_island":"J1","direct_chord_covered":false,"covered_polyline_mm":[[129.37918498,39.70398968],[129.38,40.45],[128.5494,40.4114]]},
+    {"pad":"P1114","via":"V1385","top_island":"J1","direct_chord_covered":true,"covered_polyline_mm":[[122.5701384,39.43818884],[122.57024,40.2336]]},
+    {"pad":"P1078","via":"V810","top_island":"J1","direct_chord_covered":true,"covered_polyline_mm":[[125.42256856,39.43482334],[127.39624,39.36746]]}
+  ]
+}

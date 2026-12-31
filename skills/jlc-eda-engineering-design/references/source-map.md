@@ -12,6 +12,8 @@
 | `easyeda-equal-length-group-manager` | `research/notes/easyeda-official.md`，Equal Length Group Manager |
 | `easyeda-time-matching` | 嘉立创EDA专业版的焊盘对、延迟模式、引脚数据与过孔传播延迟属性。[焊盘对组管理器](https://prodocs.lceda.cn/cn/pcb/design-pad-pair-group-manager/) · [信号时间等长](https://prodocs.lceda.cn/cn/pcb/design-time-equal-length/) · [引脚延迟管理器](https://prodocs.lceda.cn/cn/pcb/tool-pin-delay-manager/) |
 | `easyeda-blind-vias` | 嘉立创EDA多层板的命名规则、起止层与放置方式。F2 记录 V3 VIA 的 ruleName、viaType 和 unusedInnerLayers。[盲埋孔](https://prodocs.lceda.cn/cn/pcb/place-blind-buried-via/) · [V3 文件说明](https://image.lceda.cn/files/lceda-pro-file-format-v3_2025.10.21.md) |
+| `easyeda-pad-net` | F2 的 COMPONENT、ATTR、PAD_NET 定义及 Board2 的复合 ID 实例。端子映射、同号多盘和空网处理。[V3 文件说明](https://image.lceda.cn/files/lceda-pro-file-format-v3_2025.10.21.md) · [Board2 复核](route-review.md) |
+| `easyeda-prohibited-region` | 嘉立创EDA 禁止区域的图层和对象选择，铺铜与内电层分别复核。[操作手册](https://prodocs.lceda.cn/cn/pcb/place-prohibited-region/) |
 | `easyeda-routing-corner` | `research/notes/easyeda-official.md`，Routing Corner |
 | `easyeda-gerber-export` | `research/notes/easyeda-official.md`，Gerber export |
 | `easyeda-schematic-drc` | `research/notes/easyeda-official.md`，Schematic DRC |
@@ -49,6 +51,11 @@
 | `ti-pmp22682-e2-test` | TIDT232 报告中的四路 UCC12050 辐射 EMI 量测。照片标识为 PMP22682E2；其工况和量测只归于报告所示样机，不外推到 Rev E3 层图或用户产品。[D06 · I8](../../../research/notes/domain-roadmap.md) |
 | `iec-insulation-catalog-2026-12-28` | IEC 官方目录截至 2026-12-28 的版次记录。60664-1:2020+AMD1:2025 CSV 为 3.1 版，TR 60664-2-1:2026 为 3.0 版，62368-1:2023 为 4.0 版且目录列有 2025-08 corrigendum。标准适用性、具体条款和本地采纳版本由产品项目确认。[D06 · 标准版本核对](../../../research/notes/domain-roadmap.md) |
 | `nordic-ckaa-drills` | F1，nRF52840-CKAA 1.0 六种装配变体的 PcbDoc、孔表和逐层生产图。var1 的孔盘与开窗、var5 的供电扇出及元件孔。压合与填孔工艺需板厂确认。[D07 复盘](../../../research/notes/ckaa-hdi.md) |
+| `nordic-dk-rf` | N1，PCA10056 3.0.3 第 2 页、400236 叠层与阻抗标记、贴片和生产铜图。接入状态与探头损耗按原厂指南。[D04 复盘](../../../research/notes/pca10056-rf.md) · [Nordic RF measurements](https://docs.nordicsemi.com/r/bundle/ug_nrf52840_dk/page/ug/dk/hw_rf_measure.html) |
+| `murata-swf` | N2，O30E 目录 PDF 第 7、8、23 页。MM8130-2600 开关座、探头和座下布铜建议。[目录与哈希](../../../research/notes/measurements/domain-sources.csv) |
+| `vesc-4-gates` | M1–M4 的 DRV8302 端子、六路栅阻、源极参考、R36 下拉和 R53/R54 取样。两种收折位置的实宽边距与重铺检查。[D05 复盘](../../../research/notes/vesc-gate-loops.md) |
+| `ti-drv-gate` | M6 的分轨与三路采样，M7 DRV8302 的 SLx、SPx、SNx 和采样公式，M8 DRV8353R 第 78 页驱动环，M9 第 16–17 页走线图。[原件、页码和哈希](../../../research/notes/measurements/domain-sources.csv) |
+| `pixhawk-fmu-v2` | E1 第 1、5、12 页与 E2 的五网端子、六层板和三种装配状态。转换副本保留重铺与未连接项差异。[D08 装配与扇出](../../../research/notes/pixhawk-imu.md) |
 | `nordic-nfc-flex` | Nordic PCA64110 v1.0.1 图纸第 1–3 页的柔板线圈与引出。弯折寿命和材料数据需另取证。[D07 · N1](../../../research/notes/domain-roadmap.md) |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
 | `atlas-corners` | [B02、B15 局部试改](../../../research/notes/board-atlas.md) · [43 处转角坐标与焊盘距离](../../../research/notes/measurements/turns.csv) |
