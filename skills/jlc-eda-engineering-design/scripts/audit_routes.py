@@ -21,10 +21,14 @@ def heading(a, b):
     return math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
 
 
+def other_end(line, point):
+    return line.b if line.a == point else line.a
+
+
 def turn(point, first, second):
     # Both vectors point outwards. A straight continuation has a 180° included angle.
-    a = first.b if first.a == point else first.a
-    b = second.b if second.a == point else second.a
+    a = other_end(first, point)
+    b = other_end(second, point)
     return 180 - abs(math.remainder(heading(point, a) - heading(point, b), 360))
 
 
@@ -58,6 +62,7 @@ def inspect_layer(lines, vias, params, short_widths):
         if abs(math.remainder(heading(line.a, line.b), step)) > tol:
             issues.append(location("off_axis", layer, line.a, [line]))
     bends = set()
+    via_bends = set()
     for p, edges in nodes.items():
         trunks = [s for s in lines if on_interior(p, s)]
         if trunks or len(edges) > 2:
@@ -70,6 +75,7 @@ def inspect_layer(lines, vias, params, short_widths):
             continue
         bends.add(p)
         if any(math.dist(v.center, p) <= v.diameter / 2 for v in vias):
+            via_bends.add(p)
             kind = "via_junction"
         elif abs(delta - limit) <= tol:
             kind = "right"
@@ -80,7 +86,16 @@ def inspect_layer(lines, vias, params, short_widths):
         issues.append(dict(location(kind, layer, p, edges), turn_deg=round(delta, 5)))
     for s in lines:
         if s.a in bends and s.b in bends and s.length < short_widths * s.width:
-            issues.append(dict(location("short_jog", layer, s.a, [s]), length_mm=round(s.length, 6)))
+            # Follow both neighbors in path order, regardless of the stored segment directions.
+            before = next(edge for edge in nodes[s.a] if edge is not s)
+            after = next(edge for edge in nodes[s.b] if edge is not s)
+            outer_turn = None
+            if s.a not in via_bends and s.b not in via_bends:
+                incoming = heading(other_end(before, s.a), s.a)
+                outgoing = heading(s.b, other_end(after, s.b))
+                outer_turn = round(abs(math.remainder(outgoing - incoming, 360)), 5)
+            issues.append(dict(location("short_jog", layer, s.a, [s]), length_mm=round(s.length, 6),
+                               neighbor_ids=[before.id, after.id], outer_turn_deg=outer_turn))
     return len(bends), issues
 
 

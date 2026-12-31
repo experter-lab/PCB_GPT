@@ -35,6 +35,18 @@ $raw | Set-Content -Encoding utf8 'board-review.json'
 
 可用 B02、B15 练习局部试改，B13 练习移动端点，B19 练习找通孔焊盘换层。[两处试改图](../../../research/notes/figures/atlas-corners.png) · [原始读数和候选坐标](../../../research/notes/measurements/turns.csv)
 
+### 从短碎段定位主线
+
+`short_jog` 的 `neighbor_ids` 给出两侧线段。沿路径方向计算两段主线的转向量 `outer_turn_deg`，按当前角度容差解释。
+
+- 接近 0° 时检查横向错位。固定局部两端、层和线宽，分别从两侧延伸至下一条斜线，比较到邻线、孔盘和焊盘的实际边距。
+- 接近 90° 时检查两次 45° 转弯之间的斜切长度和铜拐角。大于 90° 时优先排查连续折返。查看实际宽度、差分间距与调长依据后决定是否重新起线。
+- 值为 `null` 表示至少一处转弯落在同网过孔盘内。按实际接入层复核。焊盘内的碎折仍需叠加焊盘确认。
+
+[BeagleBone Black 试改](../../../research/notes/beaglebone-ddr.md)可直接复算。运行 `python -X utf8 -B skills/jlc-eda-engineering-design/scripts/audit_routes.py research/notes/measurements/beaglebone-ddr-routes.json`，三处同向碎折分别落在 D1、D2 和 D15。审查器保留 `short_jog` 的人工复核级别，退出码仍按单点直角和锐角候选计算。
+
+嘉立创EDA原生 Board2 的 12 处短段有 10 处为两侧主线转向 90° 的短斜切，另 2 处为 5V 和 M1_SHUNT_A 上的同向错位。例子是 Inner2 的 `$3N945`，坐标 (5.6388, 24.3840) mm，宽 1.016 mm，斜段长 0.574736 mm。先叠出实际铜宽，再核相邻相线间距、窄颈和载流截面。结合 D2 的 BGA 例子，宽电流通道和细线错位各用自己的复查方法。[原生板复算命令](../../../research/notes/board-studies.md)
+
 ## 计算边界
 
 - 原生日志按 DOCHEAD 选 PCB 文档，保留同类型同 ID 的最高 ticket，同票按较小 client 选择。处理删除记录。PCB 的坐标用 mil × 0.0254 转成 mm。毫米快照直接读坐标。用板框宽高做单位检查。

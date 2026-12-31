@@ -1,0 +1,46 @@
+{
+  "design": "BeagleBone Black",
+  "source_commit": "c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca",
+  "schematic": {
+    "file": "BBB-SCH.pdf",
+    "revision": "D1",
+    "date": "2025-03-24",
+    "controller_page": 3,
+    "memory_page": 7
+  },
+  "native_dsn": {
+    "file": "BeagleBone Black_PCB_RevD_250403.DSN",
+    "sha256": "624cb48cc8b19cfc5b4b021f73f22b0b4fb0332696a2305c01c5b67d8b6e5bec",
+    "reader": "github.com/panyam/agni/readers/orcad@v0.21.1"
+  },
+  "controller": {
+    "reference": "U5",
+    "pad": "H2",
+    "pin_function": "DDR_CSN0",
+    "schematic_net_label": "DDR_CSn",
+    "parsed_net_name": "DDR_CSN"
+  },
+  "memory": {
+    "reference": "U12",
+    "pad": "L2",
+    "pin_function": "CSn",
+    "schematic_net_label": "DDR_CSn",
+    "parsed_net_name": "DDR_CSN",
+    "page_design_part_number": "D2516ECMDXGJD-U",
+    "page_part_number_annotation": "D2516EC4BXGGB",
+    "dsn_part_number": "D2516ECMDXGJD-U",
+    "dsn_part_description": "DDR3L, 4 Gb, 256M x 16, 1866 Mbps, FBGA-96",
+    "bom_part_number": "D2516ECMDXGJD-U",
+    "bom_quantity": 1,
+    "bom_row": 16,
+    "as_built_part_confirmed": false
+  },
+  "dsn_connection_confirmed": true,
+  "pcb_revision_tag": "RevD_250403",
+  "bom_pcb_revision_tag": "RevD_250421",
+  "pcb_net_name": "DDR_CSN",
+  "imported_pad_pair_confirmed": true,
+  "csn_route_measured": false,
+  "board_file_release": "17.4",
+  "board_file_reader": "KiCad 10.0.9 pcbnew ALLEGRO"
+}

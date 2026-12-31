@@ -141,11 +141,34 @@ class Review(unittest.TestCase):
         self.assertAlmostEqual(report["nets"]["LED_1"]["detour_ratio"], 6.24919, places=4)
         self.assertEqual(report["summary"]["detour_eligible"], 41)
         self.assertEqual(report["summary"]["many_vias"], 9)
+        jogs = [item for item in report["findings"] if item["kind"] == "short_jog"]
+        self.assertCountEqual([item["outer_turn_deg"] for item in jogs], [90] * 10 + [0] * 2)
+        self.assertCountEqual([item["net"] for item in jogs if item["outer_turn_deg"] == 0],
+                              ["5V", "M1_SHUNT_A"])
 
     def test_short_cut_back_warns_even_when_corners_are_45(self):
         r = self.run_file(board(line("a", (0, 0), (20, 0)), line("b", (20, 0), (21, 1)),
                                 line("c", (21, 1), (21, 50))))
         self.assertEqual(r["summary"]["short_jog"], 1)
+        self.assertEqual(r["findings"][0]["outer_turn_deg"], 90)
+
+    def test_short_jog_parallel_offset_or_doubled_back_with_reversed_records(self):
+        for end, angle in [((50, 1), 0), ((0, 1), 180)]:
+            with self.subTest(end=end):
+                result = self.run_file(board(line("a", (20, 0), (0, 0)),
+                                             line("b", (21, 1), (20, 0)),
+                                             line("c", end, (21, 1))), 1 if angle == 180 else 0)
+                jog, = [item for item in result["findings"] if item["kind"] == "short_jog"]
+                self.assertEqual(jog["outer_turn_deg"], angle)
+                self.assertCountEqual(jog["neighbor_ids"], ["a", "c"])
+
+    def test_jog_at_via_retains_manual_review(self):
+        via = record("VIA", "v", dict(netName="A", centerX=20, centerY=0, viaDiameter=10))
+        result = self.run_file(board(line("a", (0, 0), (20, 0)), line("b", (20, 0), (21, 1)),
+                                     line("c", (21, 1), (50, 1)), via))
+        self.assertEqual(result["summary"]["via_junction"], 2)
+        jog, = [item for item in result["findings"] if item["kind"] == "short_jog"]
+        self.assertIsNone(jog["outer_turn_deg"])
 
     def test_snapshot_mm_and_off_axis(self):
         data = {"schema_version": "1.0", "lines": [dict(id="a", net="A", layer_id=1,

@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2026-12-26 · v0.4.0 增补八个专业领域，新增 25 份 PDF、硬件包和原生设计文件的来源、定位与 SHA-256。原件保存在本机 `research/upstream/domains/`。研究表按子题记录进度，整板复盘按独立设计计数。[八专业方向与实板读图](domain-roadmap.md) · [专项原件清单](measurements/domain-sources.csv)
+2026-12-31 · v0.6.0 已登记 35 项领域原件。新增 BeagleBone Black 的 BOM 及 TI 的 DDR 时序方法资料。D02、D03、D06 补入逐层图和工程版本边界。原件保存在本机 `research/upstream/domains/`。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
@@ -25,6 +25,12 @@
 
 ## 直接来源
 
+### D03 BeagleBone Black DDR3L
+
+- BeagleBoard 固定提交 `c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca` 下的 H1 原理图标 Rev D1，H2 DSN 与 H3 BRD 文件名含 RevD_250403，H6 BOM 的第 48 行标 RevD_250421。第 16 行 U12 与设计属性一致。按 44 个球位核对 H1 与 H3，确认 DQM0、DQS0 分属两条网。
+- H4 为 TI SPRS717L Rev L，第 170–188 页用于配置、参考层、字节分组、最长曼哈顿距离和偏斜。H5 为 Kingston MKF-944.2 料号资料。H7 是 H4 点名的 TI SPRAAV0A 通用时序说明。
+- KiCad 10.0.9 读取 H3 Allegro 17.4，在转换副本试改 D1、D2、D15。记录读取限制和重铺铜差异。[实板复盘](beaglebone-ddr.md) · [逐段几何和报告摘要](measurements/beaglebone-ddr-routes.json)
+
 ### 嘉立创EDA / EasyEDA 官方文档
 
 - PCB Design Rules — https://prodocs.easyeda.com/en/pcb/design-design-rule/index.html
@@ -32,6 +38,7 @@
 - Net Class Manager — https://prodocs.easyeda.com/en/pcb/design-net-class-manager/index.html
 - Differential Pair Manager — https://prodocs.easyeda.com/en/pcb/design-differential-pair-manager/index.html
 - Equal Length Group Manager — https://prodocs.easyeda.com/en/pcb/design-equal-length-group-manager/index.html
+- [信号时间等长](https://prodocs.lceda.cn/cn/pcb/design-time-equal-length/) · [引脚延迟管理器](https://prodocs.lceda.cn/cn/pcb/tool-pin-delay-manager/)
 - Route Single Routing — https://prodocs.easyeda.com/en/pcb/route-single-routing/index.html
 - Differential Pair Routing — https://prodocs.easyeda.com/en/pcb/route-differential-pair-routing/index.html
 - Routing Width — https://prodocs.easyeda.com/en/pcb/route-routing-width/index.html

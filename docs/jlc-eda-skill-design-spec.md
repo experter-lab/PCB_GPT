@@ -1,10 +1,10 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本 0.4.0 · 2026-12-26
+版本 0.6.0 · 2026-12-31
 
-v0.4.0 将研究和绘板按八个领域组织。本轮登记 25 份原件，复核同步降压与升压换流路径，按坐标重绘 VESC 栅极驱动网和 CKAA 钻孔图。规则集共 44 条，新增隔离、HDI、柔板三条需项目输入的人工检查，扩充电源回路复核记录。[研究路线与分级依据](../research/notes/domain-roadmap.md) · [原件与校验值](../research/notes/measurements/domain-sources.csv)
+v0.6.0 共 45 条规则、35 项领域原件。D02 按焊盘网名追到 LM5145 的四层铜，D06 核对隔离域、装配版本和测试条件。D03 新增 `DDR-BYTE-001`，按 AM335x 的数据字节、参考面和独立长度上限执行。BeagleBone Black 案例保留 22 网坐标、两种 U12 摆位和三处碎折试改。转换副本重铺铜后有 97 项未连接，原生约束、嘉立创EDA和实物验证待补。[研究路线](../research/notes/domain-roadmap.md) · [原件清单](../research/notes/measurements/domain-sources.csv) · [D03 复盘](../research/notes/beaglebone-ddr.md)
 
-截至 v0.3.0，两轮共复盘 24 款独立设计，第二轮从原理图追到 PCB 上的 133 条网，做了两次局部转角试改。[首轮复盘](../research/notes/board-studies.md) · [第二轮图集及逐网读数](../research/notes/board-atlas.md)
+此前两轮复盘 24 款独立设计，附 40 份源文件定位、133 条网的量测和两组局部试改。原厂测试、设计文件几何、目标平台试验与成品认证按各自版本记录。[首轮复盘](../research/notes/board-studies.md) · [第二轮图集及逐网读数](../research/notes/board-atlas.md)
 
 ## 目标
 
@@ -40,7 +40,7 @@ v0.4.0 将研究和绘板按八个领域组织。本轮登记 25 份原件，复
 - `skills/jlc-eda-engineering-design/references/`：原理图、布局、领域和嘉立创EDA执行细则
 - `skills/jlc-eda-engineering-design/scripts/validate_rules.py`：规则 schema 校验器
 - `skills/jlc-eda-engineering-design/scripts/audit_routes.py` 与 `route_input.py` 读取铜线、按坐标定位转角、列出绕行和过孔复核项。[运行方法与适用范围](../skills/jlc-eda-engineering-design/references/route-review.md)
-- `skills/jlc-eda-engineering-design/tests/test_routes.py` 覆盖转角、分支、多层、记录版本、输入边界和实板回归。
+- `skills/jlc-eda-engineering-design/tests/test_routes.py` 覆盖转角、碎折两侧主线方向、分支、多层、记录版本、输入边界和实板回归。`tests/test_domain_evidence.py` 核对 D03 的料号、球位、过孔接入、字节预算和试改重放。
 
 ## 重要决策
 
@@ -61,8 +61,8 @@ v0.4.0 将研究和绘板按八个领域组织。本轮登记 25 份原件，复
 
 ## 后续迭代顺序
 
-1. 选定一个真实工程，补齐板卡类型、层叠、器件手册和 JLCPCB 工艺。
+1. D03 对照双 x8 镜像与单 x16 的时钟和数据负载。缺配套叠层时先做 D07 的 CKAA 焊盘与钻孔配准。
 2. 将 `conditional` 规则实例化为项目规则，运行嘉立创EDA原理图和 PCB 检查。
-3. 对一个电源/混合信号案例和一个高速或 RF 案例进行回归，记录误报和漏报。
+3. 对一个电源/混合信号案例和一个高速或 RF 案例进行回归，记录误报和漏报。目标板层、工艺、器件数据和实板工况须属于被验证的同一项目。
 4. 逐条把经过真实工程验证的通用规则升格为 `verified`，其余保持 `provisional`。
 5. 根据实际检查输出扩展离线审计器和嘉立创EDA API/CLI适配器。

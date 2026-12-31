@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.4.0
+skill_version: 0.6.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -160,7 +160,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [atlas-current, atlas-analog, atlas-branches]
+      source_refs: [atlas-current, atlas-analog, atlas-branches, ti-pmp22682-e2-documents]
     rationale: "同一套铜线在不同跳线、选装器件和电压域下会形成不同的实际通路。"
     check:
       type: assembly-variant-pin-walk
@@ -239,13 +239,14 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [rp2040-minimal, esp32s3-devkitc, foc-board2]
+      source_refs: [rp2040-minimal, esp32s3-devkitc, foc-board2, beaglebone-black-ddr3l]
     rationale: "引脚次序、窄口与过孔排的位置影响整组换层和折返。"
     check:
       type: fanout-and-channel-fit
     parameters:
       compare: [pin_order, bottleneck_mm, reference_plane, bends, vias, return_path]
-    remediation: "先试走通道两侧和最难一根。若通道不足，调整可移动器件朝向或位置，重排扇出再布中间各线。"
+      shared_breakout_trial: [anchor, rotation, within_group_crossings, between_group_crossings, excluded_branches, critical_escape]
+    remediation: "对可动器件试两种朝向。按物理焊盘对比组内、组间飞线交叉，再试走通道两侧和最难一根。连同参考层、旁路和过孔排选择扇出。"
 
   - id: PLC-BANK-001
     domain: placement
@@ -356,7 +357,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [foc-board2, route-review, atlas-corners, atlas-analog]
+      source_refs: [foc-board2, route-review, atlas-corners, atlas-analog, beaglebone-black-ddr3l]
     rationale: "全为 45° 的线仍会出现碎折、远绕及过多换层。试用阈值只安排人工复核顺序。"
     check:
       type: linear-two-pad-detour
@@ -364,7 +365,8 @@ rules:
       review_detour_ratio: 1.5
       review_vias: 3
       short_jog_widths: 1.0
-    remediation: "在相同端点和约束下比较候选路径，优先改变扇出和走线通道，保留有时序、隔离或回流依据的绕行。"
+      short_jog_review: [outer_turn_deg, neighbor_ids, via_or_pad, alternate_elbows, nearest_copper_gap_mm, full_net_length_delta_mm]
+    remediation: "同向碎折试两侧收折，短斜切按两侧主线转向和实际铜宽复核。固定端点和线宽，比较邻网间距、参考面、整网长度与时延。成束远绕优先调整扇出和通道。"
 
   - id: RTR-PATH-001
     domain: routing
@@ -432,6 +434,73 @@ rules:
       default_tolerance_mm: pending
     remediation: "根据接口时序预算建立等长组，记录允许偏差和计算依据。"
 
+  - id: DDR-BYTE-001
+    domain: high_speed
+    scope: netclass
+    severity: block
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [ti-am335x-ddr3-routing, ti-ddr-rule-timing, beaglebone-black-ddr3l, kingston-ddr3l-d2516ec, easyeda-time-matching]
+    rationale: "AM335x 的 16-bit DDR 数据偏斜按 byte lane 预算，DQ、DM 和对应 DQS 必须按实际网络端点分组。"
+    check:
+      type: am335x-ddr-byte-group-and-routing
+    parameters:
+      applies_to: [AM335x_DDR3, AM335x_DDR3L]
+      interface_width_bits: 16
+      supported_memory_topologies: [one_x16, two_mirrored_x8]
+      group_by: controller_and_memory_ball_functions
+      example_source: beaglebone-black-ddr3l
+      example_byte_groups:
+        byte0:
+          data_nets: [DDR_D0, DDR_D1, DDR_D2, DDR_D3, DDR_D4, DDR_D5, DDR_D6, DDR_D7]
+          mask_net: DDR_DQM0
+          strobe_pair: [DDR_DQS0, DDR_DQSN0]
+        byte1:
+          data_nets: [DDR_D8, DDR_D9, DDR_D10, DDR_D11, DDR_D12, DDR_D13, DDR_D14, DDR_D15]
+          mask_net: DDR_DQM1
+          strobe_pair: [DDR_DQS1, DDR_DQSN1]
+      match_across_bytes: false
+      nominal_length_max: {byte0: DQLM0, byte1: DQLM1}
+      dqlm_basis: longest_ball_pair_manhattan_distance_per_byte
+      length_and_skew_checks_independent: true
+      maximum_skew_mil:
+        dq_within_byte: 25
+        dqs_complementary_pair: 5
+        dqs_to_associated_dq_class: 25
+      center_spacing_min_trace_widths:
+        dq_to_same_byte_dq: 3
+        dq_to_other_ddr: 4
+        dqs_to_other_net: 4
+      reduced_center_spacing:
+        table_7_69_rows: [6, 7, 9]
+        maximum_routed_length_mil: 1250
+        minimum_spacing_and_applicability: confirm_for_project
+      dqs_pair_spacing: solve_for_differential_impedance
+      data_termination:
+        external_termination_allowed: false
+        use_odt: true
+      am335x_ddr3_reference_stackup:
+        minimum_copper_layers: 4
+        minimum_signal_layers: 2
+        minimum_full_ground_layers_in_ddr_region: 1
+        minimum_full_vdds_ddr_layers_in_ddr_region: 1
+        reference_plane_cuts_allowed: 0
+        reference_plane_adjacent_to_signal: true
+        return_bypass_on_plane_change: required
+        typical_trace_width_mil: 4
+        single_ended_zo_typ_ohm: 50
+        single_ended_zo_max_ohm: 75
+        impedance_tolerance_ohm: 5
+        dqs_differential_impedance_ratio_to_zo: 2
+        stackup_is_reference_only: true
+      preserve_distinct_names: [component_pin_function, schematic_net_label, native_schematic_net, pcb_net]
+      record:
+        identity: [schematic_revision, pcb_revision, bom_revision, design_mpn, bom_mpn, as_built_mpn, controller_ball, memory_ball, byte_group]
+        geometry: [route_layers, segment_lengths, width_changes, via_drilled_span, via_used_span, stub, dqlm, nominal_length, skew, spacing_exception_length]
+        verification: [reference_planes, plane_gaps, return_bypass_connections, impedance_inputs, layer_delay, via_delay, package_delay, parse_method, timing_evidence]
+    remediation: "核对器件与焊盘，逐字节试走 DQS、DM 和最难逃逸的 DQ。先复核最长曼哈顿距离上限，再比较三种偏斜。换参考面逐端追旁路并按真实叠层核时延。超长先改摆位和扇出。"
+
   - id: RTR-VIAPAD-001
     domain: dfm
     scope: component
@@ -455,8 +524,8 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [component-datasheet-required, ti-tps54302, foc-board2, ti-lm5145, ti-tps61088]
-    rationale: "DC-DC高频回路和反馈取样位置决定噪声、稳定性和温升。"
+      source_refs: [component-datasheet-required, ti-tps54302, foc-board2, ti-lm5145, lm5145-evm-ipc-gerber-topology, ti-tps61088]
+    rationale: "DC-DC高频回路由具体工作状态与器件端子网络共同确定。焊盘间距不能替代逐层铜连接、回流、过孔和反馈取样检查。"
     check:
       type: switching-converter-critical-loop
     parameters:
@@ -464,8 +533,8 @@ rules:
       loop_area_policy: minimize
       switch_node_policy: compact
       feedback_from: datasheet-defined
-      record: [switch_states, commutation_loop, local_capacitor_and_return, bias_dependent_capacitance, gate_loops, feedback_pickoff_and_return]
-    remediation: "按实际工作模式叠看开关状态，先收紧换流器件与高频电容的去回路径。逐一复核驱动环、SW 铜区、反馈取样与偏压下的有效电容。"
+      record: [switch_states, commutation_loop, schematic_pin_to_pcb_pad_net_map, pre_filter_and_post_filter_cap_roles, per_layer_copper_connectivity, via_cross_layer_transitions, local_capacitor_both_terminals_and_return, pad_edge_gap_and_actual_copper_route, common_copper_necks, bias_dependent_capacitance, gate_loops, feedback_pickoff_and_return]
+    remediation: "先从实际装配状态的开关节点列出两种状态，标出状态间电流突变的支路。将原理图端子、PCB 焊盘网络、逐层铜区和过孔表逐项核对。按网络区分输入滤波前后的电容角色，检查高频电容正负端到开关器件的实际铜路、共用铜颈、跨层返回、SW 投影和反馈基准。焊盘边缘间距仅作几何读数，另行复核铜宽、路径、参考面与重铺铜结果。"
 
   - id: PWR-CURRENT-001
     domain: power
@@ -672,14 +741,16 @@ rules:
     status: blocked_until_context
     evidence:
       level: engineering-heuristic
-      source_refs: [ti-isolation-evm, component-datasheet-required]
+      source_refs: [ti-isolation-evm, ti-pmp22682-e2-documents, ti-pmp22682-e3-fabrication, ti-pmp22682-e2-test, component-datasheet-required]
     rationale: "跨隔离带的外层、内层、器件和机械结构分别影响空气间隙、爬电、固体绝缘及共模电流。"
     check:
       type: insulation-barrier-path-review
     parameters:
       applies_to: [safety_isolation, isolated_power, isolated_interface]
       required_context: [product_standard_and_edition, clauses, insulation_class, working_voltage, transient_voltage, overvoltage_category, pollution_degree, material_group_and_cti, altitude, stackup]
-      record: [domain_pair, clearance_path, creepage_path, solid_insulation, intentional_coupling, slots_and_mechanics, test_evidence]
+      revision_alignment_required: true
+      assembly_variant_required: true
+      record: [source_document_revision, assembly_document_revision, pcb_revision, assembly_variant, component_population, domain_pair, connector_to_device_pin_path, every_layer_copper_exclusion, clearance_path, creepage_path, solid_insulation, intentional_coupling, return_path, test_and_fixture_connections, slots_and_mechanics, tool_output, test_evidence]
     remediation: "依据适用条款逐对评估绝缘路径。重排隔离元件和铜区，逐层复查开槽、跨域电容与外壳，补齐试验依据后再判定。"
 
   - id: VER-SYNC-001
@@ -743,10 +814,11 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [operating-model, upstream-layout-skill-audit]
+      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l]
     rationale: "没有工具输出和版本记录，就不能把设计声明为已验收。"
     check:
       type: evidence-receipts-complete
     parameters:
       required_artifacts: [schematic-check, pcb-drc, gerber-review, rule-version, project-hash]
-    remediation: "补齐检查输出、规则版本、工程哈希和未关闭问题清单。"
+      on_conversion: [import_warnings, physical_layer_map, pad_net_diff, saved_fill_drc, refilled_drc, unconnected_items_by_net]
+    remediation: "保存检查输出、规则版本和工程哈希。转换时在副本上按相同选项对比原填充与重铺铜结果，逐网复查连接差异，再回到目标平台验收。"
