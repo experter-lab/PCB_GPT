@@ -49,4 +49,12 @@ D07,F1,nRF52840-CKAA 1.0,nRF52840-CKAA-1_0.zip,var1–6 原理图、PcbDoc、DRR
 D04+D05+D07,F2,嘉立创EDA专业版 V3 文件说明,lceda-pro-file-format-v3_2025.10.21.md,COMPONENT、ATTR 和 PAD_NET 的 padNum、padNet、padId。VIA 的 ruleName、viaType、unusedInnerLayers 与 LAYER 层号,65a66ed78bb7688f05fb2a7525512b0336fb72d6d97faccb5becbfd1ed542d84,https://image.lceda.cn/files/lceda-pro-file-format-v3_2025.10.21.md
 D08,E1,Pixhawk FMUv2,PX4FMUv2.4.6.sch,第 1、5、12 页。传感器三组装配、C503 备注和制板要求,0a6a7b08c7d4c4ea3ac40bd6c0941cfad76faafddd6259732ef2a671aa68dcd6,https://github.com/pixhawk/Hardware/blob/bbf3de5360f0e145645c40c170fe8c4f50865a6a/FMUv2/PX4FMUv2.4.6.sch
 D08,E2,Pixhawk FMUv2,PX4FMUv2.4.6.brd,U101 与传感器的片选、数据就绪、共享时钟、L2 地轮廓与 L5 分区,9e12c3446f324962dbf6c0e91f19632c0733b5ab9bddb755c0c29900916cbcf2,https://github.com/pixhawk/Hardware/blob/bbf3de5360f0e145645c40c170fe8c4f50865a6a/FMUv2/PX4FMUv2.4.6.brd
-D08,E3,TPS25750EVM,SLVUBY2.pdf,Rev A 第 12–16 页，图 6-1 至 6-6,0fa26680eff7d54bb0483707ec9f1a3d8656da3df80097017b450f299f54a737,https://www.ti.com/lit/pdf/SLVUBY2
+D08,E3,TPS25750EVM,SLVUBY2.pdf,Rev A §2–4、图 2-2 与 6-1 至 6-6、第 17–23 页 BOM。供电选择和装配,0fa26680eff7d54bb0483707ec9f1a3d8656da3df80097017b450f299f54a737,https://www.ti.com/lit/pdf/SLVUBY2
+D08,E4,TPS25750D,tps25750.pdf,SLVSFR7A 表 6-1、§7.3.1 注 2、§7.4、§9.3.3–5、表 9-5、§12.1.3–5。端口与功率脚,c0be500f42d81ea3d589d7b4de7b11520cbdc6dbae668dada80ecddc34c01c99,https://www.ti.com/lit/ds/symlink/tps25750.pdf
+D08,E5,BQ25731,bq25731.pdf,SLUSE66A §9.3.9–10 第 27 页。OTG 条件及外置桥工作状态,3e5e927fdf63cf6a2397630987c58e947ebc80d5a1cfc93fb1fb58d98bb58973,https://www.ti.com/lit/ds/symlink/bq25731.pdf
+D08,E6,TVS2200,tvs2200.pdf,SLVSED5C 表 6-1、§9.4.1。DRV 封装地脚、保护位置与耦合,9379eb8e99006741a825187fbbcc94c04ba95272d44c22c35fbdaec8962d4a26,https://www.ti.com/lit/ds/symlink/tvs2200.pdf
+D08,E7,TIDA-050047 REV_A1,TIDM752.zip,History 下 PCB 第 1 份和根板。Type_C_Port、Power、历史 BQ25792 和 TPS25750D 第 1 份。Project Outputs 四层铜、GTS、GTP、圆孔与 BOM,581bb5cba190469295d8b4e207bc725972f6d50be5dcfea1160dee791369d3f0,https://www.ti.com/lit/zip/TIDM752
+D08,E8,TIDA-050047 BMS046 B,TIDM748.pdf,2021-01-28 第 3–6 页。J6、TPS25750D、BQ25798 与电源图,e9b7cc398c82d539fd73f603df67141b90994ae229cd2b317d2ecd1639ad39cb,https://www.ti.com/lit/pdf/TIDM748
+D08,E9,TIDA-050047 BMS046 B,TIDM749.pdf,Variant 001 第 1–2 页。核 J6 和 U1、U4 装配,4074a205441eab7763944ac4d69663e7bf1c568fadcf5ac2266599bcfc534bbf,https://www.ti.com/lit/pdf/TIDM749
+D08,E10,TIDA-050047 指南 C,TIDUEY1.pdf,TIDUEY1C 2025-06 §3.3–4、图 3-8 至 3-14 和第 20 页修订记录。TPS25751D 与 BQ25798,e2cf1668875b0874b7f1bcfa61ee5499f6c0131fdc9d5a976eeeb014fac62f21,https://www.ti.com/lit/pdf/TIDUEY1
+D08,E11,BQ25792EVM 与 BQ25798EVM,SLUUCB5.pdf,SLUUCB5E §2.4.4 第 12–13 页。独立 BMS034 平台的 OTG 读回方法,a653d3bae48cf0f0cc9f705968d309b90e1f003d50f51b53bee273e874bebfbd,https://www.ti.com/lit/pdf/SLUUCB5

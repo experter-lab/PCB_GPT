@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.9.0
+skill_version: 0.10.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -342,7 +342,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [easyeda-routing-corner, easyeda-blind-vias, foc-board2, route-review, atlas-corners, ti-am335x-gpevm-16a, nordic-ckaa-drills]
+      source_refs: [easyeda-routing-corner, easyeda-blind-vias, foc-board2, route-review, atlas-corners, ti-am335x-gpevm-16a, nordic-ckaa-drills, ti-pd-port-pair]
     rationale: "本工程普通 PCB 连续走线要求零未解释直角和锐角折返。水平和竖直是合法方向。"
     check:
       type: same-net-layer-turn
@@ -354,6 +354,7 @@ rules:
       via_junction_requires: [same_net, layer_with_land, within_land_radius]
       unknown_via_rule: retain_turn_and_review_in_editor
       component_land_review: [pin, net, layer, width_margin, adjacent_copper]
+      offset_landing_trial: [full_end_disk_margin, adjacent_pad_edge_gap, nearest_via_land_and_drill, mask_opening, preexisting_violation_delta]
     remediation: "按实际层对、孔盘和实宽定位。盘内折点登记位号与余量。极短反向段保留原坐标精度和变宽位置试收折。普通直角试两个 45° 或相切圆弧，复量边距和整网。"
 
   - id: RTR-DIRECT-001
@@ -635,6 +636,28 @@ rules:
       shunt_return: [battery_negative, pack_negative, analog_reference, net_tie_or_link, external_host_and_fixture]
       validation: [signed_pickoffs, calibration_data_and_units, threshold_signal_source, filter_response, detection_delay, gate_turnoff, recovery_conditions]
     remediation: "按实装熔丝、跨接与开关脚号画每个方向的去回路径。查接插件和测试地是否跨过分流器。独立复核各级保护用的差压或数字读数、延时与恢复条件，回读配置并保留带工况的波形。"
+
+  - id: PWR-USBPD-001
+    domain: power
+    scope: board
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, ti-tps25750d, ti-pd-port-pair, easyeda-pad-net]
+    rationale: "双角色端口在启动、协商和换向时的供电源与开关状态不同。控制器有电、端口能受电与电池能充电分别取决于启动配置、功率路径和实装器件。"
+    check:
+      type: usb-pd-role-and-copper-review
+    parameters:
+      applies_to: usb_type_c_pd_receptacle_with_configured_power_path
+      context: [controller_suffix, charger_variant, connector_pinout, fitted_links, startup_straps, firmware_and_pdos, cable_and_load]
+      orientations: [cc1_active, cc2_active]
+      per_orientation: [cc_pin_map, termination, vconn_role_and_load, total_external_capacitance, filter_before_via_if_required, local_return]
+      states_if_supported: [unattached, dead_battery_before_config, source_5v, source_high_voltage, sink, source_to_sink, sink_to_source, fault_and_recovery]
+      per_state: [supply_origin, switch_direction, charger_mode, isolation_and_discharge, remaining_live_nodes, battery_and_system_current, fixture_return]
+      copper: [all_vbus_and_ground_contacts, shunt_clamp_and_return, series_filter_sides, parallel_pin_groups, per_layer_islands, connecting_via_banks, narrow_sections]
+      verify: [pad_net_groups, refilled_copper, cam_drill_registration, controller_readback, vbus_and_signed_currents, fault_threshold_and_recovery]
+    remediation: "按实装和配置画供电、受电、关断与恢复图，分端口、开关、充电器、系统及电池各测点。逐组查 CC 与 VCONN、保护回流和功率脚间的跨层铜桥，回读配置并复测两个方向。"
 
   - id: PWR-CURRENT-001
     domain: power
@@ -919,7 +942,7 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l, vesc-4-gates, ti-bms-pair]
+      source_refs: [operating-model, upstream-layout-skill-audit, beaglebone-black-ddr3l, vesc-4-gates, ti-bms-pair, ti-pd-port-pair]
     rationale: "没有工具输出和版本记录，就不能把设计声明为已验收。"
     check:
       type: evidence-receipts-complete
@@ -928,4 +951,6 @@ rules:
       on_conversion: [import_warnings, physical_layer_map, pad_net_diff, saved_fill_drc, refilled_drc, unconnected_items_by_net]
       compare_drc_items: [severity, type, affected_primitives, location, added_and_removed_items, possible_report_caps]
       refill_context: [source_clearance_by_scope, imported_net_class, zone_clearance, neck_policy, fill_priority]
+      same_archive_check: [member_hashes, pad_number_mapping, manufacturing_origin, matched_unique_drills, mismatched_pins, actual_assembly]
+      existing_violation_review: [affected_pair, changed_location, actual_gap_before_after, limit_source]
     remediation: "保存检查输出、规则版本和工程哈希。转换时在副本上按相同选项对比原填充与重铺铜结果，逐条核对新增与消失的违规，逐网复查连接差异，再回到目标平台验收。"

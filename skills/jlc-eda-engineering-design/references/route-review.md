@@ -28,6 +28,8 @@ python -X utf8 -B $pins "$data/vesc-gate-loops.json"
 python -X utf8 -B $pins "$data/pixhawk-imu.json"
 python -X utf8 -B $pins "$data/tida-010208-shunt.json"
 python -X utf8 -B $tool "$data/tida-010208-shunt.json"
+python -X utf8 -B $pins "$data/tida-050047-pd.json"
+python -X utf8 -B $tool "$data/tida-050047-pd.json"
 python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_board2/input/FOC_LL_Board2.zip' --checks "$data/foc-board2-pins.json"
 ```
 
@@ -38,6 +40,8 @@ python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_bo
 回归时，PCA10056 的 5 组匹配，J1.2 显示 4 个地盘。VESC 的 45 组中 `pull-down-L_B` 提出一处跨相参考复核，退出 1。Pixhawk 的五条网和独立性检查共 6 组匹配，装配选择另按三种组合检视。Board2 压缩包由本机资料库提供，11 组匹配。[射频原件复盘](../../../research/notes/pca10056-rf.md) · [功率级原件复盘](../../../research/notes/vesc-gate-loops.md) · [飞控装配路径](../../../research/notes/pixhawk-imu.md)
 
 TIDA-010208 的 27 组端子覆盖分流、滤波、主功率管和预放。走线命令只读基线的 22 段线与 88 个局部载流孔。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_bms_evidence.py` 可复算 A–E 的关键几何量和取样路径。DRC 数字来自分析副本的实跑记录。[试摆与回读](../../../research/notes/bq76952-bms.md)
+
+TIDA-050047 用历史板的原始并脚名。29 组端子匹配，几何命令对两条 CC 线报两处盘内直角，预期退出 1。运行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_pd_evidence.py` 复算九版路径、端点实宽和铜边距。比较 DRC 时先核同一对图元的距离变化，再看新增项。A 版沿用相同线段和地盘，净距从 0.1270 缩到 0.0794 mm。[落点与变宽位置](../../../research/notes/usb-c-pd.md)
 
 ## 定位与处理
 

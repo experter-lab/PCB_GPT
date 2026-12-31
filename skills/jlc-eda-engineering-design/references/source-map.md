@@ -58,6 +58,8 @@
 | `ti-bq76952` | M10 §7.15、7.26、10.3、18.1，M11 §4.12、5.2.3 和过流保护表，M12 §2.6。采样极性、比较器与数字通道、体二极管控制和校准字段。[版本及交叉核对](../../../research/notes/bq76952-bms.md) |
 | `ti-bms-pair` | M5 BMS029 的串联装配、四层图和 J2/J17 外接地。M13–M17 TIDA-010208 的分流、预放、双面铜图、原生 PCB 与室温放电测量。[端子与五版试摆](../../../research/notes/measurements/tida-010208-shunt.json) |
 | `pixhawk-fmu-v2` | E1 第 1、5、12 页与 E2 的五网端子、六层板和三种装配状态。转换副本保留重铺与未连接项差异。[D08 装配与扇出](../../../research/notes/pixhawk-imu.md) |
+| `ti-tps25750d` | E4 表 6-1、§7.3.1、7.4、9.3.3–5、9.4.1、12.1，E5 §9.3.9，E6 表 6-1 与 §9.4.1。D 版电源开关、启动与 CC 电容，BQ25731 OTG 条件及 TVS 接地。[原件定位](../../../research/notes/measurements/domain-sources.csv) |
+| `ti-pd-port-pair` | E3 图 2-2、6-1 至 6-6 与 BOM。E7 的 A1 历史 PCB、四层铜和钻孔。E8–E9 核 B 版换料，E10 图 3-13、3-14 核指南 C 的换向，E11 §2.4.4 核独立充电器测试方法。[版本与实宽试改](../../../research/notes/usb-c-pd.md) |
 | `nordic-nfc-flex` | Nordic PCA64110 v1.0.1 图纸第 1–3 页的柔板线圈与引出。弯折寿命和材料数据需另取证。[D07 · N1](../../../research/notes/domain-roadmap.md) |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
 | `atlas-corners` | [B02、B15 局部试改](../../../research/notes/board-atlas.md) · [43 处转角坐标与焊盘距离](../../../research/notes/measurements/turns.csv) |
