@@ -156,3 +156,22 @@ D08,E31,TI TAS5825M,tas5825m.pdf,SLASEH7H §10.4.1–2。PVDD 旁路、地铜与
 D08,E32,TI TAS5720M,tas5720m.pdf,SLOS903B 引脚说明 VREF_N、VREG、VCOM 及第 42–43 页 H 桥回路,e57b36b13375e528e16ce0cdcbf7365683ddc0af979947320031b5d0da38871d,https://www.ti.com/lit/ds/symlink/tas5720m.pdf
 D08,E33,TI LC Filter Design,sloa119.pdf,SLAA701B §1.1、1.3.2、1.3.5、1.4。BTL 拓扑、Type-2 等效、负载和电感选型,c0b700ff064306630ae5d8995f7371880df06970bedd4cf43d8c825e8de5e040,https://www.ti.com/lit/pdf/sloa119
 D08,E34,Olimex ESP32-ADF Rev.C,ESP32-ADF_Rev_C.pro,旧工程最小线宽、孔径和板边设置。网类间距另见 E14,c885188f421dc943d984badca72a937c418ac672a8c53cb6db5c7760066e2ae4,https://github.com/OLIMEX/ESP32-ADF/blob/0c8be17c9b54dd790953d77f1a5ded12204756dc/HARDWARE/ESP32-ADF%20Rev.C/ESP32-ADF_Rev_C.pro
+D03,H14,TI TIDA-00890,TIDRK59.pdf,第 1 页框图，2016-01-07 Sheet 1 of 3。详细图另核 H26,9686f2b264092797094c3c3fefb9078e4dbeeced9e2e2838f744c80273936512,https://www.ti.com/lit/pdf/TIDRK59
+D03,H15,TI TIDA-00890,TIDRK60.pdf,第 1 页，J3/J4、U2–U5、R5/R6、R28/R29、R36、R39–R44 与 C17–C22,524c79196b2cd566324397fe0848a6d8a0924afb1812a6ab4bccb30fd62767cf,https://www.ti.com/lit/pdf/TIDRK60
+D03,H16,TI TIDA-00890,TIDRK61.pdf,第 1–2 页，INT026 A1 顶底装配与位号,dcc8ef7293fadc633ae2f085f031b54509cecd6a6dfebf01ab503bc4701c7337,https://www.ti.com/lit/pdf/TIDRK61
+D03,H17,TI TIDA-00890,TIDRK62.pdf,铜层图及第 14 页加工图、孔表、设计剖面与 4.5/5.5 mil 条件,8848d8760d7357101119a2a7a4cd2dfdd012abc4e1427318b38ec37d393f267f,https://www.ti.com/lit/pdf/TIDRK62
+D03,H18,TI TIDA-00890,TIDRK63.zip,Allegro BRD、IPC-D-356A、1–6 钻孔、ODB++ stp/eda/data 与 layers，2015-12-10,79c70a45f6f3449aa0d8a050c18aaeaa585a6efc818a862edcda49291bb5b593,https://www.ti.com/lit/zip/TIDRK63
+D03,H19,TI TIDA-00890,TIDUBE3.pdf,2016-01 测试步骤 §3–4，Type-C 两种插向核 SUPER、USB2 另测,fd0fd868b1dc3484cfb5cfc9d3af10635772fabc28309ffa7fd685823fabc655,https://www.ti.com/lit/pdf/TIDUBE3
+D03,H20,TI TIDA-00891,TIDRK89.pdf,第 1–2 页，2015-12-15，J3、J4、U2–U5、R28/R29 和 C17–C22,b0a48a290c80ab8063f1516caf69ab85602134070a7cf89bfd35010e28091d01,https://www.ti.com/lit/pdf/TIDRK89
+D03,H21,TI TIDA-00891,TIDRK90.pdf,第 1 页，J3/J4、U2–U5、R5/R6、R28/R29、R36、R39–R44 与 C17–C22,9dbc95ab9cca3f25b12046ea63952208acce93a4b2bb51121c3a9fab7aec3b63,https://www.ti.com/lit/pdf/TIDRK90
+D03,H22,TI TIDA-00891,TIDRK91.pdf,第 1–2 页，INT027 A1 顶底装配与位号,03df880bd12bfffeae9168185358f4a08774fc632f927377a3a90be5f29c6eb1,https://www.ti.com/lit/pdf/TIDRK91
+D03,H23,TI TIDA-00891,TIDRK92.pdf,铜层图及第 14 页加工图、孔表、设计剖面与 4.5/5.5 mil 条件,371323e2e6f969f7dcccd235b3cb0ef8f011eeae210de1727191267630b0fa39,https://www.ti.com/lit/pdf/TIDRK92
+D03,H24,TI TIDA-00891,TIDRK93.zip,Allegro BRD、IPC-D-356A、1–6 钻孔、ODB++ stp/eda/data 与 layers，2015-12-10,e1c3e8d7fe2346b210ff357dff240c624532a223608a56ed1a6efd757bce4cbe,https://www.ti.com/lit/zip/TIDRK93
+D03,H25,TI TIDA-00891,TIDUBE7.pdf,2016-01 测试步骤 §3–4，Type-C 两种插向核 SUPER、USB2 另测,4a52be805528cecdbe0b4ed6831e82154dcc8635d8dd5ce5c80b90e168105b48,https://www.ti.com/lit/pdf/TIDUBE7
+D03,H26,TI 3220DFP-DGLEVM,SLLU237A.pdf,2018-11 §2.3、2.4、图 8。U2、U3、U4、J3、J4、C18/C20 与 C21/C22 位号冲突,c39414cb49871b58e5db8eed4ad33f814c9d8723de28d99998b39e50bddaac3d,https://www.ti.com/lit/pdf/SLLU237A
+D03,H27,TI 3220UFP-DGLEVM,SLLU241.pdf,SLLU241A 2018-11 §2.3、2.4 与图 6。交流耦合与修订位号对照,6e73d19ed03f907bd58d579688bfc6615983d24c2ab3c1cb85afa059b6d5523f,https://www.ti.com/lit/pdf/SLLU241
+D03,H28,TI HD3SS3220,hd3ss3220.pdf,SLLSES1E 2025-07 脚表、§6.3.4、表 7-3、§9.1 和修订履历。DIR、共模、回流与孔桩,44ad645ff24f1bf27915a491df9af6d71812663cb14936a87b1e814ce8eeb108,https://www.ti.com/lit/ds/symlink/hd3ss3220.pdf
+D03,H29,TI HD3SS3212 / HD3SS3220,SLLA481.pdf,2021-03 表 1 脚号、共模偏置、掉电反灌与 TXP2/RXP2 描述冲突,248be332eea55b7aef8bbc1f305ff1a45d5cf08aaf0bcb12ec05f6dac7f19408,https://www.ti.com/lit/pdf/SLLA481
+D03,H30,TI TPD4E05U06 / TPD6E05U06,tpd4e05u06.pdf,SLVSBO7O 2024-08 表 4-2、4-3，§7.4。钳位、NC 过线与地脚,798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8,https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf
+D03,H31,TI High-Speed Layout Guidelines,SLLA414.pdf,SLLA414A 2026-01 §2.2、3.3、4.5、4.8、4.9。对内补偿与过孔,a5d930f7f6af20ddb04d8ab6fff62097a929a1141f5dffed184b6a8014ad0367,https://www.ti.com/lit/pdf/SLLA414
+D03,H32,TI HD3SS3220 ON channel,SLLM382.zip,model_readme.txt 和 HD3SS3220-TX-to-TX2.s4p。2017-08-31，1/3 输入、2/4 输出，401 点混模复算,2bb740f5ce3527437804bb76046082e5ed14ee038620f1dc95f4614ac016bdba,https://www.ti.com/lit/zip/SLLM382

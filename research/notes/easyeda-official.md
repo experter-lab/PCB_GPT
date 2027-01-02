@@ -12,6 +12,8 @@
 
 ## 差分对和等长
 
+2027-01-03 核对中文 xNet 手册。设计菜单可按元件或焊盘创建 xNet，支持直连、经过一个、两个或多个元件的分析和逐行预览。组内实时长度可在左侧树核对，组可应用长度范围、公差与 DRC。对带 MUX 的 USB 口，按插向复核自动分析选中的脚位。[xNet](https://prodocs.lceda.cn/cn/pcb/design-xsignals/)
+
 官方提供 Differential Pair Manager 和 Equal Length Group Manager。差分对可以按网络名后缀自动生成，也可手动创建。等长组用于比较和约束网络长度，布线时显示长度和错误提示。
 
 2026-12-31 核对中文指南。设计规则中的网络长度范围和公差支持切换为延迟模式（ps）。编辑器按层叠管理器的介电常数换算走线传播时间，差分对误差也可独立选择 ps。引脚延迟管理器可按位号和焊盘号导入 CSV，焊盘和过孔的传播延迟属性默认值为 0 ps。实录前先核查客户端版本、叠层和数据来源，按预期路径抽一条手算，确认各项只计一次。[信号时间等长](https://prodocs.lceda.cn/cn/pcb/design-time-equal-length/) · [引脚延迟管理器](https://prodocs.lceda.cn/cn/pcb/tool-pin-delay-manager/)

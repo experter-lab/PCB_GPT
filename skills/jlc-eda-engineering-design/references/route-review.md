@@ -151,6 +151,28 @@ $report.surface_review.drill_pad_pairs | Format-Table via, pad, layer, via_net, 
 - `review_detour_ratio` 为 1.5，`review_vias` 为 3，`short_jog_widths` 为 1，均为项目试用值。两焊盘网的过孔筛选独立执行。多端网从真实分叉点分支测量，差分线路逐段比对层、法向间距、宽度、参考网、换层和时延。当前工具对焊盘数与路径关系缺失的网络省略绕行比。
 - 规则脚本 `validate_rules.py` 负责 YAML 字段校验。走线工具筛查 RTR-ANGLE-001、RTR-DIRECT-001，以及有表面几何快照时的 RTR-VIAPAD-001 交叠候选。验收还要看电气、回流、工艺与装配各项证据。
 
+## 差分对分段复量
+
+先用 `audit_pins.py` 核对插向表和元件两侧裸板网。用 [audit_pairs.py](../scripts/audit_pairs.py) 在同一方向、物理含义相同的检查点计算累计 P−N，打开 [TIDA-00891 示例](../../../research/notes/measurements/tida-00891-usb3.json) 中的 `pair_checks` 查看九组定义。
+
+```powershell
+$pairs = 'skills/jlc-eda-engineering-design/scripts/audit_pairs.py'
+python -X utf8 -B $pairs 'research/notes/measurements/tida-00891-usb3.json'
+python -X utf8 -B $pairs 'board.epcb2' --checks 'my-pairs.json'
+```
+
+`--checks` 可配单板 ZIP、原生 PCB 或毫米快照。快照可直接内嵌以下字段，坐标按实际图元填写。
+
+```json
+{"pair_checks":[{"id":"RX1","stations":["launch","break","port"],
+"P":{"net":"RX_P","nodes":[[1,1,1],[1,3,1],[1,5,1]]},
+"N":{"net":"RX_N","nodes":[[1,1,1.254],[1,3,1.254],[1,5,1.254]]}}]}
+```
+
+- 每臂一张裸板网。每点为 [层号, x_mm, y_mm]，使用走线实际端点，原生层号按记录值，mil 坐标乘 0.0254 后保留精度。穿电容分两组，保留同一物理臂和方向，按装配合并。检查点要落在分段后的端点，分接、换层需显式分段，孔心与两层线端重合。
+- `cumulative_mm` 给出主路累计平面长度，`p_minus_n_mm` 给出各站有符号差，`peak_station` 只在所列站点中取绝对值最大者。检查 `off_path_ids` 的支线归属和 `transitions` 的层对。遇到弧线、缺失孔跨层依据、断网、环或顺序错误时回编辑器核查。退出 2 为输入或图结构错误，0 为复量完成。
+- 先在源板核实端点树与实际铜连通，特别检查线中交叉、通孔器件、焊盘内搭接和铺铜旁路。工具只按 LINE 端点与可识别过孔建树。中间区间的峰值需增设检查点。阻抗、孔长、回流和延时按叠层与工况单独审查。[实板反例与操作顺序](../../../research/notes/usb3-routing.md)
+
 ## AM335x 双颗 x8 的 A3 分段审查
 
 取 v1.0 毫米快照，使用 `metadata.physical_layers` 的一基物理顺序和 `terminal_geometry: axis_aligned_mm`。按实装填 `metadata.topology` 为 `two_same_side_x8` 或 `two_mirrored_x8`。在 `paths` 中逐网给出 `net`、`net_class`（CK 或 ADDR_CTRL）、`source` 与 `tail_pad`（位号.焊盘）。核对所有组员与实际末端，包括空置电阻焊盘。每个接收器每网一个球，`--loads` 可按任意顺序输入两个位号。

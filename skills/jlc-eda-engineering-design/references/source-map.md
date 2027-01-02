@@ -4,6 +4,11 @@
 
 | 标识 | 来源 |
 |---|---|
+| `ti-usb3-ports` | H14–H27，TIDA-00890/891 的图纸、装配、ODB++、IPC、钻孔、功能步骤与两款 EVM 说明。[两板端子与局部复量](../../../research/notes/usb3-routing.md) |
+| `ti-usb3-mux` | H28、H29，HD3SS3220 脚表、§6.3.4、表 7-3 与 SLLA481 表 1。H32 仅用于导通通道四端口计算。[资料定位](../../../research/notes/measurements/domain-sources.csv) |
+| `ti-usb3-esd` | H30，TPD4E05U06 DQA 表 4-2 与 TPD6E05U06 RVZ 表 4-3，§7.4 的保护路径。[数据手册](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) |
+| `ti-usb3-layout` | H31，SLLA414A §2.2、3.3、4.5、4.8、4.9，配合 H28 §9.1 核对对内匹配与孔桩。[布局指南](https://www.ti.com/lit/pdf/SLLA414) |
+| `easyeda-xnet` | 嘉立创EDA专业版设计菜单中的 xNet 分析、预览、组内长度和 DRC。[官方操作说明](https://prodocs.lceda.cn/cn/pcb/design-xsignals/) |
 | `ti-adc-rtd` | A13–A17，TIPD120 Rev A 设计指南、原理图、BOM、原生工程与 ADS1247 手册表 49。核电流交换、采样落点与比率误差。[试改与误差预算](../../../research/notes/adc-reference.md) |
 | `ti-adc-wideband` | A18–A19，SBAU351 和 DC105 A 001 原理图、物料、IPC、加工图、四层铜与孔。按实装件追 R35/R56 选装支路。[逐段测量](../../../research/notes/measurements/dc105a-adc.json) |
 | `ti-adc-reference` | A20 §8.3.2–3、§9.4 和 A21 图 52、61。核调制时钟、预充电、REFN 返回、输出电容稳定区与反馈接点。[手册定位](../../../research/notes/measurements/domain-sources.csv) |

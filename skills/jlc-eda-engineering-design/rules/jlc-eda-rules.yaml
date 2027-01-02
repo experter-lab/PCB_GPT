@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.17.0
+skill_version: 0.18.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -436,6 +436,25 @@ rules:
       impedance_policy: stackup-dependent
       length_matching: interface-dependent
     remediation: "建立差分对和必要的等长组，按接口规范和层叠计算参数。"
+
+  - id: RTR-USB3-001
+    domain: high_speed
+    scope: netclass
+    severity: block
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [ti-usb3-mux, ti-usb3-ports, ti-usb3-esd, ti-usb3-layout, easyeda-xnet, easyeda-time-matching]
+    rationale: "端口角色、插向和偏置支路会改变有效通路。整网铜长可能掩盖主路偏斜，NC 盘到钳位脚还需板上铜连接。"
+    check:
+      type: usb3-active-lane-and-local-skew-review
+    parameters:
+      applies_to: [USB3_SuperSpeed]
+      path: [port_role, plug_orientation_if_reversible, cc_population, switch_state, contact_numbers, polarity_map, clamp_vs_nc, coupling_caps, bias_branches]
+      measure: [signed_skew_at_breaks, off_path_copper, layer_width_and_gap, uncoupled_intervals, via_references_and_stubs, return_plane_continuity]
+      limits_from: [interface_generation, component_guidance, approved_stackup, channel_budget]
+      validate: [saved_board_pin_and_path_replay, refill_drc, plotted_copper_and_drills, negotiated_speed_by_orientation, channel_test_conditions]
+    remediation: "按装配和插向重建 TX、RX，先调整脚序、保护件与换层孔。沿同向检查点复量两臂，按预算在失配附近补偿。核地孔与两参考面的实接、孔桩和封装延迟。"
 
   - id: RTR-LENGTH-001
     domain: high_speed

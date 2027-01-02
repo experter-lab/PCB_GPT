@@ -1,6 +1,8 @@
 # 嘉立创EDA工程绘板 Skill 设计规格
 
-版本 0.17.0 · 2027-01-03
+版本 0.18.0 · 2027-01-03
+
+v0.18.0 共 55 条规则、176 项领域原件。新增 `RTR-USB3-001` 与差分分段复量工具，逐脚核对两款 USB 3.x 转接板的 65 组端子，保存两次原板坐标试改和十五版六层局部布线。嘉立创EDA目标板回读与样板测试待核。[实板复盘](../research/notes/usb3-routing.md) · [专项回归](../skills/jlc-eda-engineering-design/tests/test_usb3_evidence.py)
 
 v0.17.0 共 54 条规则、157 项领域原件。新增 `ANA-AUDIO-001`，复核两板共 95 组端子，重放六版时钟清理和十四版功放局部布线。目标工程及同工况样板测试待核。[音频复盘](../research/notes/audio-class-d.md) · [专项回归](../skills/jlc-eda-engineering-design/tests/test_audio_evidence.py)
 
