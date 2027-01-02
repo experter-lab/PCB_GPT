@@ -102,20 +102,31 @@ def measure(board, row, loads, faces):
 
 
 def screen(path, loads):
-    if path.suffix.lower() != ".json" or len(set(loads)) != 2:
+    if path.suffix.lower() != ".json" or len(loads) != 2 or len(set(loads)) != 2:
         raise ValueError("supply a v1.0 geometry snapshot and two distinct load references")
     raw = path.read_bytes()
     doc = json.loads(raw)
     board = load_board(path)
     config = yaml.safe_load(RULES.read_bytes())
     limits = next(r["parameters"] for r in config["rules"] if r["id"] == "DDR-CA-001")
+    # A dropped path row can hide the longest bus member. Compare the roster
+    # with the routed nets shared by both load footprints, including RESET.
+    shared = {line.net for line in board.lines}
+    for ref in loads:
+        shared.intersection_update(p.net for p in board.surface_pads if p.name.rpartition(".")[0] == ref)
+    classes = {row["net"]: row["net_class"] for row in doc["paths"]}
+    if len(classes) != len(doc["paths"]):
+        raise ValueError("duplicate path declaration")
+    omitted = shared - classes.keys()
+    if omitted:
+        raise ValueError(f"missing classification for shared nets: {sorted(omitted)}")
+    if sum(kind == "CK" for kind in classes.values()) not in (0, 2):
+        raise ValueError("include both CK polarities when screening a clock pair")
     nets, faces, lengths = {}, {}, {}
     for row in doc["paths"]:
         if row["net_class"] not in limits["classes"]:
             continue
         name = row["net"]
-        if name in nets:
-            raise ValueError(f"duplicate path {name}")
         nets[name], lengths[name] = measure(board, row, loads, faces)
     if len(nets) < 2:
         raise ValueError("need at least two CK or ADDR_CTRL paths")

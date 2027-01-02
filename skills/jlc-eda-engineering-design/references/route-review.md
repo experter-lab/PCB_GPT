@@ -155,6 +155,8 @@ python -X utf8 -B $taps research/notes/measurements/gp-evm-ddr-routes.json --loa
 python -X utf8 -B $taps research/notes/measurements/ddr-mirror.json --loads U34 U33
 ```
 
+快照内两颗负载共用且含线段的网都要在 `paths` 中声明类别。复位等组外网可单列 `reset` 等类别，仅 CK 和 ADDR_CTRL 进入 A3 计算。检查 CK 时同时提供正负两极。快照本身漏掉整条网的情形需另与原理图核对。
+
 退出 0 表示所列网的 A3 平面长度与跨度在限值内，1 表示有超长或跨度超限，2 表示输入或拓扑需查。先核 `nets` 的范围、负载顺序及分接层，再复查 `sections_mm`、`to_pad_mm` 和 `a3`。上面两个例子依次返回 1、0。[同面板 27 网](../../../research/notes/gp-evm-ddr.md) · [镜像试板 4 网](../../../research/notes/ddr-mirror.md)
 
 只用于直线中心线树。在球心、孔中心、各分支和同层相交处预先拆段，使端点精确相接。核实各孔层对与接入层。程序以同网端点建图，以主干公共前缀求分接，过孔仅连接层，平面长度计零。弧线、偏心入盘、区块铜、悬空支线、共点双负载、未显式分段的搭接及装配识别交回原工程。手工复核其余分段限值、总线成员、参考铜和时序。

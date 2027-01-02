@@ -51,7 +51,7 @@ class TapExtraction(unittest.TestCase):
     def test_invalid_inputs_fail_closed(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "changed.json"
-            for change in ("face", "broken", "duplicate", "hole", "truncated"):
+            for change in ("face", "broken", "duplicate", "hole", "truncated", "one_clock", "missing_path"):
                 with self.subTest(change=change):
                     doc = json.loads(GP.read_bytes())
                     if change == "face":
@@ -62,6 +62,10 @@ class TapExtraction(unittest.TestCase):
                         doc["lines"].append(dict(doc["lines"][0], id="overlap"))
                     elif change == "hole":
                         doc["vias"][0]["span"] = [1, 2]
+                    elif change == "one_clock":
+                        next(p for p in doc["paths"] if p["net"] == "DDR_CLKN")["net_class"] = "other"
+                    elif change == "missing_path":
+                        doc["paths"] = [p for p in doc["paths"] if p["net"] != "DDR_A8"]
                     else:
                         doc["paths"] = []
                     path.write_text(json.dumps(doc), encoding="utf8")
@@ -84,7 +88,8 @@ class MirroredClockWindow(unittest.TestCase):
         return {**self.doc, **{field: changes[field] for field in ("lines", "vias") if field in changes}}
 
     def test_ball_functions_and_physical_flip(self):
-        self.assertEqual(sha256(GP.read_bytes()).hexdigest(), self.doc["metadata"]["parent_sha256"])
+        geometry = GP.read_text(encoding="utf8").encode()
+        self.assertEqual(sha256(geometry).hexdigest(), self.doc["metadata"]["parent_sha256"])
         self.assertEqual(audit_pins(self.path)["summary"], dict(matched=5, mismatch=0, unresolved=0))
         pads = {(p["ref"], p["pad"]): p for p in self.doc["terminals"]}
         ib = self.doc["parent_check"]["ibis_ball_functions"]
