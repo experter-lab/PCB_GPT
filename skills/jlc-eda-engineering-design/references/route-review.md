@@ -44,6 +44,10 @@ python -X utf8 -B $pins "$data/bsr033a-flyback.json"
 python -X utf8 -B $tool "$data/bsr033a-flyback.json"
 python -X utf8 -B $pins "$data/bmc029a-flyback.json"
 python -X utf8 -B $tool "$data/bmc029a-flyback.json"
+python -X utf8 -B $pins "$data/esp32-adf-audio.json"
+python -X utf8 -B $tool "$data/esp32-adf-audio.json"
+python -X utf8 -B $pins "$data/tida-060026-audio.json"
+python -X utf8 -B $tool "$data/tida-060026-audio.json"
 python -X utf8 -B $pins 'research/upstream/lceda-layout-skill/cases/case4_foc_board2/input/FOC_LL_Board2.zip' --checks "$data/foc-board2-pins.json"
 ```
 
@@ -64,6 +68,8 @@ BSR033A、BMC029A 原板分别有 18、26 组端子。几何命令读取原线�
 TIPD120 原板 9 组端子，几何审查有 6 处直角，预期退出 1。DC105A 仅收录 68 个端子和 64 段选线，检查 20 组关系。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_adc_evidence.py` 重放 A–I 的线段与焊盘变化。F–I 铜几何相同，版本差异在丝印。铜连通和 DRC 用已存测量值复核。[量测方法与局限](../../../research/notes/adc-reference.md)
 
 TIPD176 的 7 组关系采用 TI 的脚号。原板 29 段直线有 1 处 C2.1 盘内直角，预期退出 1。TIDA-01350 从分层图书签提取端子，与原理图和手册给出的 22 组关系核对。运行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_tia_evidence.py` 重放反接、跨库重映射、换盘面积变化、孔位、退铜、反馈线长、噪声增益和输出参考。孔盘检查选 26 个表面焊盘，另用 NC 表复核通孔。各版 DRC 和铜并集取自已保存的试改读数。[测量口径与试改](../../../research/notes/photodiode-tia.md)
+
+音频两板分别核 50 和 45 组端子。几何命令均预期退出 1，分别保留 6 直角、6 锐角和 8 直角、1 锐角候选。Olimex 快照选取音频网，TI 输出需另看铺铜记录。执行 `python -X utf8 -B -m unittest discover -s skills/jlc-eda-engineering-design/tests -p test_audio_evidence.py`，复算 6 版时钟改线和 14 版输出布局。导出铜与 DRC 为归档测量，重跑需配套工程参数。[位号、版本和量测窗口](../../../research/notes/audio-class-d.md)
 
 ## 定位与处理
 

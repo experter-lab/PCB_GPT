@@ -1,6 +1,6 @@
 ---
 name: jlc-eda-engineering-design
-description: 用嘉立创EDA设计、复核或整理原理图和 PCB，按领域深拆公开工程并迭代绘板规则。适用于布局扇出、走线杂乱、直角折返、过孔过多、差分对、开关电源、反激钳位与多相均流、USB-C PD、模拟采样、ADC 基准与差分滤波、光电跨阻放大器、RF、电机与 BMS、隔离、HDI、柔板和制造验收。可从 .epcb2、单板工程 ZIP 或 board.json 定位布线问题。
+description: 用嘉立创EDA设计、复核或整理原理图和 PCB，按领域深拆公开工程并迭代绘板规则。适用于布局扇出、走线杂乱、直角折返、过孔过多、差分对、开关电源、反激钳位与多相均流、USB-C PD、音频 Codec 与 Class-D、模拟采样、ADC 基准与差分滤波、光电跨阻放大器、RF、电机与 BMS、隔离、HDI、柔板和制造验收。可从 .epcb2、单板工程 ZIP 或 board.json 定位布线问题。
 metadata:
   short-description: 嘉立创EDA原理图与PCB工程绘板规范
 ---
@@ -77,6 +77,7 @@ metadata:
 - 外接功率管按 `PWR-GATE-001` 将驱动和源极参考成对试走。分别复核栅阻、下拉、驱动电源和分流取样。收折后比较每层孔盘间距和新增 DRC 项。[三相驱动和两种试改](../../research/notes/vesc-gate-loops.md)
 - 电池包按 `PWR-BMS-001` 画充放电、单管关断、双管关断和恢复路径，查外部地是否旁路分流器。按 `ANA-SHUNT-001` 复核取样铜、滤波器到引脚的距离，以及每级保护实际使用的测量量。[两款 BMS 与五次试摆](../../research/notes/bq76952-bms.md)
 - USB-C PD 按 `PWR-USBPD-001` 区分正反插、启动配置、供受电、换向和故障恢复。逐脚核对 CC、电源开关、保护回流与并脚间铜桥。收折时对比邻盘和孔边距。[双向电源与九次 CC 试改](../../research/notes/usb-c-pd.md)
+- 音频板按 `ANA-AUDIO-001` 复核声道、装配增益、参考电容返回和串阻两侧的时钟。逐脚核对桥接输出极性，试摆功放、滤波器和插座，分别量滤前开关铜、滤后负载回路与供电返回。重开后核网类和制造图。[双麦共板、数字功放与二十版试改](../../research/notes/audio-class-d.md)
 - 备选传感器或接口共用总线时，按每组有效装配重建分支，按线段 ID 去重，标出跨层分接与实际参考铜缺口。[Pixhawk 三种装配](../../research/notes/pixhawk-imu.md)
 
 ## 规则文件

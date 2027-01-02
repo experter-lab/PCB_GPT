@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.16.0
+skill_version: 0.17.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -811,6 +811,33 @@ rules:
       after_refill: [pin_groups, assembly_and_unfitted_stubs, capacitor_to_pin_strokes, returns_each_layer, ground_vias, copper_gaps, silk_and_mask, drc_delta]
       validation: [input_referred_error_budget, analog_settling, digital_latency, calibration, noise_record, bench_conditions]
     remediation: "分开画出两路激励和取样，在焊盘上标出汇合处。标出驱动、反馈与储能回路，试换共模和差模电容的次序。按装配实况重铺并复查返回孔、异网间距、滤波失配和基准建立余量。"
+
+  - id: ANA-AUDIO-001
+    domain: analog
+    scope: region
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, olimex-adf-c, diodes-pam8003, ti-amps078a, ti-audio-bridge]
+    rationale: "Codec 参考端的返回、音频数据源与功放输出极性受器件和装配约束。桥接输出两端均受驱动，电源换流、扬声器电流与滤波电容的高频返回各有路径。"
+    check:
+      type: audio-path-and-output-stage-review
+    parameters:
+      applies_to: [audio_codec, class_d_amplifier]
+      assembly: [schematic_to_physical_channel, connector_polarity, jumper_and_jack_states, enable_and_gain, firmware_routing]
+      codec: [mic_bias_and_ac_coupling, reference_pin_and_return, separate_supply_bypasses, clock_source_and_branches, adjacent_reference_each_layer]
+      bridge:
+        - confirm_btl_mode
+        - both_driven_legs
+        - pre_and_post_filter_copper
+        - local_pvdd_pgnd_loop
+        - bootstrap_to_own_output_if_present
+        - shunt_capacitor_return
+        - cable_and_complex_load
+      after_refill: [pad_groups, shared_return_necks, layer_changes, plane_gaps, copper_clearance, drc_delta, drill_and_mask]
+      validation: [supply_at_pins, gain_and_dsp, stimulus, load_and_cable, output_power, differential_fixture, analyzer_bandwidth, weighting, temperature]
+    remediation: "先按装配状态标出采集和播放路由，逐脚确认参考电容的另一端。固定插座方向，试摆功放及滤波器，分段比较开关铜、负载去回与电源旁路。重铺后量跨层孔边距和参考铜，按同一工况复测。"
 
   - id: RF-ANT-001
     domain: rf

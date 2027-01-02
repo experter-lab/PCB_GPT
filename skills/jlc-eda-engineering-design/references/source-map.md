@@ -82,6 +82,10 @@
 | `easyeda-flex` | 嘉立创EDA的补强图元、厚度字段、层号、外壳基线和铺铜。[F20–F25 操作](easyeda-execution.md) |
 | `flex-coupon` | Altium 设计书第 19–25 页和网格地分析，配合局部试板对照。对位和应变为假设敏感度。[F15、F19 与 A–J](../../../research/notes/flex-bend.md) |
 | `flex-endurance` | IPC-TM-650 2.4.3 F 的材料试样、回转行程及电气断续判据。[F16 原件定位](../../../research/notes/measurements/domain-sources.csv) |
+| `olimex-adf-c` | E12–E22、E34。Rev.C 双麦、Codec、MCLK 重合段、音量分压、四层铜与钻孔。[端子和铜图](../../../research/notes/measurements/esp32-adf-audio.json) |
+| `diodes-pam8003` | E23 第 2、4、7–9 页和 E24 第 2、4、5 页。输出极性、参考、旁路、磁珠和测量条件。[共板案例](../../../research/notes/audio-class-d.md) |
+| `ti-amps078a` | E25–E30。TIDA-060026 装配 001、J9 两种输入、J4 极性、逐层铜图与带载扫频。[端子与截面](../../../research/notes/measurements/tida-060026-audio.json) |
+| `ti-audio-bridge` | E31 §10.4、E32 引脚表和第 42 页、E33 §1.3.5。各电源组、VREF_N 返回和 BTL 对称差模模型。[工况复算](../../../research/notes/measurements/audio-class-d.json) |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
 | `atlas-corners` | [B02、B15 局部试改](../../../research/notes/board-atlas.md) · [43 处转角坐标与焊盘距离](../../../research/notes/measurements/turns.csv) |
 | `atlas-interfaces` | [B01–B04](../../../research/notes/board-atlas.md) · PCIe、串阻分段、USB 圆弧和以太网支路 |
