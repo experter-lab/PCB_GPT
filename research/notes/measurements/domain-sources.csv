@@ -39,6 +39,23 @@ D02,P16,YA8779-BLD,ya8779.pdf,1508-1/2 第 1–2 页。偏置电感、漏感、�
 D02,P17,DFLZ24-7,DFLZ5V1.pdf,DS30464 Rev 15-2 电气表 DFLZ24 行。稳压范围及测试电流,4a8617a15c270937cd1f05fb7266516a6c0f796361f61eb69d29202c7d792554,https://www.diodes.com/assets/Datasheets/DFLZ5V1-DFLZ39.pdf
 D02,P18,CMDD4448,CMDD4448.pdf,第 1–2 页。重复和浪涌额定值、极性与 SOD-323,aeeb93090274286346da957b411c96fd39e86c79e5fe6dd9d10d88806c6978fb,https://my.centralsemi.com/datasheets/CMDD4448.PDF
 D02,P19,FSV340AF,fsv340af.pdf,FSV340AF/D Rev 2 第 1–2 页。整流反压、正向压降和温度条件,59e316efc9ebb6bac56e2289ddb4b12d7d1656fc06e30dda57037de6103af166,https://www.onsemi.com/download/data-sheet/pdf/fsv340af-d.pdf
+D02,P20,PMP23380,TIDMC84.pdf,Rev A 001 第 1 页。J4 模式、双相 DCR、Note A 和板外补装,52edee3f76c56862958eb4e48fd7e7cf2dc9622c1744ab511aedf56d46cca596,https://www.ti.com/lit/pdf/TIDMC84
+D02,P21,PMP23380,TIDMC85.pdf,2023-11-27 Rev A 001。L2/L3、R5–R8、R15/R16 与增装电容,5315ce50aa86a12ab404af970b325665c77e3857ad80ce96260f45f696a2a0f5,https://www.ti.com/lit/pdf/TIDMC85
+D02,P22,PMP23380,TIDMC88.zip,PMP23187A.PcbDoc 与 SchDoc、原工程及输出设置。母板 2021-12-20,0ab7d99558a5f0018bf1cdbe2683f1fdf9ac9abdd9c40e69105ce1a3101ecc19,https://www.ti.com/lit/zip/TIDMC88
+D02,P23,PMP23380,TIDMC87.pdf,PMP23187A 母板图。第 3–8 页六层铜、第 11 页钻孔,867b90d304642cb146da215c86a323fa5ca8fe0df79dea6ef0fbc7ee34bfe4fc,https://www.ti.com/lit/pdf/TIDMC87
+D02,P24,PMP23380,TIDT354.pdf,2023-11 表 1-1、图 2-3/4 与图 3-1。总负载、风扇、两相低侧温度,c1bb53126924a84122896647fad05c03e9bd26cb4c7a94890ffb77bbf2187068,https://www.ti.com/lit/pdf/TIDT354
+D02,P25,LM5143-Q1,lm5143-q1.pdf,SNVSB29C 第 9 页、§8.3.14.2、§8.3.17.2、§11.1。限流、DCR 与开尔文取样,dbb3e3014cf37b53c9c60d3ae3afc5f9c0e6a32c1c2b6becb95e4fa6d06f839f,https://www.ti.com/lit/ds/symlink/lm5143-q1.pdf
+D02,P26,PMP23392,TIDMCM9.pdf,001 第 1 页。R8/R33、交错同步、J9–J11 和合流前取样,124d3dae81a1065430d86de9db06f8e9f8136ca2d6b6a92b050375f096ad856e,https://www.ti.com/lit/pdf/TIDMCM9
+D02,P27,PMP23392,TIDMCN0.pdf,Rev -1 001 2024-11-08。分流器、RC、短接片、控制脚和空位,2e2adc9ff01b3496fd7083c7736bd3f3907d42154ca48bb3126b0f8a0a023a38,https://www.ti.com/lit/pdf/TIDMCN0
+D02,P28,PMP23392,TIDMCN3.zip,PMP23392.PcbDoc、BlankSheet.SchDoc、PrjPcb。2024-11-08 原生网络、过孔和间距优先级,fc2b41a163bce6ad3cd450559a898225977f9e10a2d95603d6889f27b8184f62,https://www.ti.com/lit/zip/TIDMCN3
+D02,P29,PMP23392,TIDMCN2.pdf,Rev A 2024-02-12。第 3–8 页六层铜、第 11 页钻孔表。与 P28 有局部差异,25fee2def129e0bd73c232a3970273cca63b5a86fa1fb9a23542a982eac07935,https://www.ti.com/lit/pdf/TIDMCN2
+D02,P30,PMP23392,TIDT388.pdf,2024-02 §1、图 2-13、§3。48 V 与 30 A 热像、开关和负载条件,7b7c537bb259a0ce1937b79e892516993c968dbdead812e1361464fc1dbd76e9,https://www.ti.com/lit/pdf/TIDT388
+D02,P31,LM5148-Q1,lm5148-q1.pdf,SNVSC00A 第 10 页、§7.3.12、§7.3.16、图 7-7、§8.4.1。双控制器配置和取样,bc7055789626600365adc197eba95bc87bb14d12393a6f65dba5d7a0dc794583,https://www.ti.com/lit/ds/symlink/lm5148-q1.pdf
+D02,P32,LMG3100R017,lmg3100r017.pdf,SLUSF82C 端子表。LI、AGND、SRC、DRN 和自举回路,b01721d9b74dadf7a13e1a38b30b18d0de2b2c831c3b7864e07b85a465cc0aa6,https://www.ti.com/lit/ds/symlink/lmg3100r017.pdf
+D02,P33,TPS40091,tps40091.pdf,SLUS578B 第 17–18 页。仅取铜绕组温度系数模型,e7e7bdf7b01e3933fd3a2198fc24f9b5fb171eb9d2734f4cdae78f2eb1c37bdf,https://www.ti.com/lit/ds/symlink/tps40091.pdf
+D02,P34,LM5145 双相外置均流,SSZT900.pdf,2017-11 第 5–7 页图 4–9。外部均流、静态误差与动态逐相电流,1fedf8d311dbd7d10461cb5454a324a6a810c93a34db75a0d6a0683ea26b2f36,https://www.ti.com/lit/pdf/SSZT900
+D02,P35,PMP23380,TIDMC86.pdf,PMP23187 Rev A 第 1–2 页。母板正反面位号与装配变体标识,91292401699505ebc3afad00b0c7fd0e70a83942ccf21bce7a61c8d1cb33f85e,https://www.ti.com/lit/pdf/TIDMC86
+D02,P36,PMP23392,TIDMCN1.pdf,PMP23392 Rev A 2024-02-12 第 1–2 页。旧版器件位置与空位标记,6535b90bf2cea8c3d59c9582483f8c42bc775e47886a84ede2270564119f8712,https://www.ti.com/lit/pdf/TIDMCN1
 D03,H1,BeagleBone Black,BBB-SCH.pdf,Rev D1，2025-03-24，第 3、7 页，AM3358 与 U12 DDR3L 焊盘映射,8a19d0015a03e6858c5abefc8e83dce44a12ff2213f66576a1ac3b15ab5f4e8a,https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/BBB-SCH.pdf
 D03,H2,BeagleBone Black,BeagleBone Black_PCB_RevD_250403.DSN,RevD_250403，原生 Capture 网络和 U12 设计属性，非装配 BOM,624cb48cc8b19cfc5b4b021f73f22b0b4fb0332696a2305c01c5b67d8b6e5bec,https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/ALLEGRO/BeagleBone%20Black_PCB_RevD_250403.DSN
 D03,H3,BeagleBone Black,BeagleBone Black_PCB_RevD_250403.brd,RevD_250403，Allegro 17.4，KiCad 10.0.9 导入的两字节走线、参考铜与制造注记,f5c15631c7e5862c7cca810b12222ef36f09320018ad6a737bf1cefae37e41f5,https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/ALLEGRO/BeagleBone%20Black_PCB_RevD_250403.brd

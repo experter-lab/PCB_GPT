@@ -48,6 +48,9 @@
 | `ti-flyback-psr` | P13–P15。SNVU592D 图 8–9、16–21，BSR033A 001 设计包与铜、钻孔，LM5180-Q1 §7.3.3、7.3.8、8.2.1.2.5、10.1。核采样时机、串联钳位和网类间距。[逐层读数](../../../research/notes/measurements/bsr033a-flyback.json) |
 | `flyback-magnetics` | P6、P8 和 Würth 750317933 线上图纸 00、6A 的绕组、漏感夹具和绝缘声明。P16 第 1–2 页 YA8779 工作并脚、偏置电感及推荐焊盘。[图纸链接及交叉核对](../../../research/notes/flyback.md) |
 | `flyback-semiconductors` | P11、P12、P17–P19。CSD19533Q5A 第 3 页和图 5 的输出电荷与电容，SS10P4 和 FSV340AF 反压，DFLZ24 测试电流，CMDD4448 重复和单脉冲限值。[原件定位](../../../research/notes/measurements/domain-sources.csv) |
+| `ti-phase-dcr` | P20–P25、P35。PMP23380 与 PMP23187A 母板，LM5143-Q1 §8.3.14.2、§8.3.17.2、§11.1。核实装 RC、两相反馈和输入旁路同层铜路。[DCR 快照](../../../research/notes/measurements/pmp23380-phase.json) |
+| `ti-phase-shunt` | P26–P32、P36。PMP23392 两个资料版本、LM5148-Q1 §7.3.12、§7.3.16、§8.4.1、LMG3100R017 端子表。核相间同步、预留铜、分流、专用间距和地孔。[分流快照](../../../research/notes/measurements/pmp23392-phase.json) |
+| `ti-phase-measurement` | P24、P30 的热工况，P33 第 17–18 页铜阻温度系数，P34 图 7–9 双 LM5145 的逐相电流和阶跃窗口。[均流复查](../../../research/notes/multiphase.md) |
 | `beaglebone-black-ddr3l` | BeagleBoard 固定提交 `c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca`。H1 原理图 D1，H2/H3 原件标记 RevD_250403，H6 BOM 标记 RevD_250421。H3 经 KiCad 10.0.9 导入，保存 22 网逐段坐标、摆位比较和局部试改。[D03 实板记录](../../../research/notes/beaglebone-ddr.md) |
 | `ti-am335x-ddr3-routing` | TI SPRS717L Rev L §7.7.2.3 第 170–188 页，表 7-59、7-61/62、7-66–69，图 7-67。AM335x DDR3/DDR3L 的配置、参考面、回流旁路、分组与上限。[H4 原件](../../../research/notes/measurements/domain-sources.csv) |
 | `ti-am335x-gpevm-16a` | H8、H9 中 3H0002 Rev 1.6A 的原理图、BOM、双面装配图、BRD 与设计表。按 50 网几何重建两颗同面 x8 的数据组和共享组。[工程复盘](../../../research/notes/gp-evm-ddr.md) |

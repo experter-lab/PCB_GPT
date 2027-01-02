@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.13.0
+skill_version: 0.14.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -619,6 +619,28 @@ rules:
       after_refill: [pin_groups, native_net_class_clearances, both_neighbors_at_width_transitions, common_path_sections, switch_copper_and_projection, loop_paths_excluding_drills, per_layer_domain_gaps, drill_mask_paste_overlap, near_tangent_export_resolution, drc_item_delta, remaining_violations]
       validation: [switch_and_rectifier_stress, recommended_vs_absolute_limits, input_output_capacitor_rms, shunt_loss, probe_reference_and_bandwidth, waveform_conditions, model_residuals, temperature_and_loop_response]
     remediation: "按装配表画导通、关断和次级放能路径。先围紧绕组端子与钳位支路，再查吸收支路、反馈采样和跨域器件。按原网类重铺并复核过孔开窗与相邻铜。模型和实测不符时记录残差，在同一工况复查料号、漏感接法、寄生参数和探头回路，再判定应力余量。"
+
+  - id: PWR-PHASE-001
+    domain: power
+    scope: region
+    severity: error
+    status: conditional
+    evidence:
+      level: datasheet
+      source_refs: [component-datasheet-required, ti-phase-dcr, ti-phase-shunt, ti-phase-measurement]
+    rationale: "多相共输出时，检测增益、共享铜压降、温差和纹波都会改变电流分配。电压闭环、相位同步和逐相电流需要分别核对。"
+    check:
+      type: interleaved-buck-pickoff-and-sharing-review
+    parameters:
+      applies_to: interleaved_single_output_buck
+      configuration: [board_revision, assembly_variant, enabled_phases, phase_shedding, sync_source_and_angle, feedback_owner, compensation_links, output_bridges]
+      per_phase: [local_input_both_ends, high_and_low_side, gate_reference, switch_copper, inductor, installed_sense_network, pickoff_coordinates, return, output_merge, shared_copper_and_necks, layer_transitions]
+      dcr: [loaded_inductance, hot_dcr, divider_ratio, parallel_rc_time_constant, winding_time_constant, tolerance_and_bias]
+      shunt: [populated_parallel_paths, force_vs_sense_copper, residual_option_lands, filter_and_input_bias, tolerance_and_tcr]
+      model: [sense_polarity, amplifier_gain_and_offset, common_drop, ripple, current_threshold_and_delay, temperature_difference]
+      after_refill: [pad_net_and_shape, same_layer_bypass, pair_and_reference_copper, native_rule_priority, local_and_whole_island_gaps, drc_item_delta, unconnected_items]
+      validation: [simultaneous_phase_currents, bandwidth_and_zero, steady_state_window, total_current_closure, phase_error_definition, load_step, ambient_and_airflow, phase_temperatures, remaining_violations]
+    remediation: "先核主从、同步和合流装配，再分别追踪每相换流和取样两端。按实装网络复算电流增益。布线时固定取样分叉，复核专用网对间距和去回铜。用同工况同步电流与热记录验收均流，缺测时保留待验证状态。"
 
   - id: PWR-GATE-001
     domain: power

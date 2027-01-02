@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2027-01-01 · v0.13.0 已登记 91 项领域原件。本轮补入 LM5155EVM-FLY、LM5180EVM-S05 的设计包、指南和器件资料共 14 项。原件保存在本机 `research/upstream/domains/`。两份线上核对的变压器图纸链接见反激笔记。[八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [反激钳位和反馈](flyback.md) · [24 位 ADC 基准与滤波](adc-reference.md) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
+2027-01-02 · v0.14.0 已登记 108 项领域原件。新增 17 项，含 PMP23380 与 PMP23392 的工程、分层图、装配资料、测试与器件依据。原件保存在本机 `research/upstream/domains/`。本轮见[双相电源与取样试改](multiphase.md) · [八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [反激钳位和反馈](flyback.md) · [24 位 ADC 基准与滤波](adc-reference.md) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
