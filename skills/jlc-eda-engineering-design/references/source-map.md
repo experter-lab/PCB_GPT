@@ -54,6 +54,9 @@
 | `beaglebone-black-ddr3l` | BeagleBoard 固定提交 `c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca`。H1 原理图 D1，H2/H3 原件标记 RevD_250403，H6 BOM 标记 RevD_250421。H3 经 KiCad 10.0.9 导入，保存 22 网逐段坐标、摆位比较和局部试改。[D03 实板记录](../../../research/notes/beaglebone-ddr.md) |
 | `ti-am335x-ddr3-routing` | TI SPRS717L Rev L §7.7.2.3 第 170–188 页，表 7-59、7-61/62、7-66–69，图 7-67。AM335x DDR3/DDR3L 的配置、参考面、回流旁路、分组与上限。[H4 原件](../../../research/notes/measurements/domain-sources.csv) |
 | `ti-am335x-gpevm-16a` | H8、H9 中 3H0002 Rev 1.6A 的原理图、BOM、双面装配图、BRD 与设计表。按 50 网几何重建两颗同面 x8 的数据组和共享组。[工程复盘](../../../research/notes/gp-evm-ddr.md) |
+| `ti-am335x-zcz-ibis` | H12 SPRM552C 的 ZCZ 封装模型，按 50 个球位对照 DDR 功能。模型备注及矩阵使用条件见[分接研究](../../../research/notes/ddr-mirror.md)。 |
+| `jlc-six-layer-example` | H13 阻抗页的 JLC06161H-3313 叠层与材料表，用于局部截面估算。[资料登记](../../../research/notes/measurements/domain-sources.csv) |
+| `ddr-mirror-window` | H8/H9 球阵派生的四网试板，A–K 十一版。两面球图、分接孔层、地岛截面和两次 DRC 为工程试验，阈值按 H4 与目标制造条件复核。[局部试板](../../../research/notes/ddr-mirror.md) |
 | `ti-am335x-ddr-checklist` | H10，SPRABN2A 第 4 页 §2.6.2。VTT 主动放电对 CKE 的影响，RESET、CK 端接和参考电压。[TI 原文](https://www.ti.com/lit/pdf/sprabn2) |
 | `ti-ddr-rule-timing` | TI SPRAAV0A 第 3、5 页，按时钟域分析飞行时延、最长曼哈顿距离与偏斜，芯片专用约束以 H4 为准。[H7 原件](../../../research/notes/measurements/domain-sources.csv) |
 | `kingston-ddr3l-d2516ec` | Kingston 2023 MKF-944.2 第 2 页列出 D2516ECMDXGJD 的 DDR3/3L、4Gb、256M×16、96-ball FBGA 信息。它不能证明目标板实际装配批次。[D03 · H5](../../../research/notes/domain-roadmap.md) |

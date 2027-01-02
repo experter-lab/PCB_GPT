@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.14.0
+skill_version: 0.15.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -291,14 +291,18 @@ rules:
     status: provisional
     evidence:
       level: engineering-heuristic
-      source_refs: [kicad-pcb-editor, altium-pcb-design-rules]
-    rationale: "高速和敏感信号需要连续参考面和可闭合回流路径。"
+      source_refs: [kicad-pcb-editor, altium-pcb-design-rules, ddr-mirror-window, jlc-six-layer-example]
+    rationale: "信号孔的避空会连成槽，最小填充宽度还会移除孔间窄铜。核对连续参考面时要同时检查沿线投影和横穿孔排的地铜。"
     check:
       type: reference-plane-continuity
     parameters:
       applies_to: [clock, differential, high_speed, adc, rf]
       plane_split_crossing: false
-    remediation: "调整层、走线或参考面，必要时在层转换处补充回流过孔。"
+      via_row_review:
+        inputs: [reference_net_per_layer, drill_span, used_layers, land_sizes, plane_clearance, minimum_fill_width]
+        measure_after_refill: [trace_projection_gaps, excluded_launch_regions, connected_plane_webs, nearest_connected_return]
+        copper_web_limit: project_stack_and_fabricator
+    remediation: "核对换层前后的参考网与回流连接。沿孔心连线量重铺后的连续铜，检查导出层。余量不足时先错列或移孔，按板厂与电气要求复核间距和阻抗。"
 
   - id: RTR-WIDTH-001
     domain: routing
@@ -523,7 +527,7 @@ rules:
     status: conditional
     evidence:
       level: datasheet
-      source_refs: [ti-am335x-ddr3-routing, ti-am335x-ddr-checklist, ti-am335x-gpevm-16a, easyeda-time-matching]
+      source_refs: [ti-am335x-ddr3-routing, ti-am335x-ddr-checklist, ti-am335x-gpevm-16a, easyeda-time-matching, ddr-mirror-window, ti-am335x-zcz-ibis]
     rationale: "AM335x 双颗 x8 的 CK、地址和控制网有两个接收端。负载次序、分支、末端电阻和低功耗时的 VTT 状态共同决定复核路径。"
     check:
       type: am335x-dual-load-ddr3-sections-and-termination
@@ -534,6 +538,14 @@ rules:
       classes: [CK, ADDR_CTRL]
       reset_review: separate_without_vtt
       load_order: common_prefix_from_controller_ball_on_current_copper
+      mirrored_placement:
+        register_in_top_view: [origin, row_direction, column_direction, mounting_face]
+        check: [opposite_ball_function, byte_assignment, tap_layer, branch_via_allocation, reference_plane_webs]
+      planar_screen:
+        script: scripts/audit_ddr_taps.py
+        metric: between_taps_on_listed_ck_and_addr_ctrl
+        exclude: [branch_lengths, termination_tail, via_height, package_delay]
+        verify_separately: [full_class_membership, per_load_clock_skew, section_limits, vertical_delay, population, return_path]
       a1_plus_a2_length_max_mil: 2500
       a1_plus_a2_skew_max_mil: 25
       a3_length_max_mil: 660
@@ -557,7 +569,7 @@ rules:
       record: [schematic_and_bom_revision, layout_and_length_report_revision, mounting_faces,
                ordered_taps, controller_to_each_ball, between_taps, stubs, tail_to_pad,
                dni_copper, vtt_enable_path, return_planes, via_and_package_delay, timing_evidence]
-    remediation: "按球位追出两个分接点，分别复核主干、球位支线和端接尾线。先摆正存储器和电阻排，再按对应层叠复核时序。CKE 联查 VTT_EN、掉电放电和选装状态。"
+    remediation: "按球位和面别确认实际负载次序，分别量两处接收球和端接。A3 超差先调分接孔，再核主干、球位支线及尾线，按叠层复核时序。CKE 联查 VTT_EN、掉电放电和选装状态。"
 
   - id: RTR-VIAPAD-001
     domain: dfm

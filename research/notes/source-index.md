@@ -1,6 +1,6 @@
 # PCB/原理图学习资料索引
 
-2027-01-02 · v0.14.0 已登记 108 项领域原件。新增 17 项，含 PMP23380 与 PMP23392 的工程、分层图、装配资料、测试与器件依据。原件保存在本机 `research/upstream/domains/`。本轮见[双相电源与取样试改](multiphase.md) · [八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [反激钳位和反馈](flyback.md) · [24 位 ADC 基准与滤波](adc-reference.md) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
+2027-01-02 · v0.15.0 已登记 111 项领域原件。新增 AM335x Starter Kit、ZCZ 封装模型与六层叠构资料。原件保存在本机 `research/upstream/domains/`。[镜像双 x8 局部试板](ddr-mirror.md) · [双相电源与取样试改](multiphase.md) · [八领域研究路线](domain-roadmap.md) · [来源、版本定位与 SHA-256](measurements/domain-sources.csv) · [反激钳位和反馈](flyback.md) · [24 位 ADC 基准与滤波](adc-reference.md) · [光电跨阻放大器](photodiode-tia.md) · [USB-C PD](usb-c-pd.md) · [两款 BMS](bq76952-bms.md) · [PCA10056](pca10056-rf.md) · [VESC](vesc-gate-loops.md) · [Pixhawk](pixhawk-imu.md)
 
 平台资料检索于 2026-12-25。2026-12-26 两轮共复盘 24 款独立设计。首轮为双电机板、Raspberry Pi、TI 与乐鑫。第二轮含嘉立创EDA样例、社区工程、SparkFun 和 Adafruit，附 40 份源文件定位、133 条网的量测和两组局部试改。[首轮四款](board-studies.md) · [第二轮 20 款](board-atlas.md) · [固定版本及校验值](measurements/sources.csv)
 
@@ -40,6 +40,10 @@
 
 - H8、H9 分别取 SPRR164、SPRR169 中的 3H0002 Rev 1.6A 文件。用原理图、BOM、双面装配图和原生 BRD 对齐 50 条 DDR 网络。记录旧版设计表的负载次序、当前分接点和时钟短段试改。[实板复盘](gp-evm-ddr.md) · [逐段几何与试改](measurements/gp-evm-ddr-routes.json)
 - H4 第 180–182 页和表 7-68 区分同面与镜像的 A3 偏斜。H10 第 4 页 §2.6.2 用于低功耗下的 CKE、RESET 和端接方式。[TI 检查表](https://www.ti.com/lit/pdf/sprabn2)
+
+### D03 镜像分接与层间回流
+
+- H11 第 6 页核对 Starter Kit 的单颗配置。H12 的 ZCZ 封装模型对照 50 个控制器球，H13 提供 JLC06161H-3313 示例截面。按 H9 球阵在试板上比较十一版扇出、信号走线与重铺铜。[图与工程](ddr-mirror.md) · [坐标和截面](measurements/ddr-mirror.json)
 
 ### D07 Nordic WLCSP 与嘉立创EDA盲埋孔
 

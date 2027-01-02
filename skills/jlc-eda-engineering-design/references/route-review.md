@@ -145,6 +145,20 @@ $report.surface_review.drill_pad_pairs | Format-Table via, pad, layer, via_net, 
 - `review_detour_ratio` 为 1.5，`review_vias` 为 3，`short_jog_widths` 为 1，均为项目试用值。两焊盘网的过孔筛选独立执行。多端网从真实分叉点分支测量，差分线路逐段比对层、法向间距、宽度、参考网、换层和时延。当前工具对焊盘数与路径关系缺失的网络省略绕行比。
 - 规则脚本 `validate_rules.py` 负责 YAML 字段校验。走线工具筛查 RTR-ANGLE-001、RTR-DIRECT-001，以及有表面几何快照时的 RTR-VIAPAD-001 交叠候选。验收还要看电气、回流、工艺与装配各项证据。
 
+## AM335x 双颗 x8 的 A3 分段审查
+
+取 v1.0 毫米快照，使用 `metadata.physical_layers` 的一基物理顺序和 `terminal_geometry: axis_aligned_mm`。按实装填 `metadata.topology` 为 `two_same_side_x8` 或 `two_mirrored_x8`。在 `paths` 中逐网给出 `net`、`net_class`（CK 或 ADDR_CTRL）、`source` 与 `tail_pad`（位号.焊盘）。核对所有组员与实际末端，包括空置电阻焊盘。每个接收器每网一个球，`--loads` 可按任意顺序输入两个位号。
+
+```powershell
+$taps = 'skills/jlc-eda-engineering-design/scripts/audit_ddr_taps.py'
+python -X utf8 -B $taps research/notes/measurements/gp-evm-ddr-routes.json --loads U33 U34
+python -X utf8 -B $taps research/notes/measurements/ddr-mirror.json --loads U34 U33
+```
+
+退出 0 表示所列网的 A3 平面长度与跨度在限值内，1 表示有超长或跨度超限，2 表示输入或拓扑需查。先核 `nets` 的范围、负载顺序及分接层，再复查 `sections_mm`、`to_pad_mm` 和 `a3`。上面两个例子依次返回 1、0。[同面板 27 网](../../../research/notes/gp-evm-ddr.md) · [镜像试板 4 网](../../../research/notes/ddr-mirror.md)
+
+只用于直线中心线树。在球心、孔中心、各分支和同层相交处预先拆段，使端点精确相接。核实各孔层对与接入层。程序以同网端点建图，以主干公共前缀求分接，过孔仅连接层，平面长度计零。弧线、偏心入盘、区块铜、悬空支线、共点双负载、未显式分段的搭接及装配识别交回原工程。手工复核其余分段限值、总线成员、参考铜和时序。
+
 ## 每次迭代保留一行复盘
 
 | 版本与哈希 | 起止脚及网络 | 初始路径和问题坐标 | 已试方案 | 选用理由及复测 | 需再核实 |
