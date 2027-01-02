@@ -79,6 +79,13 @@
 3. 保存、重开并高亮关键网。每孔记录钻孔层对、可见铜盘层和实际走线接入层。表层孔口叠加元件盘、阻焊开窗与锡膏，逐个核对偏心和相邻焊盘。内层看共同铜区、退让与参考面。
 4. 重铺铜后检查 DRC。按层对和刀号将导出钻孔与工程坐标一一配准，通孔元件的钻孔单列。把板厂回复、填孔盖镀方式及装配要求附到当前版本。[官方盲埋孔](https://prodocs.lceda.cn/cn/pcb/place-blind-buried-via/) · [六组钻孔对照](../../../research/notes/ckaa-hdi.md)
 
+### 柔板补强和弯折区
+
+1. 从连接器剖面和成品图确定接触面、插入方向、局部总厚。对齐板框和至少三个非共线基准，把弯折轴、两条切线、轴线行程及过渡余量画到独立辅助层。按各面标明覆盖膜开窗与补强轮廓。在属性面板逐件核材料、厚度和贴合面。[放置 FPC 补强](https://prodocs.easyeda.com/en/pcb/place-fpc-stiffener/)
+2. 保存后检查 `FPC_FILL` 的每条独立子路径和对应层。F21–F23 文档给出 58 顶面、59 底面，厚度以 mm 表示，几何按图元格式另解。先用本版客户端已知尺寸校准，核对回读对象与订单图。源记录 `CREASE` 表示外壳侧基线，机械图提供实际弯折轴和角度。[图元](https://prodocs.easyeda.com/en/format/primitives/pcb/fpc_fill/) · [层号](https://prodocs.easyeda.com/en/format/primitives/reference/e-layer-code/) · [外壳侧基线](https://prodocs.easyeda.com/en/format/primitives/pcb/crease/)
+3. 先试走密端的最外两线与地线，再过渡到等宽直线。用局部禁布和人工叠图检查孔盘、开窗、变宽点及补强边。将无网名线、自由焊盘、填充接触指与原理图逐一配对。按实际回流和弯曲工况试走地线或比较实心、45° 和 90° 网格。[铺铜](https://prodocs.easyeda.com/en/pcb/place-copper-region/index.html)
+4. 重铺、保存、重开并重新导出双面铜、开窗、钻孔和加工图。按板上基准对齐，逐线量缺口、平行回流距离、两面对位余量。平移、拼板或修改网格起点后重做截面。记录板厂确认的叠层及活动工况，再判定弯折适用性。[筛查命令与输入](route-review.md) · [试板对照](../../../research/notes/flex-bend.md)
+
 ## 输出阶段
 
 - 输出 Gerber、NC Drill、板框和装配所需文件。

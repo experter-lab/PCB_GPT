@@ -1,0 +1,1412 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source": "Flex_PCB.PcbDoc",
+    "pcb_sha256": "7fb0a06b1492106c86b20d6fcdd989a1342e3084687b2f3fda1a506326d45c0c",
+    "physical_layers": [
+      "Top",
+      "Bottom"
+    ],
+    "bending_line_count": 0,
+    "stack_mil": [
+      1,
+      1.4,
+      1,
+      1.4,
+      1
+    ],
+    "coordinate_frame": "Altium absolute XY, +Y up, mm; zero-based record ordinals",
+    "scope": "Named non-polygon straight tracks; free copper and returns need separate review. P0/P1 are free pads. U1.3 / F11 have no net. Their track chain is in unnamed_copper."
+  },
+  "lines": [
+    {
+      "id": "T649",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        32.02234896,
+        42.7736
+      ],
+      "end_mm": [
+        32.27634896,
+        43.0276
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T650",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        28.59080134,
+        42.7736
+      ],
+      "end_mm": [
+        32.02234896,
+        42.7736
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T651",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        22.31399906,
+        41.2496
+      ],
+      "end_mm": [
+        23.11599898,
+        40.44760008
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T652",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        26.162,
+        42.7736
+      ],
+      "end_mm": [
+        27.3908012,
+        42.7736
+      ],
+      "width_mm": 0.381
+    },
+    {
+      "id": "T653",
+      "net": "VCC",
+      "layer_id": 1,
+      "start_mm": [
+        32.3467984,
+        44.2976
+      ],
+      "end_mm": [
+        32.851598,
+        44.8023996
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T656",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        24.13,
+        41.2496
+      ],
+      "end_mm": [
+        24.13,
+        42.7736
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T657",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        23.9139984,
+        41.2496
+      ],
+      "end_mm": [
+        24.13,
+        41.2496
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T658",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        24.13,
+        42.7736
+      ],
+      "end_mm": [
+        24.13,
+        43.68400712
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T659",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        23.53840606,
+        44.27560106
+      ],
+      "end_mm": [
+        24.13,
+        43.68400712
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T660",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        22.90280154,
+        44.27560106
+      ],
+      "end_mm": [
+        23.53840606,
+        44.27560106
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T661",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        28.7907984,
+        42.97359706
+      ],
+      "end_mm": [
+        28.7907984,
+        44.2976
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T664",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        27.19079906,
+        42.97360214
+      ],
+      "end_mm": [
+        27.19079906,
+        44.2976
+      ],
+      "width_mm": 0.381
+    },
+    {
+      "id": "T665",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        22.31399906,
+        41.2496
+      ],
+      "end_mm": [
+        22.40280254,
+        41.33840348
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T666",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        22.40280254,
+        41.33840348
+      ],
+      "end_mm": [
+        22.40280254,
+        42.79559894
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T667",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        28.7907984,
+        44.2976
+      ],
+      "end_mm": [
+        30.74679906,
+        44.2976
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T668",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        23.11599898,
+        40.44760008
+      ],
+      "end_mm": [
+        34.80880008,
+        40.44760008
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T669",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        34.80880008,
+        40.44760008
+      ],
+      "end_mm": [
+        35.8615996,
+        41.5003996
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T670",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        34.0868,
+        41.5036
+      ],
+      "end_mm": [
+        34.8488,
+        41.5036
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T671",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        34.8488,
+        41.5036
+      ],
+      "end_mm": [
+        35.3568,
+        42.0116
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T672",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        35.3568,
+        42.0116
+      ],
+      "end_mm": [
+        210.1088,
+        42.0116
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T673",
+      "net": "VCC",
+      "layer_id": 1,
+      "start_mm": [
+        32.851598,
+        44.8023996
+      ],
+      "end_mm": [
+        35.1060004,
+        44.8023996
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T674",
+      "net": "VCC",
+      "layer_id": 1,
+      "start_mm": [
+        35.1060004,
+        44.8023996
+      ],
+      "end_mm": [
+        35.8648,
+        44.0436
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T675",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        34.0868,
+        44.0436
+      ],
+      "end_mm": [
+        34.8488,
+        44.0436
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T676",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        34.8488,
+        44.0436
+      ],
+      "end_mm": [
+        35.3568,
+        43.5356
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T677",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        25.7048,
+        44.4246
+      ],
+      "end_mm": [
+        27.06379906,
+        44.4246
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T678",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        27.06379906,
+        44.4246
+      ],
+      "end_mm": [
+        27.19079906,
+        44.2976
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T679",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        210.1088,
+        42.0116
+      ],
+      "end_mm": [
+        213.1568,
+        38.9636
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T680",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        213.1568,
+        38.9636
+      ],
+      "end_mm": [
+        218.2368,
+        38.9636
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T682",
+      "net": "VCC",
+      "layer_id": 1,
+      "start_mm": [
+        35.8648,
+        44.0436
+      ],
+      "end_mm": [
+        208.8388,
+        44.0436
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T683",
+      "net": "VCC",
+      "layer_id": 1,
+      "start_mm": [
+        208.8388,
+        44.0436
+      ],
+      "end_mm": [
+        213.9188,
+        49.1236
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T684",
+      "net": "VCC",
+      "layer_id": 1,
+      "start_mm": [
+        213.9188,
+        49.1236
+      ],
+      "end_mm": [
+        218.2368,
+        49.1236
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T685",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        35.8615996,
+        41.5003996
+      ],
+      "end_mm": [
+        208.8420004,
+        41.5003996
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T686",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        208.8420004,
+        41.5003996
+      ],
+      "end_mm": [
+        213.9442,
+        36.3982
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T687",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "start_mm": [
+        213.9442,
+        36.3982
+      ],
+      "end_mm": [
+        217.9828,
+        36.3982
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T688",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        213.1568,
+        46.5836
+      ],
+      "end_mm": [
+        217.9828,
+        46.5836
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T689",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        35.3568,
+        43.5356
+      ],
+      "end_mm": [
+        210.1088,
+        43.5356
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T690",
+      "net": "GND",
+      "layer_id": 1,
+      "start_mm": [
+        210.1088,
+        43.5356
+      ],
+      "end_mm": [
+        213.1568,
+        46.5836
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T691",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        212.1408,
+        44.0436
+      ],
+      "end_mm": [
+        218.2368,
+        44.0436
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T692",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        32.27634896,
+        43.0276
+      ],
+      "end_mm": [
+        211.1248,
+        43.0276
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T693",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "start_mm": [
+        211.1248,
+        43.0276
+      ],
+      "end_mm": [
+        212.1408,
+        44.0436
+      ],
+      "width_mm": 0.254
+    }
+  ],
+  "terminals": [
+    {
+      "id": "P0",
+      "ref": "C1",
+      "pad": "1",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "at_mm": [
+        22.31399906,
+        41.2496
+      ],
+      "size_mm": [
+        1.00000054,
+        0.95000064
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P1",
+      "ref": "C1",
+      "pad": "2",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        23.9139984,
+        41.2496
+      ],
+      "size_mm": [
+        1.00000054,
+        0.95000064
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P2",
+      "ref": "U1",
+      "pad": "5",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "at_mm": [
+        22.40280254,
+        42.79559894
+      ],
+      "size_mm": [
+        0.2999994,
+        0.6700012
+      ],
+      "shape_code": 1,
+      "drill": 0.0,
+      "rot": 0.0
+    },
+    {
+      "id": "P3",
+      "ref": "U1",
+      "pad": "1",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        22.90280154,
+        44.27560106
+      ],
+      "size_mm": [
+        0.2999994,
+        0.6700012
+      ],
+      "shape_code": 1,
+      "drill": 0.0,
+      "rot": 0.0
+    },
+    {
+      "id": "P4",
+      "ref": "U1",
+      "pad": "2",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        22.40280254,
+        44.27560106
+      ],
+      "size_mm": [
+        0.2999994,
+        0.6700012
+      ],
+      "shape_code": 1,
+      "drill": 0.0,
+      "rot": 0.0
+    },
+    {
+      "id": "P5",
+      "ref": "U1",
+      "pad": "3",
+      "net": "",
+      "layer_id": 1,
+      "at_mm": [
+        21.902801,
+        44.27560106
+      ],
+      "size_mm": [
+        0.2999994,
+        0.6700012
+      ],
+      "shape_code": 1,
+      "drill": 0.0,
+      "rot": 0.0
+    },
+    {
+      "id": "P6",
+      "ref": "U1",
+      "pad": "4",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        21.902801,
+        42.79559894
+      ],
+      "size_mm": [
+        0.2999994,
+        0.6700012
+      ],
+      "shape_code": 1,
+      "drill": 0.0,
+      "rot": 0.0
+    },
+    {
+      "id": "P7",
+      "ref": "U1",
+      "pad": "6",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        22.90280154,
+        42.79559894
+      ],
+      "size_mm": [
+        0.2999994,
+        0.6700012
+      ],
+      "shape_code": 1,
+      "drill": 0.0,
+      "rot": 0.0
+    },
+    {
+      "id": "P8",
+      "ref": "RT1",
+      "pad": "1",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        27.3908012,
+        42.7736
+      ],
+      "size_mm": [
+        0.80000094,
+        0.5999988
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P9",
+      "ref": "RT1",
+      "pad": "2",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "at_mm": [
+        28.59080134,
+        42.7736
+      ],
+      "size_mm": [
+        0.80000094,
+        0.5999988
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P10",
+      "ref": "R2",
+      "pad": "2",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "at_mm": [
+        28.7907984,
+        44.2976
+      ],
+      "size_mm": [
+        1.00000054,
+        0.95000064
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P11",
+      "ref": "R2",
+      "pad": "1",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        27.19079906,
+        44.2976
+      ],
+      "size_mm": [
+        1.00000054,
+        0.95000064
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P12",
+      "ref": "R1",
+      "pad": "2",
+      "net": "VCC",
+      "layer_id": 1,
+      "at_mm": [
+        32.3467984,
+        44.2976
+      ],
+      "size_mm": [
+        1.00000054,
+        0.95000064
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    },
+    {
+      "id": "P13",
+      "ref": "R1",
+      "pad": "1",
+      "net": "NetR1_1",
+      "layer_id": 1,
+      "at_mm": [
+        30.74679906,
+        44.2976
+      ],
+      "size_mm": [
+        1.00000054,
+        0.95000064
+      ],
+      "shape_code": 2,
+      "drill": 0.0,
+      "rot": 90.0
+    }
+  ],
+  "pin_checks": [
+    {
+      "id": "C1.1",
+      "relation": "same_net",
+      "pins": [
+        "C1.1",
+        "U1.5"
+      ]
+    },
+    {
+      "id": "U1.1",
+      "relation": "same_net",
+      "pins": [
+        "U1.1",
+        "U1.2",
+        "U1.4",
+        "U1.6",
+        "C1.2",
+        "R2.1",
+        "RT1.1"
+      ]
+    },
+    {
+      "id": "R1.1",
+      "relation": "same_net",
+      "pins": [
+        "R1.1",
+        "R2.2",
+        "RT1.2"
+      ]
+    },
+    {
+      "id": "isolate",
+      "relation": "different_net",
+      "pins": [
+        "U1.5",
+        "U1.2",
+        "R1.1",
+        "R1.2"
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "id": "V0",
+      "net": "GND",
+      "x_mm": 25.7048,
+      "y_mm": 44.4246,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V1",
+      "net": "GND",
+      "x_mm": 34.0868,
+      "y_mm": 41.5036,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V2",
+      "net": "GND",
+      "x_mm": 34.0868,
+      "y_mm": 44.0436,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V3",
+      "net": "GND",
+      "x_mm": 26.162,
+      "y_mm": 42.7736,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V4",
+      "net": "GND",
+      "x_mm": 24.13,
+      "y_mm": 42.7736,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V5",
+      "net": "GND",
+      "x_mm": 19.6088,
+      "y_mm": 44.0436,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V6",
+      "net": "GND",
+      "x_mm": 19.6088,
+      "y_mm": 41.5036,
+      "diameter_mm": 0.8636,
+      "drill_mm": 0.4064,
+      "span": [
+        1,
+        2
+      ]
+    }
+  ],
+  "unnamed_copper": [
+    {
+      "id": "T645",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        31.2928,
+        40.9956
+      ],
+      "end_mm": [
+        32.8168,
+        42.5196
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T646",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        25.8572,
+        40.9956
+      ],
+      "end_mm": [
+        31.2928,
+        40.9956
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T647",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        25.146,
+        41.7068
+      ],
+      "end_mm": [
+        25.8572,
+        40.9956
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T648",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        25.146,
+        41.7068
+      ],
+      "end_mm": [
+        25.146,
+        43.4848
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T654",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        23.5744004,
+        45.0563996
+      ],
+      "end_mm": [
+        25.146,
+        43.4848
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T655",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        22.26514724,
+        45.0563996
+      ],
+      "end_mm": [
+        23.5744004,
+        45.0563996
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T662",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        21.902801,
+        44.69405336
+      ],
+      "end_mm": [
+        22.26514724,
+        45.0563996
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T663",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        21.902801,
+        44.27560106
+      ],
+      "end_mm": [
+        21.902801,
+        44.69405336
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T681",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        217.7288,
+        41.5036
+      ],
+      "end_mm": [
+        217.9828,
+        41.2496
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T694",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        212.1408,
+        41.5036
+      ],
+      "end_mm": [
+        217.7288,
+        41.5036
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T695",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        32.8168,
+        42.5196
+      ],
+      "end_mm": [
+        211.1248,
+        42.5196
+      ],
+      "width_mm": 0.254
+    },
+    {
+      "id": "T696",
+      "net": "",
+      "layer_id": 1,
+      "start_mm": [
+        211.1248,
+        42.5196
+      ],
+      "end_mm": [
+        212.1408,
+        41.5036
+      ],
+      "width_mm": 0.254
+    }
+  ],
+  "fingers": [
+    {
+      "id": "F8",
+      "net": "VCC",
+      "bounds_mm": [
+        214.4268,
+        48.1076,
+        220.0148,
+        50.1396
+      ]
+    },
+    {
+      "id": "F9",
+      "net": "GND",
+      "bounds_mm": [
+        214.4268,
+        45.5676,
+        220.0148,
+        47.5996
+      ]
+    },
+    {
+      "id": "F10",
+      "net": "NetR1_1",
+      "bounds_mm": [
+        214.4268,
+        43.0276,
+        220.0148,
+        45.0596
+      ]
+    },
+    {
+      "id": "F11",
+      "net": "",
+      "bounds_mm": [
+        214.4268,
+        40.4876,
+        220.0148,
+        42.5196
+      ]
+    },
+    {
+      "id": "F12",
+      "net": "GND",
+      "bounds_mm": [
+        214.4268,
+        37.9476,
+        220.0148,
+        39.9796
+      ]
+    },
+    {
+      "id": "F13",
+      "net": "VCC_Iso",
+      "bounds_mm": [
+        214.4268,
+        35.4076,
+        220.0148,
+        37.4396
+      ]
+    }
+  ],
+  "out_path": {
+    "pad": "U1.3",
+    "pad_net": "",
+    "finger": "F11",
+    "track_ids": [
+      "T645",
+      "T646",
+      "T647",
+      "T648",
+      "T654",
+      "T655",
+      "T662",
+      "T663",
+      "T681",
+      "T694",
+      "T695",
+      "T696"
+    ],
+    "length_mm": 200.529419,
+    "named_track_min_gap_mm": 0.254
+  },
+  "polygon_records": [
+    {
+      "LAYER": "BOTTOM",
+      "NET": null,
+      "GRIDSIZE": "20mil",
+      "TRACKWIDTH": "8mil",
+      "HATCHSTYLE": "90Degree"
+    },
+    {
+      "LAYER": "BOTTOM",
+      "NET": "0",
+      "GRIDSIZE": "20mil",
+      "TRACKWIDTH": "8mil",
+      "HATCHSTYLE": "90Degree"
+    }
+  ],
+  "cross_section": [
+    {
+      "id": "T685",
+      "layer": 1,
+      "net": "VCC_Iso",
+      "y_mm": 41.5003996,
+      "width_mm": 0.254,
+      "length_mm": 172.980401,
+      "pdf_page": 11,
+      "pdf_y_pt": 478.86917,
+      "pdf_length_pt": 489.7178,
+      "pdf_width_pt": 0.719014,
+      "pdf_pt_per_mm": 2.8310595
+    },
+    {
+      "id": "T672",
+      "layer": 1,
+      "net": "GND",
+      "y_mm": 42.0116,
+      "width_mm": 0.254,
+      "length_mm": 174.752,
+      "pdf_page": 11,
+      "pdf_y_pt": 477.42133,
+      "pdf_length_pt": 494.7327,
+      "pdf_width_pt": 0.719014,
+      "pdf_pt_per_mm": 2.831056
+    },
+    {
+      "id": "T695",
+      "layer": 1,
+      "net": "",
+      "y_mm": 42.5196,
+      "width_mm": 0.254,
+      "length_mm": 178.308,
+      "pdf_page": 11,
+      "pdf_y_pt": 475.98297,
+      "pdf_length_pt": 504.79993,
+      "pdf_width_pt": 0.719014,
+      "pdf_pt_per_mm": 2.831056
+    },
+    {
+      "id": "T692",
+      "layer": 1,
+      "net": "NetR1_1",
+      "y_mm": 43.0276,
+      "width_mm": 0.254,
+      "length_mm": 178.848451,
+      "pdf_page": 11,
+      "pdf_y_pt": 474.54443,
+      "pdf_length_pt": 506.33011,
+      "pdf_width_pt": 0.719014,
+      "pdf_pt_per_mm": 2.8310567
+    },
+    {
+      "id": "T689",
+      "layer": 1,
+      "net": "GND",
+      "y_mm": 43.5356,
+      "width_mm": 0.254,
+      "length_mm": 174.752,
+      "pdf_page": 11,
+      "pdf_y_pt": 473.1059,
+      "pdf_length_pt": 494.7327,
+      "pdf_width_pt": 0.719014,
+      "pdf_pt_per_mm": 2.831056
+    },
+    {
+      "id": "T682",
+      "layer": 1,
+      "net": "VCC",
+      "y_mm": 44.0436,
+      "width_mm": 0.254,
+      "length_mm": 172.974,
+      "pdf_page": 11,
+      "pdf_y_pt": 471.66736,
+      "pdf_length_pt": 489.69913,
+      "pdf_width_pt": 0.719014,
+      "pdf_pt_per_mm": 2.8310563
+    }
+  ],
+  "named_geometry": {
+    "summary": {
+      "right": 3,
+      "acute": 0,
+      "branch": 0,
+      "via_junction": 0,
+      "off_axis": 0,
+      "short_jog": 2,
+      "detour": 0,
+      "many_vias": 0,
+      "lines": 40,
+      "length_mm": 961.30887,
+      "vias": 7,
+      "curves": 0,
+      "unassigned": 0,
+      "detour_eligible": 0
+    },
+    "findings": [
+      {
+        "net": "GND",
+        "kind": "right",
+        "layer": 1,
+        "at_mm": [
+          24.13,
+          41.2496
+        ],
+        "ids": [
+          "T656",
+          "T657"
+        ],
+        "turn_deg": 90.0
+      },
+      {
+        "net": "GND",
+        "kind": "short_jog",
+        "layer": 1,
+        "at_mm": [
+          27.063799,
+          44.4246
+        ],
+        "ids": [
+          "T678"
+        ],
+        "length_mm": 0.179605,
+        "neighbor_ids": [
+          "T677",
+          "T664"
+        ],
+        "outer_turn_deg": 90.0
+      },
+      {
+        "net": "NetR1_1",
+        "kind": "right",
+        "layer": 1,
+        "at_mm": [
+          28.790798,
+          44.2976
+        ],
+        "ids": [
+          "T661",
+          "T667"
+        ],
+        "turn_deg": 90.0
+      },
+      {
+        "net": "VCC_Iso",
+        "kind": "right",
+        "layer": 1,
+        "at_mm": [
+          22.313999,
+          41.2496
+        ],
+        "ids": [
+          "T651",
+          "T665"
+        ],
+        "turn_deg": 90.0
+      },
+      {
+        "net": "VCC_Iso",
+        "kind": "short_jog",
+        "layer": 1,
+        "at_mm": [
+          22.313999,
+          41.2496
+        ],
+        "ids": [
+          "T665"
+        ],
+        "length_mm": 0.125587,
+        "neighbor_ids": [
+          "T651",
+          "T666"
+        ],
+        "outer_turn_deg": 45.0
+      }
+    ]
+  }
+}

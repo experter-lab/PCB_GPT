@@ -1,5 +1,5 @@
 schema_version: 1
-skill_version: 0.15.0
+skill_version: 0.16.0
 name: jlc-eda-rules
 language: zh-CN
 units: mm
@@ -889,14 +889,17 @@ rules:
     status: blocked_until_context
     evidence:
       level: engineering-heuristic
-      source_refs: [nordic-nfc-flex, component-datasheet-required]
-    rationale: "弯折区域的应变与铜层位置、材料和使用方式有关。焊盘、开窗和补强边会改变局部刚度。"
+      source_refs: [nordic-nfc-flex, ti-flex-pair, jlc-flex-process, easyeda-flex, flex-coupon, flex-endurance, component-datasheet-required]
+    rationale: "展开弧段和轴线行程共同决定受弯范围。孔盘、转向和补强边会改变局部刚度。网格与走线相对位置还会改变每条线下的参考铜。"
     check:
       type: flex-bend-and-transition-review
     parameters:
       applies_to: [flex_circuit, rigid_flex_transition]
       record: [bend_axis, bend_radius_mm, static_or_dynamic, cycle_target, material_stackup, coverlay, stiffeners, copper_and_holes, fab_confirmation]
-    remediation: "叠看弯折包络与铜、孔、开窗和补强边，调整过渡与走线。按实际材料和装配工况复查寿命依据。"
+      geometry_inputs: [inside_face, radius_datum, angle_deg, neutral_depth_range, copper_face_depths, axis_travel, transition_margin, drawing_registration]
+      after_refill: [unnamed_copper, parallel_returns, trace_direction_and_width, via_land_edges, openings_both_faces, stiffener_extent, copper_overlap_tolerances, connected_ground_under_each_signal]
+      endurance_evidence: [coupon_or_product, foil_and_grain, fixture_and_travel, load_and_environment, failure_definition, cycles_and_continuity]
+    remediation: "沿中性层展开弧段并计入行程和过渡余量。将孔盘、开窗、变宽点与补强边移出风险区。调整线序或间距后复核两层铜的对位余量、参考地缺口和实物试验条件。"
 
   - id: DFM-DRILL-001
     domain: dfm

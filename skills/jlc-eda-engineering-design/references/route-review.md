@@ -161,6 +161,25 @@ python -X utf8 -B $taps research/notes/measurements/ddr-mirror.json --loads U34 
 
 只用于直线中心线树。在球心、孔中心、各分支和同层相交处预先拆段，使端点精确相接。核实各孔层对与接入层。程序以同网端点建图，以主干公共前缀求分接，过孔仅连接层，平面长度计零。弧线、偏心入盘、区块铜、悬空支线、共点双负载、未显式分段的搭接及装配识别交回原工程。手工复核其余分段限值、总线成员、参考铜和时序。
 
+## 双层柔板的直线弯折带
+
+从仓库根运行。第一条命令用于已有的嘉立创EDA工程，后三条可直接复核试板。[J 版输入与 A–J 测量](../../../research/notes/measurements/flex-bend.json) · [母本和量法](../../../research/notes/flex-bend.md)
+
+```powershell
+$scripts = 'skills/jlc-eda-engineering-design/scripts'
+$coupon = 'research/notes/measurements/flex-bend.json'
+python -X utf8 -B "$scripts/audit_flex.py" "board.epcb2"
+python -X utf8 -B "$scripts/audit_flex.py" $coupon
+python -X utf8 -B "$scripts/audit_pins.py" $coupon
+python -X utf8 -B "$scripts/audit_routes.py" $coupon
+```
+
+- `.epcb2` 或单板 ZIP 输出 `inventory_only`，退出 1。按最新记录列出 PCB 文档内的补强层、材质、原始厚度、独立子路径数及空网名 LINE 候选。辅助层也可能有空网名。结合客户端显示、库内图元和加工图补齐边界。[操作与单位](easyeda-execution.md)
+- 几何复核使用已配准的 v1 快照。填写两层物理顺序、`terminal_geometry: axis_aligned_mm`、实际直线、孔盘、矩形或圆形表贴盘。未分网段保留在 `lines` 或同结构的 `unnamed_copper`。同一坐标系内的 `flex.axis_mm` 两点定义中性弧段的中心轴。工具将轴延伸成无限长直带，分叉软排线须选取目标带，另查旁支与局部弧线。
+- `inner_radius_mm` 取内表面半径，`angle_deg` 取 0 到 180° 之间的正转角，含 180°。`neutral_mm` 和两层 `copper_depth_mm` 的两个铜面深度均从内表面起算。给出 `thickness_mm`、`duty`（static 或 dynamic）、`cycles`、每侧余量 `margin_mm` 与每侧法向行程 `travel_each_way_mm`。非对称行程可改用行程中点与半跨度。动态还需单独校核曲率变化和寿命。
+- `stiffeners`、`openings` 分别录入两面补强和开窗外接框列表，每项为 [xmin, ymin, xmax, ymax]。保留填写依据与图层。按实际横截面逐条填写 `crossings`，并行地线按根数重复。同网同层等宽共线的相接片段合并。检查方向、全段覆盖、计数与边界干涉，另核端点、线序、分支和真实铺铜。
+- 退出 2 表示输入错误，1 表示有复核项，0 表示所给几何未触发筛查项。`edge_margin_mm` 为物体最近边到展开带的有符号距离，零或负值需复核。补强、开窗外接框可能高估干涉。曲线、面铜、局部应力和材料疲劳需另取证。
+
 ## 每次迭代保留一行复盘
 
 | 版本与哈希 | 起止脚及网络 | 初始路径和问题坐标 | 已试方案 | 选用理由及复测 | 需再核实 |

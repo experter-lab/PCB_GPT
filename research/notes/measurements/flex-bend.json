@@ -1,0 +1,3809 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "physical_layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "terminal_geometry": "axis_aligned_mm",
+    "variant": "J",
+    "scope": "32 mm long local six-track study. Origin left center, y down. F.Cu inside. GND zone in A-E excluded from LINE count. OUT is reconstructed, NTC is NetR1_1. J1/J2 are boundary probes.",
+    "study": "controlled_local_coupon",
+    "source_ids": [
+      "F9",
+      "F11",
+      "F17"
+    ],
+    "cad_origin_mm": [
+      100,
+      80
+    ],
+    "tool": "KiCad 10.0.6",
+    "stack_mm": [
+      0.0275,
+      0.018,
+      0.025,
+      0.018,
+      0.0275
+    ],
+    "substrate": "PI",
+    "stiffener_model": "B.Fab nominal 0.15 mm PI. F.Mask proxy for openings.",
+    "registration_sweep_mm": [
+      -0.05,
+      0,
+      0.05
+    ]
+  },
+  "flex": {
+    "axis_mm": [
+      [
+        16,
+        -3.4
+      ],
+      [
+        16,
+        3.4
+      ]
+    ],
+    "duty": "static",
+    "cycles": 1,
+    "angle_deg": 90,
+    "inner_radius_mm": 3,
+    "thickness_mm": 0.116,
+    "neutral_mm": 0.058,
+    "copper_depth_mm": {
+      "1": [
+        0.0275,
+        0.0455
+      ],
+      "2": [
+        0.0705,
+        0.0885
+      ]
+    },
+    "margin_mm": 0.5,
+    "travel_each_way_mm": 0,
+    "crossings": [
+      "VCC_Iso",
+      "GND",
+      "OUT",
+      "NTC",
+      "GND",
+      "VCC",
+      "GND",
+      "GND"
+    ],
+    "stiffeners": [
+      [
+        0,
+        -3.4,
+        6.3,
+        3.4
+      ],
+      [
+        25.7,
+        -3.4,
+        32,
+        3.4
+      ]
+    ],
+    "openings": [
+      [
+        0.65,
+        -2.73,
+        1.75,
+        -2.27
+      ],
+      [
+        0.65,
+        -1.73,
+        1.75,
+        -1.27
+      ],
+      [
+        0.65,
+        -0.73,
+        1.75,
+        -0.27
+      ],
+      [
+        0.65,
+        0.27,
+        1.75,
+        0.73
+      ],
+      [
+        0.65,
+        1.27,
+        1.75,
+        1.73
+      ],
+      [
+        0.65,
+        2.27,
+        1.75,
+        2.73
+      ],
+      [
+        30.25,
+        -2.73,
+        31.35,
+        -2.27
+      ],
+      [
+        30.25,
+        -1.73,
+        31.35,
+        -1.27
+      ],
+      [
+        30.25,
+        -0.73,
+        31.35,
+        -0.27
+      ],
+      [
+        30.25,
+        0.27,
+        31.35,
+        0.73
+      ],
+      [
+        30.25,
+        1.27,
+        31.35,
+        1.73
+      ],
+      [
+        30.25,
+        2.27,
+        31.35,
+        2.73
+      ]
+    ]
+  },
+  "pin_checks": [
+    {
+      "id": "1",
+      "relation": "same_net",
+      "pins": [
+        "J1.1",
+        "J2.1"
+      ]
+    },
+    {
+      "id": "2",
+      "relation": "same_net",
+      "pins": [
+        "J1.2",
+        "J2.2"
+      ]
+    },
+    {
+      "id": "3",
+      "relation": "same_net",
+      "pins": [
+        "J1.3",
+        "J2.3"
+      ]
+    },
+    {
+      "id": "4",
+      "relation": "same_net",
+      "pins": [
+        "J1.4",
+        "J2.4"
+      ]
+    },
+    {
+      "id": "5",
+      "relation": "same_net",
+      "pins": [
+        "J1.5",
+        "J2.5"
+      ]
+    },
+    {
+      "id": "6",
+      "relation": "same_net",
+      "pins": [
+        "J1.6",
+        "J2.6"
+      ]
+    },
+    {
+      "id": "separate",
+      "relation": "different_net",
+      "pins": [
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "J1.6"
+      ]
+    },
+    {
+      "id": "returns",
+      "relation": "same_net",
+      "pins": [
+        "J1.2",
+        "J1.5"
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "ref": "J1",
+      "pad": "1",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "at_mm": [
+        1.2,
+        -2.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J2",
+      "pad": "1",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "at_mm": [
+        30.8,
+        -2.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J1",
+      "pad": "2",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        1.2,
+        -1.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J2",
+      "pad": "2",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        30.8,
+        -1.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J1",
+      "pad": "3",
+      "net": "OUT",
+      "layer_id": 1,
+      "at_mm": [
+        1.2,
+        -0.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J2",
+      "pad": "3",
+      "net": "OUT",
+      "layer_id": 1,
+      "at_mm": [
+        30.8,
+        -0.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J1",
+      "pad": "4",
+      "net": "NTC",
+      "layer_id": 1,
+      "at_mm": [
+        1.2,
+        0.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J2",
+      "pad": "4",
+      "net": "NTC",
+      "layer_id": 1,
+      "at_mm": [
+        30.8,
+        0.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J1",
+      "pad": "5",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        1.2,
+        1.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J2",
+      "pad": "5",
+      "net": "GND",
+      "layer_id": 1,
+      "at_mm": [
+        30.8,
+        1.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J1",
+      "pad": "6",
+      "net": "VCC",
+      "layer_id": 1,
+      "at_mm": [
+        1.2,
+        2.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    },
+    {
+      "ref": "J2",
+      "pad": "6",
+      "net": "VCC",
+      "layer_id": 1,
+      "at_mm": [
+        30.8,
+        2.5
+      ],
+      "shape": "R",
+      "size_mm": [
+        0.9,
+        0.26
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "L0",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        1.2,
+        -2.5
+      ],
+      "end_mm": [
+        2.92,
+        -2.5
+      ]
+    },
+    {
+      "id": "L1",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        2.92,
+        -2.5
+      ],
+      "end_mm": [
+        3.9,
+        -1.52
+      ]
+    },
+    {
+      "id": "L2",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.1,
+        -1.52
+      ],
+      "end_mm": [
+        29.08,
+        -2.5
+      ]
+    },
+    {
+      "id": "L3",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        29.08,
+        -2.5
+      ],
+      "end_mm": [
+        30.8,
+        -2.5
+      ]
+    },
+    {
+      "id": "L4",
+      "net": "VCC_Iso",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.9,
+        -1.52
+      ],
+      "end_mm": [
+        28.1,
+        -1.52
+      ]
+    },
+    {
+      "id": "L5",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        1.2,
+        -1.5
+      ],
+      "end_mm": [
+        3.3,
+        -1.5
+      ]
+    },
+    {
+      "id": "L6",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.3,
+        -1.5
+      ],
+      "end_mm": [
+        3.9,
+        -0.9
+      ]
+    },
+    {
+      "id": "L7",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.1,
+        -0.9
+      ],
+      "end_mm": [
+        28.7,
+        -1.5
+      ]
+    },
+    {
+      "id": "L8",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.7,
+        -1.5
+      ],
+      "end_mm": [
+        30.8,
+        -1.5
+      ]
+    },
+    {
+      "id": "L9",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.9,
+        -0.9
+      ],
+      "end_mm": [
+        5.5,
+        -0.9
+      ]
+    },
+    {
+      "id": "L10",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        5.5,
+        -0.9
+      ],
+      "end_mm": [
+        26.5,
+        -0.9
+      ]
+    },
+    {
+      "id": "L11",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        26.5,
+        -0.9
+      ],
+      "end_mm": [
+        28.1,
+        -0.9
+      ]
+    },
+    {
+      "id": "L12",
+      "net": "OUT",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        1.2,
+        -0.5
+      ],
+      "end_mm": [
+        3.68,
+        -0.5
+      ]
+    },
+    {
+      "id": "L13",
+      "net": "OUT",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.68,
+        -0.5
+      ],
+      "end_mm": [
+        3.9,
+        -0.28
+      ]
+    },
+    {
+      "id": "L14",
+      "net": "OUT",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.1,
+        -0.28
+      ],
+      "end_mm": [
+        28.32,
+        -0.5
+      ]
+    },
+    {
+      "id": "L15",
+      "net": "OUT",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.32,
+        -0.5
+      ],
+      "end_mm": [
+        30.8,
+        -0.5
+      ]
+    },
+    {
+      "id": "L16",
+      "net": "OUT",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.9,
+        -0.28
+      ],
+      "end_mm": [
+        28.1,
+        -0.28
+      ]
+    },
+    {
+      "id": "L17",
+      "net": "NTC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        1.2,
+        0.5
+      ],
+      "end_mm": [
+        3.68,
+        0.5
+      ]
+    },
+    {
+      "id": "L18",
+      "net": "NTC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.68,
+        0.5
+      ],
+      "end_mm": [
+        3.9,
+        0.28
+      ]
+    },
+    {
+      "id": "L19",
+      "net": "NTC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.1,
+        0.28
+      ],
+      "end_mm": [
+        28.32,
+        0.5
+      ]
+    },
+    {
+      "id": "L20",
+      "net": "NTC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.32,
+        0.5
+      ],
+      "end_mm": [
+        30.8,
+        0.5
+      ]
+    },
+    {
+      "id": "L21",
+      "net": "NTC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.9,
+        0.28
+      ],
+      "end_mm": [
+        28.1,
+        0.28
+      ]
+    },
+    {
+      "id": "L22",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        1.2,
+        1.5
+      ],
+      "end_mm": [
+        3.3,
+        1.5
+      ]
+    },
+    {
+      "id": "L23",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.3,
+        1.5
+      ],
+      "end_mm": [
+        3.9,
+        0.9
+      ]
+    },
+    {
+      "id": "L24",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.1,
+        0.9
+      ],
+      "end_mm": [
+        28.7,
+        1.5
+      ]
+    },
+    {
+      "id": "L25",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.7,
+        1.5
+      ],
+      "end_mm": [
+        30.8,
+        1.5
+      ]
+    },
+    {
+      "id": "L26",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.9,
+        0.9
+      ],
+      "end_mm": [
+        5.5,
+        0.9
+      ]
+    },
+    {
+      "id": "L27",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        5.5,
+        0.9
+      ],
+      "end_mm": [
+        26.5,
+        0.9
+      ]
+    },
+    {
+      "id": "L28",
+      "net": "GND",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        26.5,
+        0.9
+      ],
+      "end_mm": [
+        28.1,
+        0.9
+      ]
+    },
+    {
+      "id": "L29",
+      "net": "VCC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        1.2,
+        2.5
+      ],
+      "end_mm": [
+        2.92,
+        2.5
+      ]
+    },
+    {
+      "id": "L30",
+      "net": "VCC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        2.92,
+        2.5
+      ],
+      "end_mm": [
+        3.9,
+        1.52
+      ]
+    },
+    {
+      "id": "L31",
+      "net": "VCC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        28.1,
+        1.52
+      ],
+      "end_mm": [
+        29.08,
+        2.5
+      ]
+    },
+    {
+      "id": "L32",
+      "net": "VCC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        29.08,
+        2.5
+      ],
+      "end_mm": [
+        30.8,
+        2.5
+      ]
+    },
+    {
+      "id": "L33",
+      "net": "VCC",
+      "layer_id": 1,
+      "width_mm": 0.254,
+      "start_mm": [
+        3.9,
+        1.52
+      ],
+      "end_mm": [
+        28.1,
+        1.52
+      ]
+    },
+    {
+      "id": "L34",
+      "net": "GND",
+      "layer_id": 2,
+      "width_mm": 0.15,
+      "start_mm": [
+        5.5,
+        -0.9
+      ],
+      "end_mm": [
+        5.81,
+        -0.59
+      ]
+    },
+    {
+      "id": "L35",
+      "net": "GND",
+      "layer_id": 2,
+      "width_mm": 0.15,
+      "start_mm": [
+        5.81,
+        -0.59
+      ],
+      "end_mm": [
+        26.19,
+        -0.59
+      ]
+    },
+    {
+      "id": "L36",
+      "net": "GND",
+      "layer_id": 2,
+      "width_mm": 0.15,
+      "start_mm": [
+        26.19,
+        -0.59
+      ],
+      "end_mm": [
+        26.5,
+        -0.9
+      ]
+    },
+    {
+      "id": "L37",
+      "net": "GND",
+      "layer_id": 2,
+      "width_mm": 0.15,
+      "start_mm": [
+        5.5,
+        0.9
+      ],
+      "end_mm": [
+        5.81,
+        0.59
+      ]
+    },
+    {
+      "id": "L38",
+      "net": "GND",
+      "layer_id": 2,
+      "width_mm": 0.15,
+      "start_mm": [
+        5.81,
+        0.59
+      ],
+      "end_mm": [
+        26.19,
+        0.59
+      ]
+    },
+    {
+      "id": "L39",
+      "net": "GND",
+      "layer_id": 2,
+      "width_mm": 0.15,
+      "start_mm": [
+        26.19,
+        0.59
+      ],
+      "end_mm": [
+        26.5,
+        0.9
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "id": "V0",
+      "net": "GND",
+      "x_mm": 5.5,
+      "y_mm": -0.9,
+      "diameter_mm": 0.55,
+      "drill_mm": 0.3,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V1",
+      "net": "GND",
+      "x_mm": 26.5,
+      "y_mm": -0.9,
+      "diameter_mm": 0.55,
+      "drill_mm": 0.3,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V2",
+      "net": "GND",
+      "x_mm": 5.5,
+      "y_mm": 0.9,
+      "diameter_mm": 0.55,
+      "drill_mm": 0.3,
+      "span": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V3",
+      "net": "GND",
+      "x_mm": 26.5,
+      "y_mm": 0.9,
+      "diameter_mm": 0.55,
+      "drill_mm": 0.3,
+      "span": [
+        1,
+        2
+      ]
+    }
+  ],
+  "projects": {
+    "D": {
+      "filename": "mesh-d.kicad_pcb",
+      "sha256_lf": "2db56ee4f406bdcae342abdf71dd6b27b800d89bd6c1e3deeabf9f8f5a05a5c3"
+    },
+    "E": {
+      "filename": "mesh-e.kicad_pcb",
+      "sha256_lf": "73e28d1b11a31b4aa499c50bae1653f79480f37480ff0373819f8aa0e08b6ccf"
+    },
+    "J": {
+      "filename": "six-lane.kicad_pcb",
+      "sha256_lf": "e5599b38fa8de0d5e77849f830a7992b4f030c0f6481827bae66355652090e7c"
+    }
+  },
+  "trials": {
+    "A": {
+      "geometry": {
+        "right": 4,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 15,
+        "length_mm": 178.5,
+        "vias": 5,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {
+          "solder_mask_bridge": 112
+        },
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {
+          "solder_mask_bridge": 112
+        },
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 2,
+          "OUT": 1,
+          "NTC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": -0.10174758366939596,
+          "stiffeners[1]": 9.098252416330602,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": -0.4267475836693966,
+          "V3": 7.323252416330603,
+          "V4": 7.323252416330603
+        },
+        "hits": {
+          "stiffeners[0]": "touches_or_enters_band",
+          "V2": "touches_or_enters_band",
+          "L11": "oblique_or_parallel",
+          "L13": "oblique_or_parallel",
+          "L14": "ends_or_changes_in_band",
+          "L10": "ends_or_changes_in_band",
+          "L12": "ends_or_changes_in_band",
+          "crossings": "check_count_and_net_names"
+        },
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 5,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.106,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 2,
+      "coverlay_web_mm": 0.0,
+      "foreign_window_gap_mm": 0.0,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 100.0,
+      "top_bottom_overlap_mm2": [
+        8.909773,
+        9.151224,
+        9.151224
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        },
+        "NTC": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.6,
+        "4": 29.6,
+        "6": 30.5
+      },
+      "failure_geometry": {
+        "lines": [
+          {
+            "id": "L0",
+            "net": "VCC_Iso",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              -1.2732
+            ],
+            "end_mm": [
+              30.8,
+              -1.2732
+            ]
+          },
+          {
+            "id": "L1",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              -0.762
+            ],
+            "end_mm": [
+              5.5,
+              -0.762
+            ]
+          },
+          {
+            "id": "L2",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              5.5,
+              -0.762
+            ],
+            "end_mm": [
+              13.25,
+              -0.762
+            ]
+          },
+          {
+            "id": "L3",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              13.25,
+              -0.762
+            ],
+            "end_mm": [
+              26.5,
+              -0.762
+            ]
+          },
+          {
+            "id": "L4",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              26.5,
+              -0.762
+            ],
+            "end_mm": [
+              30.8,
+              -0.762
+            ]
+          },
+          {
+            "id": "L5",
+            "net": "OUT",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              -0.254
+            ],
+            "end_mm": [
+              30.8,
+              -0.254
+            ]
+          },
+          {
+            "id": "L6",
+            "net": "NTC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              0.254
+            ],
+            "end_mm": [
+              30.8,
+              0.254
+            ]
+          },
+          {
+            "id": "L7",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              0.762
+            ],
+            "end_mm": [
+              5.5,
+              0.762
+            ]
+          },
+          {
+            "id": "L8",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              5.5,
+              0.762
+            ],
+            "end_mm": [
+              26.5,
+              0.762
+            ]
+          },
+          {
+            "id": "L9",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              26.5,
+              0.762
+            ],
+            "end_mm": [
+              30.8,
+              0.762
+            ]
+          },
+          {
+            "id": "L10",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              1.27
+            ],
+            "end_mm": [
+              13.5,
+              1.27
+            ]
+          },
+          {
+            "id": "L11",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              13.5,
+              1.27
+            ],
+            "end_mm": [
+              13.5,
+              1.72
+            ]
+          },
+          {
+            "id": "L12",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              13.5,
+              1.72
+            ],
+            "end_mm": [
+              18.5,
+              1.72
+            ]
+          },
+          {
+            "id": "L13",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              18.5,
+              1.72
+            ],
+            "end_mm": [
+              18.5,
+              1.27
+            ]
+          },
+          {
+            "id": "L14",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              18.5,
+              1.27
+            ],
+            "end_mm": [
+              30.8,
+              1.27
+            ]
+          }
+        ],
+        "vias": [
+          {
+            "id": "V0",
+            "net": "GND",
+            "x_mm": 5.5,
+            "y_mm": -0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V1",
+            "net": "GND",
+            "x_mm": 26.5,
+            "y_mm": -0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V2",
+            "net": "GND",
+            "x_mm": 13.25,
+            "y_mm": -0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V3",
+            "net": "GND",
+            "x_mm": 5.5,
+            "y_mm": 0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V4",
+            "net": "GND",
+            "x_mm": 26.5,
+            "y_mm": 0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flex": {
+          "axis_mm": [
+            [
+              16,
+              -2.3
+            ],
+            [
+              16,
+              2.3
+            ]
+          ],
+          "duty": "static",
+          "cycles": 1,
+          "angle_deg": 90,
+          "inner_radius_mm": 3,
+          "thickness_mm": 0.116,
+          "neutral_mm": 0.058,
+          "copper_depth_mm": {
+            "1": [
+              0.0275,
+              0.0455
+            ],
+            "2": [
+              0.0705,
+              0.0885
+            ]
+          },
+          "margin_mm": 0.5,
+          "travel_each_way_mm": 0,
+          "crossings": [
+            "VCC_Iso",
+            "GND",
+            "OUT",
+            "NTC",
+            "GND",
+            "VCC"
+          ],
+          "stiffeners": [
+            [
+              0,
+              -2.3,
+              13.2,
+              2.3
+            ],
+            [
+              28,
+              -2.3,
+              32,
+              2.3
+            ]
+          ],
+          "openings": [
+            [
+              0.65,
+              -1.5068,
+              1.75,
+              1.5036
+            ],
+            [
+              30.25,
+              -1.5068,
+              31.35,
+              1.5036
+            ]
+          ]
+        },
+        "terminals": [
+          {
+            "ref": "J1",
+            "pad": "1",
+            "net": "VCC_Iso",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              -1.2732
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "1",
+            "net": "VCC_Iso",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              -1.2732
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "2",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              -0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "2",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              -0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "3",
+            "net": "OUT",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              -0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "3",
+            "net": "OUT",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              -0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "4",
+            "net": "NTC",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "4",
+            "net": "NTC",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "5",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "5",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "6",
+            "net": "VCC",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              1.27
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "6",
+            "net": "VCC",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              1.27
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          }
+        ]
+      }
+    },
+    "B": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 15,
+        "length_mm": 177.972792,
+        "vias": 5,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {
+          "solder_mask_bridge": 112
+        },
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {
+          "solder_mask_bridge": 112
+        },
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 2,
+          "OUT": 1,
+          "NTC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": -0.10174758366939596,
+          "stiffeners[1]": 9.098252416330602,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": -0.4267475836693966,
+          "V3": 7.323252416330603,
+          "V4": 7.323252416330603
+        },
+        "hits": {
+          "stiffeners[0]": "touches_or_enters_band",
+          "V2": "touches_or_enters_band",
+          "L11": "oblique_or_parallel",
+          "L13": "oblique_or_parallel",
+          "L14": "ends_or_changes_in_band",
+          "L10": "ends_or_changes_in_band",
+          "L12": "ends_or_changes_in_band",
+          "crossings": "check_count_and_net_names"
+        },
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 5,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.106,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 2,
+      "coverlay_web_mm": 0.0,
+      "foreign_window_gap_mm": 0.0,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 100.0,
+      "top_bottom_overlap_mm2": [
+        8.830617,
+        9.029775,
+        9.029775
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        },
+        "NTC": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.6,
+        "4": 29.6,
+        "6": 29.972792
+      },
+      "failure_geometry": {
+        "lines": [
+          {
+            "id": "L0",
+            "net": "VCC_Iso",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              -1.2732
+            ],
+            "end_mm": [
+              30.8,
+              -1.2732
+            ]
+          },
+          {
+            "id": "L1",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              -0.762
+            ],
+            "end_mm": [
+              5.5,
+              -0.762
+            ]
+          },
+          {
+            "id": "L2",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              5.5,
+              -0.762
+            ],
+            "end_mm": [
+              13.25,
+              -0.762
+            ]
+          },
+          {
+            "id": "L3",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              13.25,
+              -0.762
+            ],
+            "end_mm": [
+              26.5,
+              -0.762
+            ]
+          },
+          {
+            "id": "L4",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              26.5,
+              -0.762
+            ],
+            "end_mm": [
+              30.8,
+              -0.762
+            ]
+          },
+          {
+            "id": "L5",
+            "net": "OUT",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              -0.254
+            ],
+            "end_mm": [
+              30.8,
+              -0.254
+            ]
+          },
+          {
+            "id": "L6",
+            "net": "NTC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              0.254
+            ],
+            "end_mm": [
+              30.8,
+              0.254
+            ]
+          },
+          {
+            "id": "L7",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              0.762
+            ],
+            "end_mm": [
+              5.5,
+              0.762
+            ]
+          },
+          {
+            "id": "L8",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              5.5,
+              0.762
+            ],
+            "end_mm": [
+              26.5,
+              0.762
+            ]
+          },
+          {
+            "id": "L9",
+            "net": "GND",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              26.5,
+              0.762
+            ],
+            "end_mm": [
+              30.8,
+              0.762
+            ]
+          },
+          {
+            "id": "L10",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              1.2,
+              1.27
+            ],
+            "end_mm": [
+              13.5,
+              1.27
+            ]
+          },
+          {
+            "id": "L11",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              13.5,
+              1.27
+            ],
+            "end_mm": [
+              13.95,
+              1.72
+            ]
+          },
+          {
+            "id": "L12",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              13.95,
+              1.72
+            ],
+            "end_mm": [
+              18.05,
+              1.72
+            ]
+          },
+          {
+            "id": "L13",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              18.05,
+              1.72
+            ],
+            "end_mm": [
+              18.5,
+              1.27
+            ]
+          },
+          {
+            "id": "L14",
+            "net": "VCC",
+            "layer_id": 1,
+            "width_mm": 0.254,
+            "start_mm": [
+              18.5,
+              1.27
+            ],
+            "end_mm": [
+              30.8,
+              1.27
+            ]
+          }
+        ],
+        "vias": [
+          {
+            "id": "V0",
+            "net": "GND",
+            "x_mm": 5.5,
+            "y_mm": -0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V1",
+            "net": "GND",
+            "x_mm": 26.5,
+            "y_mm": -0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V2",
+            "net": "GND",
+            "x_mm": 13.25,
+            "y_mm": -0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V3",
+            "net": "GND",
+            "x_mm": 5.5,
+            "y_mm": 0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "V4",
+            "net": "GND",
+            "x_mm": 26.5,
+            "y_mm": 0.762,
+            "diameter_mm": 0.55,
+            "drill_mm": 0.3,
+            "span": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flex": {
+          "axis_mm": [
+            [
+              16,
+              -2.3
+            ],
+            [
+              16,
+              2.3
+            ]
+          ],
+          "duty": "static",
+          "cycles": 1,
+          "angle_deg": 90,
+          "inner_radius_mm": 3,
+          "thickness_mm": 0.116,
+          "neutral_mm": 0.058,
+          "copper_depth_mm": {
+            "1": [
+              0.0275,
+              0.0455
+            ],
+            "2": [
+              0.0705,
+              0.0885
+            ]
+          },
+          "margin_mm": 0.5,
+          "travel_each_way_mm": 0,
+          "crossings": [
+            "VCC_Iso",
+            "GND",
+            "OUT",
+            "NTC",
+            "GND",
+            "VCC"
+          ],
+          "stiffeners": [
+            [
+              0,
+              -2.3,
+              13.2,
+              2.3
+            ],
+            [
+              28,
+              -2.3,
+              32,
+              2.3
+            ]
+          ],
+          "openings": [
+            [
+              0.65,
+              -1.5068,
+              1.75,
+              1.5036
+            ],
+            [
+              30.25,
+              -1.5068,
+              31.35,
+              1.5036
+            ]
+          ]
+        },
+        "terminals": [
+          {
+            "ref": "J1",
+            "pad": "1",
+            "net": "VCC_Iso",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              -1.2732
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "1",
+            "net": "VCC_Iso",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              -1.2732
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "2",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              -0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "2",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              -0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "3",
+            "net": "OUT",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              -0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "3",
+            "net": "OUT",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              -0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "4",
+            "net": "NTC",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "4",
+            "net": "NTC",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              0.254
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "5",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "5",
+            "net": "GND",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              0.762
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J1",
+            "pad": "6",
+            "net": "VCC",
+            "layer_id": 1,
+            "at_mm": [
+              1.2,
+              1.27
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          },
+          {
+            "ref": "J2",
+            "pad": "6",
+            "net": "VCC",
+            "layer_id": 1,
+            "at_mm": [
+              30.8,
+              1.27
+            ],
+            "shape": "R",
+            "size_mm": [
+              0.9,
+              0.26
+            ]
+          }
+        ]
+      }
+    },
+    "C": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 34,
+        "length_mm": 181.265624,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 2,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 100.0,
+      "top_bottom_overlap_mm2": [
+        8.844527,
+        8.844527,
+        8.844527
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        },
+        "NTC": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      }
+    },
+    "D": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 34,
+        "length_mm": 181.265624,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 2,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 50.39997,
+      "top_bottom_overlap_mm2": [
+        3.543532,
+        3.693727,
+        3.773242
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 4.417495,
+          "max_absent_mm": 0.602,
+          "absent_x_mm": [
+            [
+              13.098252,
+              13.451
+            ],
+            [
+              13.649,
+              14.251
+            ],
+            [
+              14.449,
+              15.051
+            ],
+            [
+              15.249,
+              15.851
+            ],
+            [
+              16.049,
+              16.651
+            ],
+            [
+              16.849,
+              17.451
+            ],
+            [
+              17.649,
+              18.251
+            ],
+            [
+              18.449,
+              18.901748
+            ]
+          ]
+        },
+        "NTC": {
+          "total_absent_mm": 4.417495,
+          "max_absent_mm": 0.602,
+          "absent_x_mm": [
+            [
+              13.098252,
+              13.451
+            ],
+            [
+              13.649,
+              14.251
+            ],
+            [
+              14.449,
+              15.051
+            ],
+            [
+              15.249,
+              15.851
+            ],
+            [
+              16.049,
+              16.651
+            ],
+            [
+              16.849,
+              17.451
+            ],
+            [
+              17.649,
+              18.251
+            ],
+            [
+              18.449,
+              18.901748
+            ]
+          ]
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      },
+      "ground_intervals_y_at_x14_mm": [
+        [
+          -1.85,
+          -1.551
+        ],
+        [
+          -0.949,
+          -0.751
+        ],
+        [
+          -0.149,
+          0.049
+        ],
+        [
+          0.651,
+          0.849
+        ],
+        [
+          1.451,
+          1.649
+        ],
+        [
+          1.652,
+          1.85
+        ]
+      ]
+    },
+    "E": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 34,
+        "length_mm": 181.265624,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 2,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 48.322158,
+      "top_bottom_overlap_mm2": [
+        4.006486,
+        3.706096,
+        3.578872
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        },
+        "NTC": {
+          "total_absent_mm": 4.417495,
+          "max_absent_mm": 0.602,
+          "absent_x_mm": [
+            [
+              13.098252,
+              13.451
+            ],
+            [
+              13.649,
+              14.251
+            ],
+            [
+              14.449,
+              15.051
+            ],
+            [
+              15.249,
+              15.851
+            ],
+            [
+              16.049,
+              16.651
+            ],
+            [
+              16.849,
+              17.451
+            ],
+            [
+              17.649,
+              18.251
+            ],
+            [
+              18.449,
+              18.901748
+            ]
+          ]
+        }
+      },
+      "origin_mm": [
+        100,
+        80.2
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      },
+      "ground_intervals_y_at_x14_mm": [
+        [
+          -1.85,
+          -1.652
+        ],
+        [
+          -1.149,
+          -0.951
+        ],
+        [
+          -0.349,
+          -0.151
+        ],
+        [
+          0.451,
+          0.649
+        ],
+        [
+          1.251,
+          1.449
+        ],
+        [
+          1.652,
+          1.85
+        ]
+      ]
+    },
+    "F": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 40,
+        "length_mm": 224.107306,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 4,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 10.810811,
+      "top_bottom_overlap_mm2": [
+        2.054437,
+        2.321398,
+        2.054437
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        },
+        "NTC": {
+          "total_absent_mm": 0.0,
+          "max_absent_mm": 0.0,
+          "absent_x_mm": []
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      },
+      "back_width_mm": 0.2,
+      "projected_clearance_mm": {
+        "center_mm": 0.0,
+        "nominal": -0.227,
+        "shift_050": -0.277,
+        "shift_050_width_120": -0.3224
+      }
+    },
+    "G": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 40,
+        "length_mm": 223.686465,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 4,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 10.810811,
+      "top_bottom_overlap_mm2": [
+        0.266961,
+        0.0,
+        0.266961
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        },
+        "NTC": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      },
+      "back_width_mm": 0.2,
+      "projected_clearance_mm": {
+        "center_mm": 0.254,
+        "nominal": 0.027,
+        "shift_050": -0.023,
+        "shift_050_width_120": -0.0684
+      }
+    },
+    "H": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 40,
+        "length_mm": 223.686465,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 4,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 8.108108,
+      "top_bottom_overlap_mm2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        },
+        "NTC": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      },
+      "back_width_mm": 0.15,
+      "projected_clearance_mm": {
+        "center_mm": 0.254,
+        "nominal": 0.052,
+        "shift_050": 0.002,
+        "shift_050_width_120": -0.0384
+      }
+    },
+    "I": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 40,
+        "length_mm": 223.686465,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 4,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.10521,
+      "limiting_fingers": [
+        "5",
+        "6"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 6.486486,
+      "top_bottom_overlap_mm2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        },
+        "NTC": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.803793,
+        "4": 29.803793,
+        "6": 30.618965
+      },
+      "back_width_mm": 0.12,
+      "projected_clearance_mm": {
+        "center_mm": 0.254,
+        "nominal": 0.067,
+        "shift_050": 0.017,
+        "shift_050_width_120": -0.0204
+      }
+    },
+    "J": {
+      "geometry": {
+        "right": 0,
+        "acute": 0,
+        "branch": 0,
+        "via_junction": 0,
+        "off_axis": 0,
+        "short_jog": 0,
+        "detour": 0,
+        "many_vias": 0,
+        "lines": 40,
+        "length_mm": 223.095962,
+        "vias": 4,
+        "curves": 0,
+        "unassigned": 0,
+        "detour_eligible": 0
+      },
+      "refill": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "reopen": {
+        "checks": {},
+        "unconnected": 0
+      },
+      "screen": {
+        "mode": "straight_strip",
+        "arc_mm": 4.803495167338793,
+        "half_band_mm": 2.9017475836693967,
+        "strain_pct": {
+          "1": [
+            -0.997383911052976,
+            -0.4087638979725312
+          ],
+          "2": [
+            0.4087638979725308,
+            0.9973839110529756
+          ]
+        },
+        "crossings": {
+          "VCC_Iso": 1,
+          "GND": 4,
+          "OUT": 1,
+          "NTC": 1,
+          "VCC": 1
+        },
+        "edge_margin_mm": {
+          "stiffeners[0]": 6.798252416330603,
+          "stiffeners[1]": 6.798252416330604,
+          "openings[0]": 11.348252416330602,
+          "openings[1]": 11.348252416330602,
+          "openings[2]": 11.348252416330602,
+          "openings[3]": 11.348252416330602,
+          "openings[4]": 11.348252416330602,
+          "openings[5]": 11.348252416330602,
+          "openings[6]": 11.348252416330602,
+          "openings[7]": 11.348252416330602,
+          "openings[8]": 11.348252416330602,
+          "openings[9]": 11.348252416330602,
+          "openings[10]": 11.348252416330602,
+          "openings[11]": 11.348252416330602,
+          "J1.1": 11.448252416330604,
+          "J2.1": 11.448252416330604,
+          "J1.2": 11.448252416330604,
+          "J2.2": 11.448252416330604,
+          "J1.3": 11.448252416330604,
+          "J2.3": 11.448252416330604,
+          "J1.4": 11.448252416330604,
+          "J2.4": 11.448252416330604,
+          "J1.5": 11.448252416330604,
+          "J2.5": 11.448252416330604,
+          "J1.6": 11.448252416330604,
+          "J2.6": 11.448252416330604,
+          "V0": 7.323252416330603,
+          "V1": 7.323252416330603,
+          "V2": 7.323252416330603,
+          "V3": 7.323252416330603
+        },
+        "hits": {},
+        "scope": "Infinite strip, named straight tracks, via lands, surface pads and supplied bounds. Check arcs, pours, return continuity, as-built stack and fatigue separately."
+      },
+      "holes": 4,
+      "top_islands": 6,
+      "ground_islands": 1,
+      "connected_finger_pairs": 6,
+      "min_different_net_gap_mm": 0.184406,
+      "limiting_fingers": [
+        "1",
+        "2"
+      ],
+      "window_count": 12,
+      "coverlay_web_mm": 0.54,
+      "foreign_window_gap_mm": 0.64,
+      "top_widths_at_16_mm": [
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254,
+        0.254
+      ],
+      "bottom_area_pct": 8.108108,
+      "top_bottom_overlap_mm2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference": {
+        "OUT": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        },
+        "NTC": {
+          "total_absent_mm": 5.803495,
+          "max_absent_mm": 5.803495,
+          "absent_x_mm": [
+            [
+              13.098252,
+              18.901748
+            ]
+          ]
+        }
+      },
+      "origin_mm": [
+        100,
+        80
+      ],
+      "pins": {
+        "matched": 8,
+        "mismatch": 0,
+        "unresolved": 0
+      },
+      "top_length_mm": {
+        "3": 29.782254,
+        "4": 29.782254,
+        "6": 30.411859
+      },
+      "back_width_mm": 0.15,
+      "projected_clearance_mm": {
+        "center_mm": 0.31,
+        "nominal": 0.108,
+        "shift_050": 0.058,
+        "shift_050_width_120": 0.0176
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "inner_radius_mm": 1.16,
+      "neutral_mm": 0.058,
+      "travel_each_way_mm": 0,
+      "cycles": 1,
+      "arc_mm": 1.913229926036184,
+      "half_band_mm": 1.456614963018092,
+      "strain_pct": {
+        "1": [
+          -2.5041050903119872,
+          -1.0262725779967163
+        ],
+        "2": [
+          1.0262725779967152,
+          2.5041050903119864
+        ]
+      },
+      "min_stiffener_margin_mm": 8.243385036981907,
+      "hits": {}
+    },
+    {
+      "inner_radius_mm": 3,
+      "neutral_mm": 0.048,
+      "travel_each_way_mm": 0,
+      "cycles": 1,
+      "arc_mm": 4.7877872040708445,
+      "half_band_mm": 2.8938936020354222,
+      "strain_pct": {
+        "1": [
+          -0.6725721784776904,
+          -0.08202099737532816
+        ],
+        "2": [
+          0.7381889763779524,
+          1.3287401574803148
+        ]
+      },
+      "min_stiffener_margin_mm": 6.806106397964577,
+      "hits": {}
+    },
+    {
+      "inner_radius_mm": 3,
+      "neutral_mm": 0.058,
+      "travel_each_way_mm": 0,
+      "cycles": 1,
+      "arc_mm": 4.803495167338793,
+      "half_band_mm": 2.9017475836693967,
+      "strain_pct": {
+        "1": [
+          -0.997383911052976,
+          -0.4087638979725312
+        ],
+        "2": [
+          0.4087638979725308,
+          0.9973839110529756
+        ]
+      },
+      "min_stiffener_margin_mm": 6.798252416330603,
+      "hits": {}
+    },
+    {
+      "inner_radius_mm": 3,
+      "neutral_mm": 0.068,
+      "travel_each_way_mm": 0,
+      "cycles": 1,
+      "arc_mm": 4.819203130606743,
+      "half_band_mm": 2.9096015653033716,
+      "strain_pct": {
+        "1": [
+          -1.3200782268578881,
+          -0.7333767926988267
+        ],
+        "2": [
+          0.08148631029986925,
+          0.6681877444589306
+        ]
+      },
+      "min_stiffener_margin_mm": 6.790398434696628,
+      "hits": {}
+    },
+    {
+      "inner_radius_mm": 6,
+      "neutral_mm": 0.058,
+      "travel_each_way_mm": 0,
+      "cycles": 1,
+      "arc_mm": 9.515884147723483,
+      "half_band_mm": 5.2579420738617415,
+      "strain_pct": {
+        "1": [
+          -0.5034664905909542,
+          -0.20633872565203046
+        ],
+        "2": [
+          0.20633872565203024,
+          0.503466490590954
+        ]
+      },
+      "min_stiffener_margin_mm": 4.442057926138258,
+      "hits": {}
+    },
+    {
+      "inner_radius_mm": 6,
+      "neutral_mm": 0.058,
+      "travel_each_way_mm": 3,
+      "cycles": 10000,
+      "arc_mm": 9.515884147723483,
+      "half_band_mm": 8.257942073861742,
+      "strain_pct": {
+        "1": [
+          -0.5034664905909542,
+          -0.20633872565203046
+        ],
+        "2": [
+          0.20633872565203024,
+          0.503466490590954
+        ]
+      },
+      "min_stiffener_margin_mm": 1.4420579261382578,
+      "hits": {}
+    },
+    {
+      "inner_radius_mm": 6,
+      "neutral_mm": 0.058,
+      "travel_each_way_mm": 4.5,
+      "cycles": 10000,
+      "arc_mm": 9.515884147723483,
+      "half_band_mm": 9.757942073861742,
+      "strain_pct": {
+        "1": [
+          -0.5034664905909542,
+          -0.20633872565203046
+        ],
+        "2": [
+          0.20633872565203024,
+          0.503466490590954
+        ]
+      },
+      "min_stiffener_margin_mm": -0.057942073861742216,
+      "hits": {
+        "stiffeners[0]": "touches_or_enters_band",
+        "stiffeners[1]": "touches_or_enters_band"
+      }
+    }
+  ]
+}

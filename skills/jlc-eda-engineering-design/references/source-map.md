@@ -76,7 +76,12 @@
 | `pixhawk-fmu-v2` | E1 第 1、5、12 页与 E2 的五网端子、六层板和三种装配状态。转换副本保留重铺与未连接项差异。[D08 装配与扇出](../../../research/notes/pixhawk-imu.md) |
 | `ti-tps25750d` | E4 表 6-1、§7.3.1、7.4、9.3.3–5、9.4.1、12.1，E5 §9.3.9，E6 表 6-1 与 §9.4.1。D 版电源开关、启动与 CC 电容，BQ25731 OTG 条件及 TVS 接地。[原件定位](../../../research/notes/measurements/domain-sources.csv) |
 | `ti-pd-port-pair` | E3 图 2-2、6-1 至 6-6 与 BOM。E7 的 A1 历史 PCB、四层铜和钻孔。E8–E9 核 B 版换料，E10 图 3-13、3-14 核指南 C 的换向，E11 §2.4.4 核独立充电器测试方法。[版本与实宽试改](../../../research/notes/usb-c-pd.md) |
-| `nordic-nfc-flex` | Nordic PCA64110 v1.0.1 图纸第 1–3 页的柔板线圈与引出。弯折寿命和材料数据需另取证。[D07 · N1](../../../research/notes/domain-roadmap.md) |
+| `nordic-nfc-flex` | PCA64110 v1.0.1。400148 的 GM4 补强、GM5/6 覆盖层、GTS、两面铜和两孔。[N1 截面](../../../research/notes/measurements/pca64110-flex.json) |
+| `ti-flex-pair` | TIDA-060034 A 的双 TMP117、TIDA-01528 E1 的六指和空网名 OUT。按 CAD 与分层图复测。[F3–F14](../../../research/notes/flex-bend.md) |
+| `jlc-flex-process` | 嘉立创柔板铜厚、开窗、补强和弯折工艺。按实际下单规格复核。[F17–F18](../../../research/notes/jlcpcb-capabilities.md) |
+| `easyeda-flex` | 嘉立创EDA的补强图元、厚度字段、层号、外壳基线和铺铜。[F20–F25 操作](easyeda-execution.md) |
+| `flex-coupon` | Altium 设计书第 19–25 页和网格地分析，配合局部试板对照。对位和应变为假设敏感度。[F15、F19 与 A–J](../../../research/notes/flex-bend.md) |
+| `flex-endurance` | IPC-TM-650 2.4.3 F 的材料试样、回转行程及电气断续判据。[F16 原件定位](../../../research/notes/measurements/domain-sources.csv) |
 | `route-review` | [项目几何审查口径](route-review.md) · 普通布线质量偏好与实板试用阈值 |
 | `atlas-corners` | [B02、B15 局部试改](../../../research/notes/board-atlas.md) · [43 处转角坐标与焊盘距离](../../../research/notes/measurements/turns.csv) |
 | `atlas-interfaces` | [B01–B04](../../../research/notes/board-atlas.md) · PCIe、串阻分段、USB 圆弧和以太网支路 |
